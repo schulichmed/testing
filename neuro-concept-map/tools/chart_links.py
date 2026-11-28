@@ -4,7 +4,8 @@ import json, re, sys
 NAMES = {
  "neuro-w13-02_2": "Spinal tracts and cerebellum", "neuro-w13-04_2": "Cerebellum and basal ganglia",
  "neuro-w13-06_2": "Spinal cord", "neuro-w13-07_2": "Neuro-ophthalmology", "neuro-w13-08_2": "Cortical syndromes",
- "neuro-w13-09_2": "Approach to weakness", "neuro-w13-10_2": "Approach to localization", "neuro-w13-13_2": "Neuroradiology",
+ "neuro-w13-09_2": "Approach to weakness", "neuro-w13-10_2": "Approach to localization",
+ "neuro-w13-12_2": "Autonomic nervous system", "neuro-w13-13_2": "Neuroradiology",
  "neuro-w14-01_2": "Head injuries", "neuro-w14-02_2": "Multiple sclerosis", "neuro-w14-03_2": "Approach to stroke",
  "neuro-w14-04_2": "Sensory symptoms", "neuro-w14-05_2": "Neuropathic pain", "neuro-w14-06_2": "Approach to headache",
  "neuro-w14-07_2": "Altered level of consciousness", "neuro-w14-08_2": "Approach to seizures",
@@ -15,6 +16,9 @@ NAMES = {
  "neuro-w15-09_2": "Hearing loss", "neuro-w15-10_2": "Vertigo", "neuro-w15-11_2": "Medicine and neurology",
 }
 R = [  # (pattern on the node title, chart suffix, column or None); first match wins, a second different chart may be added
+ (r"ciliary ganglion", "w13-12_2", "ciliary"), (r"pterygopalatine ganglion", "w13-12_2", "pterygopalatine"),
+ (r"submandibular ganglion", "w13-12_2", "submandibular"), (r"otic ganglion", "w13-12_2", "otic"),
+ (r"^cn vii:|^cn ix:|autonomic", "w13-12_2", None),
  (r"cluster headache", "w14-06_2", "clu"), (r"tension headache", "w14-06_2", "tth"), (r"migraine", "w14-06_2", "mig"),
  (r"gca headache", "w14-06_2", "gca"), (r"meningitis headache", "w14-06_2", "men"), (r"sah headache", "w14-06_2", "sah"),
  (r"idiopathic intracranial hyper", "w14-06_2", "iih"), (r"icp headache \(", "w14-06_2", "tum"),
@@ -63,6 +67,7 @@ R = [  # (pattern on the node title, chart suffix, column or None); first match 
  (r"hypotonia|floppy|children <3|mixed umn|non-neurologic", "w15-05_2", None),
  (r"umn lesion|lmn lesion|weakness|^localization$|motor-only|motor and sensory|myotome|other distribution", "w13-09_2", None),
  (r"horner|sympathetics", "w13-07_2", "symp"), (r"cn iii|oculomotor|compressive lesion|ischemic lesion", "w13-07_2", "cn3"),
+ (r"horner|sympathetics", "w13-12_2", "scg"), (r"cn iii", "w13-12_2", "ciliary"),
  (r"cn iv|trochlear", "w13-07_2", "cn4"), (r"cn vi\b|abducens", "w13-07_2", "cn6"),
  (r"ptosis|diplopia|cn palsies|visual field|innervation of the eyes|cn ii\b|optic n\.", "w13-07_2", None),
  (r"central retinal|crao", "w15-06_2", "crao"), (r"giant cell", "w15-06_2", "gca"), (r"optic neuritis", "w15-06_2", "on"),
