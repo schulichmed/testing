@@ -116,7 +116,7 @@ td:first-child{font-weight:600;color:var(--mut);white-space:nowrap}
 #cord svg{max-height:82vh}
 .zone.hl .hit{fill:rgba(255,214,0,.35)}
 .og{border-radius:10px;padding:10px 12px;margin:0 0 10px}
-.og.s{background:var(--snsbg)}.og.p{background:var(--psbg)}.og.a{background:var(--affbg)}
+.og.s{background:var(--snsbg)}.rami{font-size:12.5px;line-height:1.45;margin:4px 0 8px;padding:6px 8px;border-radius:6px;background:var(--card)}.rami span{color:var(--mut)}.og.p{background:var(--psbg)}.og.a{background:var(--affbg)}
 .og h4{margin:0;font-size:15px}.og.s h4{color:var(--snsink)}.og.p h4{color:var(--psink)}.og.a h4{color:var(--affink)}
 .og .rule{font-size:12.5px;margin:2px 0 6px}
 .og button{display:block;width:100%;text-align:left;margin:0 0 4px;background:var(--card);font-size:13.5px}
@@ -676,7 +676,7 @@ function renderMain(){const u=U[CUR],has=b=>b==="sns"?u.routes.some(r=>r.sys==="
  const cord=document.getElementById("cord");cord.innerHTML=overviewSVG(CUR);const svg=cord.querySelector("svg");
  const btn=(b,t)=>`<button data-b="${b}" ${has(b)?"":"disabled"}>${t}</button>`;
  document.getElementById("org").innerHTML=`<h3>${u.course} · ${u.name}</h3><p class="lec">${u.lec}</p>
-  <div class="og s"><h4>SNS · thoracolumbar T1–L3</h4><p class="rule">short pre · synapse in the chain · long post</p>${btn("sns","Cross-section: all of this unit's SNS")}${btn("p1","1 · Body wall / trunk")}${btn("p2","2 · Limbs &amp; head")}${btn("p3","3 · Thorax")}${btn("p4","4 · Abdomen &amp; pelvis")}</div>
+  <div class="og s"><h4>SNS · thoracolumbar T1–L3</h4><p class="rule">short pre · synapse in the chain · long post</p><p class="rule rami"><b>Pre-SF = myelinated → white ramus communicans (WRC)</b>, only at T1–L2/3. <b>Post-SF = unmyelinated → grey ramus communicans (GRC)</b> back to the spinal nerve, at every level. <span>(ramus communicans = one communicating branch; rami communicantes = plural)</span></p>${btn("sns","Cross-section: all of this unit's SNS")}${btn("p1","1 · Body wall / trunk")}${btn("p2","2 · Limbs &amp; head")}${btn("p3","3 · Thorax")}${btn("p4","4 · Abdomen &amp; pelvis")}</div>
   <div class="og p"><h4>PSNS · 4 CN + S2–S4</h4><p class="rule">long pre · synapse near the target · short post</p>${btn("c1","1 · Cranial (III, VII, IX)")}${btn("c2","2 · Vagus (X)")}${btn("c3","3 · Pelvic splanchnics")}</div>
   <div class="og a"><h4>Visceral sensory</h4><p class="rule">pain travels backwards along these routes</p>${btn("va","Referred pain")}</div>
   <details><summary>Key facts for ${u.name}</summary><dl class="facts">${u.facts}</dl></details>`;
