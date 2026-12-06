@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Autonomic Pathways</title>
+<style>
+:root{--bg:#fafaf8;--card:#fff;--ink:#1d1d1f;--mut:#5f5e5a;--line:#d8d6cf;--amb:#854f0b;--ambbg:#faeeda;--hi:#fff6d6;--sns:#d9731f;--snsbg:#fdebd9;--snsink:#8a3f05;--ps:#6b3fb8;--psbg:#ece4fa;--psink:#4b2591;--aff:#2563eb;--affbg:#e3edfb;--affink:#1d4f9a;--pre:#7b3fc4;--post:#23944a;--red:#c0392b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#18191b;--card:#222326;--ink:#ececec;--mut:#a8a7a0;--line:#3a3b40;--amb:#fac775;--ambbg:#412402;--hi:#3a3220;--snsbg:#4a2a0e;--snsink:#ffc48f;--psbg:#2f2150;--psink:#cdb6ff;--affbg:#14304f;--affink:#9cc3f5;--red:#ef7b72}}
+:root[data-theme=dark]{--bg:#18191b;--card:#222326;--ink:#ececec;--mut:#a8a7a0;--line:#3a3b40;--amb:#fac775;--ambbg:#412402;--hi:#3a3220;--snsbg:#4a2a0e;--snsink:#ffc48f;--psbg:#2f2150;--psink:#cdb6ff;--affbg:#14304f;--affink:#9cc3f5;--red:#ef7b72}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:16px}
+h1{font-size:21px;margin:0 0 4px;font-weight:600}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:26px 0 8px;font-weight:600}
+.sub{color:var(--mut);margin:0 0 12px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px}
+button{font:inherit;font-size:13px;padding:6px 12px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+/* course stepper */
+.course{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.cg{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:5px 6px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.cg b{font-size:12px;letter-spacing:.06em;color:var(--mut);padding:0 6px}
+.course button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.course .ar{color:var(--mut);font-size:18px}
+.unit h3{margin:0 0 2px;font-size:18px}
+.unit .lec{font-size:13px;color:var(--mut);margin:0 0 10px}
+.redact{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.redact span{font-size:12.5px;padding:3px 8px;border-radius:6px;border:1px solid var(--line);white-space:nowrap}
+.redact span.k{background:var(--hi);border-color:var(--amb);font-weight:600}
+.redact span.x{background:#111;border-color:#111;color:transparent;user-select:none;text-decoration:line-through}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .redact span.x{background:#000;border-color:#555}}
+.ugrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.ugrid{grid-template-columns:1fr}}
+.ovw .cap{font-size:12px;color:var(--mut);margin:6px 2px 0}
+.zone{cursor:pointer}.zone .hit{fill:transparent}
+.zone.off{opacity:.16;pointer-events:none}
+.zone.on .br{animation:zg 1.6s ease-in-out infinite}
+.zone:hover .hit{fill:rgba(255,214,0,.25)}
+@keyframes zg{50%{stroke-width:9}}
+@media (prefers-reduced-motion:reduce){.zone.on .br{animation:none}}
+.rnote{font-size:12px;color:var(--mut);margin:0 0 12px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin:0}
+.facts dt{font-weight:700}
+.facts dt.s{color:var(--sns)}.facts dt.p{color:var(--ps)}.facts dt.a{color:var(--aff)}.facts dt.n{color:var(--mut)}
+.facts dd{margin:0}
+/* picker */
+.pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+.pick button{border-left-width:4px}
+.pick button.s{border-left-color:var(--sns)}.pick button.p{border-left-color:var(--ps)}.pick button.a{border-left-color:var(--aff)}
+.pick button.on{background:var(--hi);border-color:var(--amb);font-weight:600}
+.tract{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+@media (max-width:820px){.tract{grid-template-columns:1fr}}
+.figw{position:relative;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #e6e4de}
+.figw svg{display:block;width:100%;height:auto;max-height:84vh}
+.tract{position:relative}.tract.three{grid-template-columns:minmax(0,1fr) minmax(0,.62fr) minmax(0,1fr);column-gap:34px}
+.zlines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:2}
+@media (max-width:1000px){.tract.three{grid-template-columns:minmax(0,1fr) minmax(0,.62fr)}.tract.three .side{grid-column:1/-1}}
+@media (max-width:620px){.tract.three{grid-template-columns:1fr}.zlines{display:none}}
+.fcap{position:absolute;top:6px;left:8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5f5e5a;background:#fffd;padding:1px 6px;border-radius:4px;z-index:1}
+.side h3{margin:0 0 6px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px}
+.side h3 .sw{flex:none;width:14px;height:14px;border-radius:4px}
+.dir{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:6px;margin-bottom:6px}
+.dir.s{background:var(--snsbg);color:var(--snsink)}.dir.p{background:var(--psbg);color:var(--psink)}.dir.a{background:var(--affbg);color:var(--affink)}
+.key{display:inline-block;padding:3px 9px;border-radius:7px;background:var(--ambbg);color:var(--amb);font-weight:600;font-size:14px;margin-bottom:8px}
+.cond{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:13px}
+.cond button{font-size:13px;padding:4px 10px}
+.cond button.on{background:var(--hi);border-color:var(--amb);font-weight:600}
+.cpick{margin:2px 0 10px}.cpick svg{width:100%;height:auto;display:block}
+.cpick .bd{cursor:pointer}.cpick .bd rect{opacity:.55;transition:opacity .15s}.cpick .bd:hover rect{opacity:.85}.cpick .bd.on rect{opacity:1;stroke:var(--amb);stroke-width:2.5}
+.cpick .seg{cursor:pointer}.cpick .seg:hover{fill:var(--hi)}
+.cpick .hint{font-size:12px;color:var(--mut);margin:2px 0 4px}
+.cpick .cond{margin:6px 0 0}
+.pw{margin:4px 0 10px;font-size:15px}
+.pw ul{list-style:none;margin:0;padding:0}
+.pw li{display:flex;gap:9px;align-items:flex-start;padding:5px 9px;border-radius:8px;margin-bottom:2px;transition:background .3s,opacity .3s}
+.pw li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;margin-top:5px;background:var(--dot)}
+.pw li{cursor:pointer}
+.pw li:hover{background:var(--hi)}
+.pw li.on{background:var(--hi);font-weight:500}
+.pw li.dim{opacity:.45}
+.pw li.cut{text-decoration:line-through;opacity:.45}
+.pw b.pl{color:#1a3fd6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pw b.pl{color:#8fb0ff}}
+.tap{font-size:12px;color:var(--mut);margin:2px 0 8px}
+.len{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;font-size:13px;margin:4px 0 12px;max-width:380px}
+.len i{display:block;height:9px;border-radius:5px}
+.len span{color:var(--mut)}
+.tgt{font-size:14px;margin:0 0 12px;padding:6px 10px;border-left:3px solid var(--amb);background:var(--ambbg);border-radius:0 6px 6px 0}
+.tgt b{color:var(--amb)}
+.tgt.les{border-left-color:var(--red)}
+.tgt.les b{color:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:22px;height:4px;border-radius:2px;display:inline-block}
+.legend .dot{width:10px;height:10px;border-radius:50%;border:2px solid #e0457b;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+td:first-child{font-weight:600;color:var(--mut);white-space:nowrap}
+.tw{overflow-x:auto}
+.syn{fill:none;stroke:#e0457b;stroke-width:3}
+.syn.pulse{animation:pul 1.1s ease-out 2}
+@keyframes pul{0%{stroke-width:8;opacity:.3}100%{stroke-width:3;opacity:1}}
+@media (prefers-reduced-motion:reduce){.syn.pulse{animation:none}}
+:root[data-theme=dark] .pw b.pl{color:#8fb0ff}:root[data-theme=dark] .redact span.x{background:#000;border-color:#555}
+.course{gap:4px;margin:0 0 10px}.course .cg{border:0;background:none;padding:0}.course .ar{font-size:14px}
+.course button{padding:5px 10px}
+.pick button{padding:5px 10px}.pick button.map{border-left-color:var(--ink)}
+.key2{font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0}
+.key2 i{display:inline-block;width:16px;height:4px;border-radius:2px;margin-right:-8px}.key2 i.ring{width:9px;height:9px;border-radius:50%;border:2px solid #e0457b;background:#fff}
+.side .lec{font-size:13.5px;color:var(--mut);margin:0 0 10px}
+.side .facts{font-size:14px}
+.hub{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.hub{grid-template-columns:1fr}}
+#cord svg{max-height:82vh}
+.zone.hl .hit{fill:rgba(255,214,0,.35)}
+.og{border-radius:10px;padding:10px 12px;margin:0 0 10px}
+.og.s{background:var(--snsbg)}.og.p{background:var(--psbg)}.og.a{background:var(--affbg)}
+.og h4{margin:0;font-size:15px}.og.s h4{color:var(--snsink)}.og.p h4{color:var(--psink)}.og.a h4{color:var(--affink)}
+.og .rule{font-size:12.5px;margin:2px 0 6px}
+.og button{display:block;width:100%;text-align:left;margin:0 0 4px;background:var(--card);font-size:13.5px}
+.og button[disabled]{text-decoration:line-through;opacity:.4;cursor:default}
+.og button:not([disabled]):hover,.og button.hl{border-color:var(--amb);background:var(--hi)}
+details{font-size:14px;margin-top:6px}summary{cursor:pointer;color:var(--mut)}
+.tree{padding:18px}
+.nd{display:inline-block;font-weight:700;padding:4px 12px;border-radius:8px}
+.root{text-align:center;margin-bottom:6px}.root .nd{font-size:20px;background:var(--hi)}
+.row3{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,3fr) minmax(0,1fr);gap:14px;border-top:2px solid var(--line);padding-top:12px}
+.col>.nd{font-size:16px}
+.col .why{font-size:13px;color:var(--mut);margin:4px 0 8px}
+.grey{opacity:.45}
+.ans{border-left:2px solid var(--line);border-right:2px solid var(--line);padding:0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.sys{border-radius:10px;padding:10px;border:1px solid var(--line)}
+.sys.s{background:var(--snsbg)}.sys.p{background:var(--psbg)}.sys.a{background:var(--affbg)}
+.sys h4{margin:0;font-size:16px}.sys.s h4{color:var(--snsink)}.sys.p h4{color:var(--psink)}.sys.a h4{color:var(--affink)}
+.sys .rule{font-size:13px;margin:2px 0 8px;color:var(--ink)}
+.leaf{display:block;width:100%;text-align:left;background:var(--card);margin:0 0 6px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);font-size:14px}
+.leaf .num{font-weight:700;margin-right:6px}
+.leaf small{display:block;color:var(--mut);font-size:12.5px}
+button.leaf:hover,.leaf button:hover{border-color:var(--amb);background:var(--hi)}
+.leaf.x{background:#111;color:transparent;border-color:#111;user-select:none}.leaf.x small{color:transparent}
+.leaf .sub{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.leaf .sub button{font-size:12.5px;padding:4px 9px;background:var(--hi)}
+.mapb{float:right;font-size:13px}
+.thumb{display:block;width:100%;padding:0;margin:0 0 8px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;position:relative}
+.thumb svg{display:block;width:100%;height:110px}
+.thumb span{position:absolute;left:6px;bottom:5px;font-size:12px;font-weight:600;background:rgba(255,255,255,.92);color:#333;padding:2px 7px;border-radius:5px}
+.thumb:hover{outline:2px solid var(--amb)}
+.leaf.x{background:repeating-linear-gradient(45deg,#111 0 8px,#222 8px 16px)}
+@media (max-width:760px){.row3,.two{grid-template-columns:1fr}.ans{border:0;padding:0}}
+dialog{width:min(1200px,96vw);max-height:94vh;border:0;border-radius:14px;padding:14px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}.dh b{font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>Autonomic pathways</h1>
+<p class="sub">Pick a unit, then click a part of the spinal cord to open that pathway.</p>
+<nav class="course" id="course"></nav>
+<div class="card"><div class="hub"><div class="figw" id="cord"></div><div class="side" id="org"></div></div></div>
+<p class="key2"><i style="background:var(--pre)"></i>pre-synaptic <i style="background:var(--post)"></i>post-synaptic <i style="background:var(--aff)"></i>pain / sensory <i class="ring"></i>synapse</p>
+</main>
+<dialog id="dlg"><div class="dh"><b id="dlgT"></b><button id="dlgX" aria-label="Close">✕ Close</button></div><div class="tract" id="stage"></div></dialog>
+<dialog id="dlg"><div class="dh"><b id="dlgT"></b><button id="dlgX" aria-label="Close">✕ Close</button></div><div class="tract" id="stage"></div></dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gw-pre"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#7b3fc4" stop-opacity=".6"/><stop offset="1" stop-color="#7b3fc4" stop-opacity="0"/></radialGradient>
+<radialGradient id="gw-post"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#23944a" stop-opacity=".6"/><stop offset="1" stop-color="#23944a" stop-opacity="0"/></radialGradient>
+<radialGradient id="gw-aff"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#2563eb" stop-opacity=".6"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></radialGradient>
+<radialGradient id="gw-aff2"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#38a3e8" stop-opacity=".6"/><stop offset="1" stop-color="#38a3e8" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<script>
+const COL={pre:"#7b3fc4",post:"#23944a",aff:"#2563eb",aff2:"#38a3e8"};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SPEED=0.30; /* viewBox units per ms: one steady speed, so long fibres take longer */
+const r1=n=>Math.round(n*10)/10;
+function T(x,y,s,o={}){return `<text x="${x}" y="${y}" font-size="${o.fs||12}" fill="${o.c||"#555"}" text-anchor="${o.a||"start"}" font-weight="${o.w||400}"${o.t?` transform="${o.t}"`:""}>${s}</text>`}
+function lesionMark([x,y],lab){return `<path d="M${x-10},${y-10} L${x+10},${y+10} M${x+10},${y-10} L${x-10},${y+10}" stroke="#d21f1f" stroke-width="5" stroke-linecap="round"/>`+T(x+15,y+5,lab||"LESION",{fs:13,w:700,c:"#d21f1f"})}
+const BOXC=["#fdf3f6","#c9577f","#7a2343"];
+
+/* ================= SNS figure: chain + three stacked cord levels (after the lecture SNS figures) ================= */
+const LV=[120,290,460];
+const ny=(y,x)=>r1(y+2+(360-x)*20/330);
+const GY=i=>LV[i]+50;
+function tube(d,w){return `<path d="${d}" fill="none" stroke="#2a2a2a" stroke-width="${w}"/><path d="${d}" fill="none" stroke="#fff" stroke-width="${w-3.5}"/>`}
+function box(x,y,w,h,l1,l2){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${BOXC[0]}" stroke="${BOXC[1]}"/>`+T(x+w/2,y+(l2?16:h/2+4),l1,{fs:12,a:"middle",w:600,c:BOXC[2]})+(l2?T(x+w/2,y+31,l2,{fs:11,a:"middle",c:BOXC[2]}):"")}
+function chainSVG(c){
+ let s=`<svg viewBox="0 0 660 690" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">`;
+ s+=`<rect x="288" y="${c.scg?8:20}" width="24" height="${c.scg?567:555}" rx="12" fill="#fff" stroke="#e8832a" stroke-width="2"/>`;
+ const gs=LV.map((y,i)=>[300,GY(i),26,28]);if(c.scg)gs.push([300,46,24,32]);
+ for(const [x,y,rx,ry] of gs)s+=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" stroke="#e8832a" stroke-width="2"/>`;
+ for(const [x,y,rx,ry] of gs)s+=`<rect x="289.5" y="${y-ry-3}" width="21" height="${2*ry+6}" fill="#fff"/>`;
+ if(c.gap)s+=`<path d="M282,404 L318,396 M282,414 L318,406" stroke="#e8832a" stroke-width="2"/><rect x="289.5" y="400" width="21" height="10" fill="#fff"/>`+T(324,412,"several levels",{fs:11,c:"#b86a1f"});
+ s+=T(334,c.gap?370:214,"Sympathetic chain",{fs:12,c:"#c7671a",a:"middle",t:`rotate(-90 334 ${c.gap?370:214})`});
+ if(c.scg)s+=T(330,40,"Superior cervical",{fs:11,c:"#c7671a"})+T(330,53,"ganglion",{fs:11,c:"#c7671a"});
+ LV.forEach((y,i)=>{const on=c.iml[i];
+  if(on&&!c.noWRC)s+=tube(`M334,${ny(y,334)} C337,${y+20} 333,${y+34} 322,${y+44}`,8);
+  s+=tube(`M278,${y+44} C267,${y+34} 261,${y+22} 258,${ny(y,258)}`,8);
+  s+=tube(`M200,${ny(y,200)} C196,${y-2} 190,${y-16} 184,${y-30}`,14);
+  s+=`<ellipse cx="184" cy="${y-31}" rx="7" ry="3.5" transform="rotate(-20 184 ${y-31})" fill="#fff" stroke="#2a2a2a" stroke-width="1.6"/>`;
+  s+=tube(`M366,${y+1} L22,${ny(y,22)}`,20);
+  s+=`<ellipse cx="22" cy="${ny(y,22)}" rx="4" ry="9" fill="#fff" stroke="#2a2a2a" stroke-width="1.6"/>`;
+  s+=tube(`M540,${y-56} C500,${y-80} 455,${y-75} 425,${y-48} C400,${y-26} 378,${y-8} 358,${y-1}`,14);
+  s+=tube(`M540,${y+56} C500,${y+72} 450,${y+58} 415,${y+32} C395,${y+16} 378,${y+6} 358,${y+3}`,14);
+  s+=`<ellipse cx="470" cy="${y-71}" rx="22" ry="13" fill="#fff" stroke="#2a2a2a" stroke-width="1.8"/>`;
+  s+=`<ellipse cx="652" cy="${y}" rx="165" ry="78" fill="#fff" stroke="#2a2a2a" stroke-width="2"/>`;
+  s+=`<path d="M660,${y-10} C620,${y-12} 600,${y-30} 590,${y-55} C586,${y-66} 572,${y-64} 570,${y-52} C566,${y-35} 566,${y-20} 556,${y-12} L540,${y-6} C533,${y-4} 533,${y+4} 540,${y+6} L552,${y+10} C560,${y+20} 556,${y+40} 560,${y+55} C564,${y+68} 586,${y+70} 594,${y+58} C604,${y+40} 620,${y+14} 660,${y+12} Z" fill="${on?"#7a4cc2":"#8d8d8d"}" stroke="#2a2a2a" stroke-width="1.5"/>`;
+  s+=T(614,y-30,c.labs[i],{fs:c.labs[i].length>4?13:17,w:700,c:"#333"});
+  if(!on)s+=T(616,y+40,"no IML",{fs:11,c:"#888"});
+ });
+ const y=LV[1];
+ s+=T(470,y-90,"DRG",{fs:11,a:"middle"})+T(410,y-48,"Dorsal root",{fs:11,a:"end"})+T(420,y+66,"Ventral root",{fs:11,a:"end"});
+ s+=T(184,y-40,"Dorsal ramus",{fs:11,a:"middle"})+T(40,y+46,"Ventral ramus",{fs:11})+T(342,y+40,"WRC",{fs:11,c:"#888"})+T(258,y+46,"GRC",{fs:11,c:"#888",a:"end"});
+ s+=T(560,y+24,c.imlLab||"IML",{fs:11,c:"#fff",w:700});
+ if(c.pel){const bx=c.pel.length===1?[[40,648,220,40]]:[[8,648,170,40],[190,648,250,40]];
+  s+=`<circle cx="150" cy="600" r="13" fill="#fff" stroke="#2a2a2a" stroke-width="1.8"/>`+T(170,596,"pelvic plexus ganglia",{fs:11})+T(170,609,"(close to the organ)",{fs:11,c:"#888"});
+  s+=T(140,520,"Pelvic splanchnic nn.",{fs:11,c:BOXC[2],t:"rotate(-90 140 520)",a:"middle"});
+  c.pel.forEach((b,i)=>{const [x,y,w,h]=bx[i];s+=box(x,y,w,h,b[0],b[1])});
+  s+=T(380,600,"Bypasses the sympathetic chain:",{fs:11.5,w:600,c:"#c7671a"})+T(380,615,"no WRC below L2/3",{fs:11.5,c:"#c7671a"});}
+ if(c.extra==="p3"){const b=c.box||["Heart &amp; lungs","(thoracic viscera)"];s+=box(300,592,220,b[1]?40:30,b[0],b[1]);
+  s+=T(356,524,c.spl||"Cardiopulmonary splanchnic nn. (T1–T4)",{fs:11,c:BOXC[2],t:"rotate(-90 356 524)"});}
+ if(c.extra==="p4"){const g=c.gang||["prevertebral","ganglion"],b=c.box||["Abdominal &amp; pelvic viscera",""];
+  s+=`<rect x="525" y="548" width="14" height="96" fill="#d6453c"/>`+T(532,600,"vessel",{fs:10,c:"#fff",a:"middle",t:"rotate(-90 532 600)"});
+  s+=`<circle cx="484" cy="586" r="13" fill="#fff" stroke="#2a2a2a" stroke-width="1.8"/>`+T(470,614,g[0],{fs:10.5,a:"middle"})+T(470,627,g[1],{fs:10.5,a:"middle"});
+  s+=box(400,648,256,b[1]?40:32,b[0],b[1]);
+  s+=T(392,540,c.spl||"Abdominopelvic splanchnic nn.",{fs:11,c:BOXC[2],t:"rotate(52 392 540)",a:"middle"});}
+ if(c.heads)c.heads.forEach((t,k)=>{s+=T(8,20+k*20,t,{fs:11,w:600,c:BOXC[2]})});
+ if(c.affUp)s+=T(608,22,"↑ to the brain",{fs:12,w:600,c:COL.aff});
+ for(const [x,yy,t,a] of c.tl||[])s+=T(x,yy,t,{fs:12.5,w:600,c:BOXC[2],a:a||"start"});
+ if(c.lesion)s+=lesionMark(c.lesion,c.lesLab);
+ return s+`<g class="ov"></g></svg>`}
+const preTo=i=>{const y=LV[i];return `M540,${y} C546,${y+20} 546,${y+40} 540,${y+56} C500,${y+72} 450,${y+58} 415,${y+32} C395,${y+16} 378,${y+6} 360,${ny(y,360)} L334,${ny(y,334)} C337,${y+20} 333,${y+34} 322,${y+44} L300,${GY(i)}`};
+const grcOut=i=>{const y=LV[i];return `M300,${GY(i)} L278,${y+44} C267,${y+34} 261,${y+22} 258,${ny(y,258)} L24,${ny(y,24)}`};
+const p3post=i=>`M300,${GY(i)} C326,${GY(i)+6} 340,${GY(i)+24} 344,${GY(i)+50} L346,590`;
+const P4SPL=` L300,372 C312,410 340,470 380,520 C410,555 440,578 471,586`;
+const P4POST="M484,586 L524,586 C532,586 532,594 532,604 L532,646";
+/* visceral afferent: back up the splanchnic, THROUGH the chain, out the WRC, to the DRG and dorsal horn */
+const yM=LV[1];
+const AFF_TAIL=` L300,${GY(1)} L322,${yM+44} C333,${yM+34} 337,${yM+20} 334,${ny(yM,334)} L358,${yM-1} C378,${yM-8} 400,${yM-26} 425,${yM-48} C455,${yM-75} 500,${yM-80} 540,${yM-56} L582,${yM-48}`;
+const AFF_P3=`M346,590 L344,${GY(1)+50} C340,${GY(1)+24} 326,${GY(1)+6} 300,${GY(1)}`+AFF_TAIL;
+const AFF_P4=`M532,646 L532,604 C532,594 532,586 524,586 L471,586 C440,578 410,555 380,520 C340,470 312,410 300,372`+AFF_TAIL;
+const AFF_UP=`M582,${yM-48} L604,${yM-62} L604,14`;
+const affSteps=d=>[{c:"aff",d:[d],soma:[[470,yM-71]],pass:[[300,GY(1)]]},{c:"aff2",d:[AFF_UP],soma:[[582,yM-48]]}];
+
+/* ================= PSNS figure: cord ladder with CN nuclei and target boxes (after the lecture PSNS figures) ================= */
+const BOX=[["eye","Smooth muscles of the eye","sphincter pupillae, ciliary m.",36],["lac","Lacrimal gland","",72],["sal","Submandibular &amp; sublingual","glands",106],["par","Parotid gland","",142],
+ ["ht","Heart &amp; lungs","",258],["fg","Foregut","",318],["mg","Midgut","",364],["uu","Upper urinary system,","ovaries, testes",414],["hg","Hindgut","",482],["lu","Lower urinary &amp; reproductive:","bladder, uterus, prostate, erectile",566]];
+const CN=[["CN III",34],["CN VII",58],["CN IX",82],["CN X",106]];
+const SEGS=(()=>{const a=[];let y=124;const add=(p,n,h)=>{for(let i=1;i<=n;i++){a.push([p+i,y,h]);y+=h}};add("C",8,13);add("T",12,15);add("L",5,15);add("S",5,13);return a})();
+const segY=n=>{const g=SEGS.find(s=>s[0]===n);return g[1]+g[2]/2};
+const S2=segY("S2"),S3=segY("S3"),S4=segY("S4");
+function ladderSVG(c){
+ let s=`<svg viewBox="0 0 560 640" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">`;
+ for(const [k,a0,b0,y] of BOX){const use=c.boxes.includes(k),rn=(c.rename||{})[k],a=rn?rn[0]:a0,b=rn?rn[1]:b0;
+  s+=`<rect x="10" y="${y-15}" width="196" height="30" rx="5" fill="${use?"#fff":"#f6f6f4"}" stroke="${use?"#555":"#ddd"}"/>`+T(18,b?y-2:y+4,a,{fs:11.5,w:use?600:400,c:use?"#222":"#bbb"})+(b?T(18,y+11,b,{fs:10.5,c:use?"#555":"#ccc"}):"")}
+ s+=`<path d="M412,22 L464,22 L462,116 L452,124 L424,124 L414,116 Z" fill="#fff" stroke="#555" stroke-width="1.5"/>`;
+ for(const [n,y] of CN){const use=c.cn.includes(n);s+=`<rect x="416" y="${y-9}" width="44" height="18" rx="3" fill="${use?"#3d8fd6":"#d4e6f6"}"/>`+T(438,y+4,n,{fs:10.5,a:"middle",c:use?"#fff":"#6a8db0",w:600})}
+ s+=T(470,72,"brainstem",{fs:11,c:"#888"});
+ for(const [n,y,h] of SEGS){const pel=["S2","S3","S4"].includes(n),tap=y>560?(y-560)/10:0;
+  s+=`<rect x="${426+tap}" y="${y}" width="${24-2*tap}" height="${h}" fill="${pel?(c.sac?"#3d8fd6":"#d4e6f6"):"#fff"}" stroke="#777" stroke-width="1"/>`;
+  if(["C1","T1","L1","S1"].includes(n)||pel)s+=T(456,y+h-3,n,{fs:10,c:pel?"#2a6fb0":"#999",w:pel?700:400})}
+ s+=`<path d="M427,${SEGS.at(-1)[1]+13} L438,612 L449,${SEGS.at(-1)[1]+13}" fill="#fff" stroke="#777"/>`;
+ if(!c.noCordLab)s+=T(496,300,"spinal cord",{fs:11,c:"#999",a:"middle",t:"rotate(90 496 300)"});
+ if(c.ppl)s+=`<path d="M8,${c.ppl} L300,${c.ppl}" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="8 5"/>`+T(300,c.ppl-6,"pelvic pain line",{fs:11,w:700,c:"#c0392b",a:"end"});
+ if(c.affUp)s+=T(470,16,"↑ to the brain",{fs:12,w:600,c:COL.aff});
+ for(const [x,y,t,a] of c.tl||[])s+=T(x,y,t,{fs:11,c:BOXC[2],a:a||"start"});
+ if(c.lesion)s+=lesionMark(c.lesion,c.lesLab);
+ return s+`<g class="ov"></g></svg>`}
+const vag=y=>`M416,106 C380,106 336,112 336,150 L336,${y-16} C336,${y-4} 326,${y} 306,${y} L242,${y}`;
+const vagSteps=ys=>[{c:"pre",d:ys.map(vag),soma:[[422,106]],syn:ys.map(y=>[236,y])},{c:"post",d:ys.map(y=>`M236,${y} L208,${y}`)}];
+const PEL_PRE=[S2,S3,S4].map(y=>`M432,${y} C380,${y} 330,548 300,548`);
+const pelSteps=posts=>[{c:"pre",d:PEL_PRE,soma:[[432,S2],[432,S3],[432,S4]],syn:[[294,548]]},{c:"post",d:posts}];
+const PEL_LU="M294,548 C260,548 236,566 208,566",PEL_HG="M294,548 C262,540 250,500 208,484";
+const PEL_AFF=[{c:"aff",d:[`M208,566 C236,566 262,548 294,548 C330,548 380,${S3} 426,${S3}`],soma:[[404,S3+2]]},{c:"aff2",d:[`M438,${S3} L438,22`],soma:[[438,S3]]}];
+const CRAN={
+ III:{cn:"CN III",box:"eye",d:"M416,34 C350,34 300,36 252,36",g:[246,36],p:"M246,36 L208,36",gl:"ciliary g."},
+ VIIa:{cn:"CN VII",box:"lac",d:"M416,58 C350,58 300,72 252,72",g:[246,72],p:"M246,72 L208,72",gl:"pterygopalatine g."},
+ VIIb:{cn:"CN VII",box:"sal",d:"M416,60 C350,62 300,106 252,106",g:[246,106],p:"M246,106 L208,106",gl:"submandibular g."},
+ IX:{cn:"CN IX",box:"par",d:"M416,82 C350,82 300,142 252,142",g:[246,142],p:"M246,142 L208,142",gl:"otic g."}};
+function cranV(keys){const ps=keys.map(k=>CRAN[k]);return {cfg:{cn:[...new Set(ps.map(p=>p.cn))],boxes:ps.map(p=>p.box),tl:ps.map(p=>[238,p.g[1]-9,p.gl,"start"])},
+ steps:[{c:"pre",d:ps.map(p=>p.d),soma:ps.map(p=>[422,+p.d.split(",")[1].split(" ")[0]]),syn:ps.map(p=>p.g)},{c:"post",d:ps.map(p=>p.p)}]}}
+
+/* ================= pathway definitions ================= */
+const BASES=[["p1","SNS P1 Body wall"],["p2","SNS P2 Limbs &amp; head"],["p3","SNS P3 Thorax"],["p4","SNS P4 Abdomen &amp; pelvis"],["c1","PSNS Cranial"],["c2","PSNS Vagus"],["c3","PSNS Pelvic splanchnics"],["va","Visceral afferents"]];
+const L=(st,h)=>[st,h];
+/* reusable FOM-style step lists */
+const LIST_VA=[L(0,"<b>1st-order neuron</b>: visceral sensory fibre runs back along the <b class=pl>splanchnic nerve</b>, through the <b class=pl>sympathetic chain</b> without synapsing, out the WRC into the spinal nerve"),
+ L(0,"cell body in the <b class=pl>dorsal root ganglion</b>; enters by the dorsal root and synapses in the <b class=pl>dorsal grey horn</b>"),
+ L(1,"<b>2nd-order neuron</b> carries it up to the brain, which is used to body-wall input at those levels and so <b>misreads it as body-wall pain</b> (referred pain: diffuse, achy)")];
+
+const U={};
+U.fom={course:"FOM",name:"Introduction to the Nervous System",lec:"Block 2, Week 5: the general routes. Everything here is relevant, nothing is blacked out.",
+ facts:`<dt class=s>Sympathetic</dt><dd>Thoracolumbar (T1–L2/3): four pathways. Short pre-SF, synapse in the chain, long post-SF (P4 is the exception).</dd><dt class=p>Parasympathetic</dt><dd>Craniosacral (4 cranial nerves + S2–S4): three pathways. Long pre-SF, synapse in a ganglion near the target, short post-SF.</dd><dt class=a>Visceral afferents</dt><dd>Travel back along the autonomic routes; pain is referred to the dermatomes of the cord levels they enter.</dd>`,
+ routes:[
+ {id:"p1",base:"p1",sys:"s",name:"SNS Pathway 1: to the body wall of the trunk",key:"Synapse at the SAME level",fig:"chain",
+  v:[{cfg:{labs:["T5","T6","T7"],iml:[1,1,1],tl:[[26,ny(LV[1],30)-16,"→ Body wall (trunk)"]]},steps:[{c:"pre",d:[preTo(1)],soma:[[540,LV[1]]],syn:[[300,GY(1)]]},{c:"post",d:[grcOut(1)]}]}],
+  list:[L(0,"<b>Pre-SF</b> (short): cell body in the <b class=pl>intermediolateral horn</b>; out the ventral root and spinal nerve"),
+   L(0,"enters the <b class=pl>sympathetic chain</b> at its own level (via the WRC) and <b>synapses at the same level</b>"),
+   L(1,"<b>Post-SF</b> (long): exits at the same level (via the GRC) into the <b class=pl>ventral ramus</b> and travels with somatic nerves to the body wall")],
+  tgt:"<b>Targets</b> in the trunk (T1–L2/3): blood vessels (vasomotion), sweat glands (sudomotion), arrector pili (pilomotion)",len:[1,4]},
+ {id:"p2",base:"p2",sys:"s",name:"SNS Pathway 2: to the limbs and head",key:"Descends or ascends the chain, synapses at a DIFFERENT level",fig:"chain",vl:["Lower limb","Upper limb","Head"],
+  v:[{cfg:{labs:["L1","L2","S1"],iml:[1,1,0],gap:1,tl:[[26,ny(LV[2],30)-16,"→ Lower limb"]]},steps:[{c:"pre",d:[preTo(1)+` L300,${GY(2)}`],soma:[[540,LV[1]]],syn:[[300,GY(2)]]},{c:"post",d:[grcOut(2)]}]},
+   {cfg:{labs:["C7","T1","T2"],iml:[0,1,1],tl:[[26,ny(LV[0],30)-16,"→ Upper limb"]]},steps:[{c:"pre",d:[preTo(1)+` L300,${GY(0)}`],soma:[[540,LV[1]]],syn:[[300,GY(0)]]},{c:"post",d:[grcOut(0)]}]},
+   {cfg:{labs:["C7","T1","T2"],iml:[0,1,1],scg:1,tl:[[26,18,"→ Head: dilates the pupil (travels with arteries)"]]},steps:[{c:"pre",d:[preTo(1)+" L300,46"],soma:[[540,LV[1]]],syn:[[300,46]]},{c:"post",d:["M300,46 C300,30 292,22 270,22 L26,22"]}]}],
+  list:[L(0,"<b>Pre-SF</b>: cell body in the <b class=pl>intermediolateral horn</b>; enters the <b class=pl>sympathetic chain</b> at its own level"),
+   L(0,"then <b>descends (or ascends)</b> along the chain"),
+   L(0,"<b>synapses at a different level</b>: lower limb in the <b class=pl>L2–S3 ganglia</b>, upper limb in the <b class=pl>cervical ganglia</b>, head in the <b class=pl>superior cervical ganglion</b>"),
+   L(1,"<b>Post-SF</b> (long): exits at the level of the synapse (via the GRC) to travel with somatic nerves to the target")],
+  tgt:"<b>Why it climbs or drops:</b> only T1–L2/3 have an IML and WRC, but every spinal nerve gets a GRC, so the limbs and head are reached from ganglia above and below",len:[1,4]},
+ {id:"p3",base:"p3",sys:"s",name:"SNS Pathway 3: to the thorax",key:"Synapse WITHIN the chain, leave by a splanchnic nerve",fig:"chain",
+  v:[{cfg:{labs:["T1","T2","T3"],iml:[1,1,1],extra:"p3"},steps:[{c:"pre",d:[preTo(1),preTo(1)+` L300,${GY(2)}`],soma:[[540,LV[1]]],syn:[[300,GY(1)],[300,GY(2)]]},{c:"post",d:[p3post(1),p3post(2)]}]}],
+  list:[L(0,"<b>Pre-SF</b>: enters the <b class=pl>sympathetic chain</b> at its originating level"),
+   L(0,"<b>synapses</b> with one or more post-SF neurons at the <b>same or different levels</b>"),
+   L(1,"<b>Post-SF</b>: leaves the chain <b>NOT through the rami</b> but through a separate branch, the <b class=pl>cardiopulmonary splanchnic nerves (T1–T4)</b>, to the autonomic plexuses")],
+  tgt:"<b>Targets</b> viscera of the thoracic cavity: ↑ heart rate and contractility, dilates bronchioles",len:[1,4]},
+ {id:"p4",base:"p4",sys:"s",name:"SNS Pathway 4: to the abdomen and pelvis",key:"Passes through the chain WITHOUT synapsing; synapses outside it",fig:"chain",
+  v:[{cfg:{labs:["T4","T5","T6"],iml:[1,1,1],extra:"p4"},steps:[{c:"pre",d:[preTo(1)+P4SPL],soma:[[540,LV[1]]],pass:[[300,GY(1)]],syn:[[484,586]]},{c:"post",d:[P4POST]}]}],
+  list:[L(0,"<b>Pre-SF</b> (long, the exception): enters the chain at the level it left the cord"),
+   L(0,"<b>passes through the chain without synapsing</b> and leaves as an <b class=pl>abdominopelvic splanchnic nerve (T5–L2/3)</b>"),
+   L(0,"<b>synapses outside the chain</b> in a <b class=pl>prevertebral ganglion</b> close to the target"),
+   L(1,"<b>Post-SF</b> (short): travels with the <b class=pl>blood vessels</b> to the viscera")],
+  tgt:"<b>Targets</b> viscera of the abdominal and pelvic cavities through the thoracic and abdominopelvic splanchnic nerves (T5–T12): constricts GI vessels, ↓ peristalsis",len:[4,1]},
+ {id:"c1",base:"c1",sys:"p",name:"Parasympathetic 1: from the cranial nerves",key:"CN III, VII, IX → 4 ganglia in the head → ride with CN V",fig:"ladder",
+  vl:["All four","CN III","CN VII (tears)","CN VII (saliva)","CN IX"],v:[cranV(["III","VIIa","VIIb","IX"]),cranV(["III"]),cranV(["VIIa"]),cranV(["VIIb"]),cranV(["IX"])],
+  list:[L(0,"<b>Pre-SF</b> (long): from <b class=pl>CN III, VII and IX</b>, arising from specific nuclei in the CNS (the vagus is its own pathway)"),
+   L(0,"<b>synapses</b> at one of <b>four parasympathetic ganglia in the head</b>: <b class=pl>ciliary</b> (III), <b class=pl>pterygopalatine</b> and <b class=pl>submandibular</b> (VII), <b class=pl>otic</b> (IX)"),
+   L(1,"<b>Post-SF</b> (short): travels with branches of the <b class=pl>trigeminal nerve (CN V)</b> to the head and neck")],
+  tgt:"<b>Targets</b> smooth muscle and glands of the head and neck: lacrimation, salivation (and the pupil sphincter / ciliary muscle via CN III)",len:[4,1]},
+ {id:"c2",base:"c2",sys:"p",name:"Parasympathetic 2: from the vagus nerve (CN X)",key:"One long nerve, synapses in plexuses right at the organs",fig:"ladder",
+  v:[{cfg:{cn:["CN X"],boxes:["ht","fg","mg","uu"],tl:[[262,250,"cardiac &amp; pulmonary plexuses"]]},steps:vagSteps([258,318,364,414])}],
+  list:[L(0,"<b>Pre-SF</b> (long): arises from an array of <b class=pl>nuclei in the CNS</b> (medulla) and runs the whole way in the <b class=pl>vagus nerve</b>"),
+   L(0,"<b>synapses</b> in ganglia <b>within autonomic plexuses</b>, close to the thoracic and abdominal viscera"),
+   L(1,"<b>Post-SF</b> (relatively short): from the autonomic plexus to the target")],
+  tgt:"<b>Targets</b> glands and smooth muscle of viscera in the thoracic and abdominal cavities (heart and lungs, foregut, midgut)",len:[5,1]},
+ {id:"c3",base:"c3",sys:"p",name:"Parasympathetic 3: from the pelvic splanchnics",key:"S2–S4 → pelvic plexus → hindgut and pelvis",fig:"ladder",
+  v:[{cfg:{cn:[],sac:1,boxes:["hg","lu"],tl:[[300,536,"pelvic plexus","middle"]]},steps:pelSteps([PEL_LU,PEL_HG])}],
+  list:[L(0,"<b>Pre-SF</b> (long): cell bodies in the <b class=pl>lateral grey horn at S2–S4</b>"),
+   L(0,"ventral root → spinal nerve → ventral ramus → leaves as the <b class=pl>pelvic splanchnic nerves</b> to the autonomic plexuses"),
+   L(0,"<b>synapses</b> in ganglia <b>within the autonomic plexuses</b> (pelvic plexus), close to the viscera"),
+   L(1,"<b>Post-SF</b> (comparatively short): from the plexus to the target")],
+  tgt:"<b>Targets</b> glands and smooth muscle of the distal abdominal (hindgut) and pelvic viscera: urination, defecation, sexual arousal",len:[5,1]},
+ {id:"va",base:"va",sys:"a",name:"Visceral afferents and referred pain",key:"Pain runs BACKWARDS along the autonomic route",vl:["With the sympathetics","With the parasympathetics"],
+  v:[{fig:"chain",cfg:{labs:["T4","T5","T6"],iml:[1,1,1],extra:"p3",box:["Viscera","(via a splanchnic nerve)"],spl:"thoracoabdominal splanchnic n.",affUp:1},steps:affSteps(AFF_P3)},
+   {fig:"ladder",cfg:{cn:[],sac:1,boxes:["lu"],affUp:1,ppl:530,tl:[[300,536,"pelvic plexus","middle"]]},steps:PEL_AFF,
+    list:[L(0,"<b>1st-order neuron</b>: from viscera <b>below the pelvic pain line</b>, back along the <b class=pl>pelvic splanchnic nerves</b>"),L(0,"cell body in the <b class=pl>S2–S4 dorsal root ganglia</b>; synapses in the dorsal grey horn"),L(1,"<b>2nd-order neuron</b> up to the brain: pain is referred to the <b>S2–S4</b> dermatomes")]}],
+  list:LIST_VA,tgt:"<b>Rule:</b> follow the sympathetics to <b>T1–L3</b>; follow the parasympathetics to <b>S2–S4</b>. The <b>pelvic pain line</b> (lower limit of the peritoneum) decides which"}]};
+
+U.resp={course:"POM1",name:"Respiratory",lec:"Autonomic innervation of the lungs (pulmonary plexuses).",
+ facts:`<dt class=s>Sympathetic</dt><dd>Pre-SF from the IML of <b>T1–T6</b> → synapse in sympathetic ganglia at the <b>same level</b> → post-SF via <b>cardiopulmonary splanchnics</b> to the pulmonary plexuses. <b>Bronchodilation.</b></dd><dt class=p>Parasympathetic</dt><dd>Via the <b>vagus nerves</b>: <b>bronchoconstriction</b>, ↑ bronchial gland secretion.</dd><dt class=a>Afferents</dt><dd>Pain (ischemia, chemical irritants, excessive stretch) runs back along the sympathetics → referred to <b>T1–T6</b>. Intercostal nerves supply the costal parietal pleura; phrenic nerves supply mediastinal and diaphragmatic pleura → refers to <b>C3–C5</b>.</dd>`,
+ routes:[
+ {id:"r_s",base:"p3",sys:"s",name:"Lungs: sympathetic (P3)",key:"T1–T6, synapse at the SAME level, cardiopulmonary splanchnics",fig:"chain",
+  v:[{cfg:{labs:["T2","T3","T4"],iml:[1,1,1],extra:"p3",box:["Lungs: pulmonary plexuses","bronchodilation"],spl:"Cardiopulmonary splanchnic nn. (T1–T6)"},steps:[{c:"pre",d:[preTo(1)],soma:[[540,LV[1]]],syn:[[300,GY(1)]]},{c:"post",d:[p3post(1)]}]}],
+  list:[L(0,"<b>Pre-SF</b>: originates in the <b class=pl>IML of T1–T6</b>"),L(0,"<b>synapses</b> in sympathetic ganglia at the <b>same level</b>"),L(1,"<b>Post-SF</b>: leaves via the <b class=pl>cardiopulmonary splanchnics</b> to the <b class=pl>pulmonary plexuses</b>")],
+  tgt:"<b>Effect:</b> regulates <b>bronchodilation</b>",len:[1,4]},
+ {id:"r_v",base:"c2",sys:"p",name:"Lungs: parasympathetic (vagus)",key:"Vagus → pulmonary plexus",fig:"ladder",
+  v:[{cfg:{cn:["CN X"],boxes:["ht"],rename:{ht:["Lungs (pulmonary plexuses)",""]},tl:[[262,250,"pulmonary plexus"]]},steps:vagSteps([258])}],
+  list:[L(0,"<b>Pre-SF</b> (long): in the <b class=pl>vagus nerve</b>"),L(0,"<b>synapses</b> in ganglia of the <b class=pl>pulmonary plexuses</b>"),L(1,"<b>Post-SF</b> (short) to bronchial smooth muscle and glands")],
+  tgt:"<b>Effect:</b> <b>bronchoconstriction</b>, ↑ bronchial gland secretion",len:[5,1]},
+ {id:"r_a",base:"va",sys:"a",name:"Lungs: visceral afferents",key:"Referred to T1–T6 (pleura: C3–C5 via phrenic)",fig:"chain",
+  v:[{cfg:{labs:["T1","T2–T5","T6"],iml:[1,1,1],extra:"p3",box:["Lungs","ischemia, irritants, stretch"],spl:"Cardiopulmonary splanchnic nn. (T1–T6)",affUp:1},steps:affSteps(AFF_P3)}],
+  list:[L(0,"<b>General visceral afferents</b> carry pain from the lungs <b>retrograde along the sympathetic</b> route: cardiopulmonary splanchnics → chain → spinal nerve"),L(0,"cell body in the <b class=pl>DRG (T1–T6)</b>; synapses in the dorsal horn"),L(1,"to the brain, which reads it as <b>body-wall pain over T1–T6</b>: referred")],
+  tgt:"<b>Pleura:</b> intercostal nerves → costal parietal pleura (local). Phrenic nerves → mediastinal and diaphragmatic pleura → refers to <b>C3–C5</b>"}]};
+
+U.cardio={course:"POM1",name:"Cardio",lec:"Autonomic innervation of the heart (cardiac plexus).",
+ facts:`<dt class=s>Sympathetic</dt><dd>Via <b>T1–T4/5 cardiopulmonary splanchnics</b> through the cardiac plexus: ↑ SA node rate, ↑ force of contraction, ↑ dilation of coronary vessels.</dd><dt class=p>Parasympathetic</dt><dd>Via the <b>vagus nerves</b>: ↓ SA node rate, ↓ force of contraction, constriction of coronary vessels.</dd><dt class=a>Afferents</dt><dd>Pain from ischemia and metabolic by-products runs back along the sympathetics → referred to <b>T1–T4/5</b>. Phrenic nerves supply the pericardial sac: pericarditis refers to <b>C3–C5</b>.</dd>`,
+ routes:[
+ {id:"h_s",base:"p3",sys:"s",name:"Heart: sympathetic (P3)",key:"T1–T4/5 cardiopulmonary splanchnics → cardiac plexus",fig:"chain",
+  v:[{cfg:{labs:["T1","T2","T3"],iml:[1,1,1],extra:"p3",box:["Heart (cardiac plexus)","↑ rate, ↑ force, coronary dilation"],spl:"Cardiopulmonary splanchnic nn. (T1–T4/5)"},steps:[{c:"pre",d:[preTo(1),preTo(1)+` L300,${GY(2)}`],soma:[[540,LV[1]]],syn:[[300,GY(1)],[300,GY(2)]]},{c:"post",d:[p3post(1),p3post(2)]}]}],
+  list:[L(0,"<b>Pre-SF</b>: IML of <b class=pl>T1–T4/5</b>, into the sympathetic chain"),L(0,"<b>synapses</b> in the chain ganglia"),L(1,"<b>Post-SF</b>: <b class=pl>cardiopulmonary splanchnics</b> through the <b class=pl>cardiac plexus</b> to the heart")],
+  tgt:"<b>Effect:</b> ↑ rate of SA node pacing, ↑ force of contraction, ↑ dilation of coronary vessels",len:[1,4]},
+ {id:"h_v",base:"c2",sys:"p",name:"Heart: parasympathetic (vagus)",key:"Vagus → cardiac plexus",fig:"ladder",
+  v:[{cfg:{cn:["CN X"],boxes:["ht"],rename:{ht:["Heart (cardiac plexus)",""]},tl:[[262,250,"cardiac plexus"]]},steps:vagSteps([258])}],
+  list:[L(0,"<b>Pre-SF</b> (long): in the <b class=pl>vagus nerve</b>"),L(0,"<b>synapses</b> in ganglia of the <b class=pl>cardiac plexus</b>"),L(1,"<b>Post-SF</b> (short) to the SA node, myocardium and coronary vessels")],
+  tgt:"<b>Effect:</b> ↓ rate of SA node pacing, ↓ force of contraction, constriction of coronary vessels",len:[5,1]},
+ {id:"h_a",base:"va",sys:"a",name:"Heart: visceral afferents",key:"Referred to T1–T4/5 (pericarditis: C3–C5)",fig:"chain",
+  v:[{cfg:{labs:["T1","T2–T4","T5"],iml:[1,1,1],extra:"p3",box:["Heart","ischemia, metabolic by-products"],spl:"Cardiopulmonary splanchnic nn. (T1–T4/5)",affUp:1},steps:affSteps(AFF_P3)}],
+  list:[L(0,"<b>General visceral afferents</b> carry pain from the heart <b>retrograde along the sympathetic</b> route"),L(0,"cell body in the <b class=pl>DRG (T1–T4/5)</b>; synapses in the dorsal horn"),L(1,"to the brain, which reads it as <b>body-wall pain over T1–T4/5</b> (chest, left arm): referred")],
+  tgt:"<b>Pericardium:</b> phrenic nerves are sensory to the pericardial sac, so pericarditis pain can be referred to <b>C3–C5</b>"}]};
+
+const GI_V=[["Greater splanchnic → celiac","T5","T6–T8","T9","Greater splanchnic n.",["celiac","ganglion"]],["Lesser splanchnic → SMG","T10","T11","T12","Lesser / least splanchnic nn.",["superior mesenteric","ganglion"]],["Lumbar splanchnic → IMG","T12","L1","L2","Lumbar splanchnic nn.",["inferior mesenteric","ganglion"]]];
+U.gi={course:"POM1",name:"GI",lec:"Sympathetics and parasympathetics of the intestines.",
+ facts:`<dt class=s>Sympathetic</dt><dd>Pre-SF from <b>T9–L2 IML</b> (your diagram: greater splanchnic T5–T9 → celiac) passes through the chain <b>without synapsing</b> → <b>thoracic, lumbar or sacral splanchnic</b> nerves → synapse in ganglia <b>over the abdominal aorta</b> (celiac, superior and inferior mesenteric) → short post-SF with the <b>blood vessels</b>. <b>Inhibits peristalsis, vasoconstriction.</b></dd><dt class=p>Parasympathetic</dt><dd>Pre-SF in the <b>vagus (CN X)</b> or the <b>sacral (pelvic) splanchnics S2–S4</b> → synapse in ganglia <b>within the wall of the intestine</b> → very short post-SF. <b>Stimulates peristalsis, vasodilation.</b></dd>`,
+ routes:[
+ {id:"g_s",base:"p4",sys:"s",name:"Intestines: sympathetic (P4)",key:"Through the chain → splanchnic → ganglia over the aorta",fig:"chain",vl:GI_V.map(g=>g[0]),
+  v:GI_V.map(g=>({cfg:{labs:[g[1],g[2],g[3]],iml:[1,1,1],extra:"p4",spl:g[4],gang:g[5],box:["Intestines","inhibits peristalsis, vasoconstriction"]},steps:[{c:"pre",d:[preTo(1)+P4SPL],soma:[[540,LV[1]]],pass:[[300,GY(1)]],syn:[[484,586]]},{c:"post",d:[P4POST]}]})),
+  list:[L(0,"<b>Pre-SF</b>: from the <b class=pl>T9–L2 IML</b>"),L(0,"<b>passes through the chain without synapsing</b>; leaves via a <b class=pl>thoracic, lumbar or sacral splanchnic nerve</b>"),L(0,"<b>synapses</b> in ganglia <b>over the abdominal aorta</b>: <b class=pl>celiac, superior mesenteric, inferior mesenteric</b>"),L(1,"<b>Post-SF</b> (comparatively short): travels with the <b class=pl>blood vessels</b>")],
+  tgt:"<b>Function:</b> inhibits peristalsis, vasoconstriction",len:[4,1]},
+ {id:"g_v",base:"c2",sys:"p",name:"Intestines: parasympathetic (vagus)",key:"Vagus → ganglia IN the gut wall (foregut, midgut)",fig:"ladder",
+  v:[{cfg:{cn:["CN X"],boxes:["fg","mg"],rename:{mg:["Midgut","to ~2/3 of transverse colon"]}},steps:vagSteps([318,364])}],
+  list:[L(0,"<b>Pre-SF</b>: <b class=pl>vagus nerve (CN X)</b>"),L(0,"<b>synapses</b> in ganglia <b>within the wall</b> of the intestines"),L(1,"<b>Post-SF</b>: comparatively short")],
+  tgt:"<b>Function:</b> stimulates peristalsis, vasodilation. The vagus reaches the foregut and midgut; beyond that the pelvic splanchnics take over",len:[5,1]},
+ {id:"g_p",base:"c3",sys:"p",name:"Intestines: parasympathetic (sacral splanchnics)",key:"S2–S4 → ganglia in the wall of the hindgut",fig:"ladder",
+  v:[{cfg:{cn:[],sac:1,boxes:["hg"],tl:[[300,536,"plexus","middle"]]},steps:pelSteps([PEL_HG])}],
+  list:[L(0,"<b>Pre-SF</b>: <b class=pl>sacral (pelvic) splanchnics, S2–S4</b>"),L(0,"<b>synapses</b> in ganglia <b>within the wall</b> of the intestines"),L(1,"<b>Post-SF</b>: comparatively short")],
+  tgt:"<b>Function:</b> stimulates peristalsis, vasodilation (hindgut)",len:[5,1]}]};
+
+U.gu={course:"POM1",name:"GU",lec:"Kidneys and ureters: sympathetic, parasympathetic and visceral afferents.",
+ facts:`<dt class=s>Sympathetic</dt><dd><b>Kidneys:</b> IML <b>T10–L1</b> → lesser and least splanchnic nerves → synapse on <b>aorticorenal ganglia</b> → renal plexus. <b>Ureters:</b> IML <b>T11–L2</b> → lesser and least splanchnics → aorticorenal ganglia and/or <b>hypogastric plexus ganglia</b> → ureteric plexus. Both: <b>vasoconstriction</b>.</dd><dt class=p>Parasympathetic</dt><dd><b>Kidneys → CN X</b>. <b>Ureters → S2–S4</b> via pelvic splanchnic nerves.</dd><dt class=a>Afferents</dt><dd>Travel back with the sympathetics: kidney → <b>T10–L1</b>; ureter → <b>T11–L2</b> (loin to groin: ureteric stone).</dd>`,
+ routes:[
+ {id:"u_s",base:"p4",sys:"s",name:"Kidneys and ureters: sympathetic (P4)",key:"Lesser & least splanchnics → aorticorenal ganglia",fig:"chain",vl:["Kidneys","Ureters"],
+  v:[{cfg:{labs:["T10","T11","L1"],iml:[1,1,1],extra:"p4",spl:"Lesser &amp; least splanchnic nn.",gang:["aorticorenal","ganglia"],box:["Kidneys (renal plexus)","vasoconstriction"]},steps:[{c:"pre",d:[preTo(1)+P4SPL],soma:[[540,LV[1]]],pass:[[300,GY(1)]],syn:[[484,586]]},{c:"post",d:[P4POST]}],
+    list:[L(0,"<b>Pre-SF</b>: from the <b class=pl>IML T10–L1</b>"),L(0,"through the chain → <b class=pl>lesser and least splanchnic nerves</b>"),L(0,"<b>synapses</b> on the <b class=pl>aorticorenal ganglia</b>"),L(1,"<b>Post-SF</b>: <b class=pl>renal plexus</b> → kidneys")]},
+   {cfg:{labs:["T11","T12","L2"],iml:[1,1,1],extra:"p4",spl:"Lesser &amp; least splanchnic nn.",gang:["aorticorenal &amp;/or","hypogastric ganglia"],box:["Ureters (ureteric plexus)","vasoconstriction"]},steps:[{c:"pre",d:[preTo(1)+P4SPL],soma:[[540,LV[1]]],pass:[[300,GY(1)]],syn:[[484,586]]},{c:"post",d:[P4POST]}],
+    list:[L(0,"<b>Pre-SF</b>: from the <b class=pl>IML T11–L2</b>"),L(0,"through the chain → <b class=pl>lesser and least splanchnic nerves</b>"),L(0,"<b>synapses</b> on the <b class=pl>aorticorenal ganglia</b> and/or <b class=pl>hypogastric plexus ganglia</b>"),L(1,"<b>Post-SF</b>: <b class=pl>ureteric plexus</b> → ureters")]}],
+  tgt:"<b>Function:</b> vasoconstriction",len:[4,1]},
+ {id:"u_v",base:"c2",sys:"p",name:"Kidneys: parasympathetic (vagus)",key:"Kidneys → CN X",fig:"ladder",
+  v:[{cfg:{cn:["CN X"],boxes:["uu"],rename:{uu:["Kidneys",""]},tl:[[262,406,"renal plexus"]]},steps:vagSteps([414])}],
+  list:[L(0,"<b>Pre-SF</b>: <b class=pl>vagus nerve (CN X)</b>"),L(0,"<b>synapses</b> in ganglia near the kidney"),L(1,"<b>Post-SF</b>: short, to the kidney")],tgt:"<b>Kidneys</b> get their parasympathetics from the vagus",len:[5,1]},
+ {id:"u_p",base:"c3",sys:"p",name:"Ureters: parasympathetic (pelvic splanchnics)",key:"Ureters → S2–S4 via pelvic splanchnics",fig:"ladder",
+  v:[{cfg:{cn:[],sac:1,boxes:["lu"],rename:{lu:["Ureters",""]},tl:[[300,536,"pelvic plexus","middle"]]},steps:pelSteps([PEL_LU])}],
+  list:[L(0,"<b>Pre-SF</b>: <b class=pl>S2–S4</b>, out as the <b class=pl>pelvic splanchnic nerves</b>"),L(0,"<b>synapses</b> in ganglia within the pelvic plexus"),L(1,"<b>Post-SF</b>: short, to the ureter")],tgt:"<b>Ureters</b> get their parasympathetics from S2–S4",len:[5,1]},
+ {id:"u_a",base:"va",sys:"a",name:"Kidneys and ureters: visceral afferents",key:"Back with the sympathetics: loin to groin",fig:"chain",vl:["Kidney (T10–L1)","Ureter (T11–L2)"],
+  v:[{cfg:{labs:["T10","T11–T12","L1"],iml:[1,1,1],extra:"p4",spl:"Lesser &amp; least splanchnic nn.",gang:["aorticorenal","ganglia"],box:["Kidney",""],affUp:1},steps:affSteps(AFF_P4)},
+   {cfg:{labs:["T11","T12–L1","L2"],iml:[1,1,1],extra:"p4",spl:"Lesser &amp; least splanchnic nn.",gang:["aorticorenal / hypo-","gastric ganglia"],box:["Ureter","e.g. a ureteric stone"],affUp:1},steps:affSteps(AFF_P4)}],
+  list:[L(0,"<b>General visceral afferents</b> travel <b>retrograde with the sympathetics</b>: plexus → through the ganglion → splanchnic → chain → spinal nerve"),L(0,"cell body in the <b class=pl>DRG</b> (kidney T10–L1; ureter T11–L2); synapses in the dorsal horn"),L(1,"to the brain: pain referred to those dermatomes, <b>loin to groin</b>")],
+  tgt:"<b>Ureteric stone:</b> pain sweeps from the loin (T11–T12) to the groin (L1–L2) as the stone moves down"}]};
+
+U.repro={course:"POM2",name:"Repro",lec:"Female reproductive tract: nerve supply (and the pelvic pain line).",
+ facts:`<dt class=s>Sympathetic</dt><dd>Pre-SF in the IML of <b>T11/12–L2</b> → through the chain <b>without synapsing</b> → <b>lumbar splanchnic nerves</b> → synapse in <b>prevertebral ganglia and the inferior hypogastric plexus</b> → post-SF through the superior and inferior hypogastric plexuses. May cause <b>uterine contraction and vasoconstriction</b> (hormones complicate this).</dd><dt class=p>Parasympathetic</dt><dd>Pre-SF from <b>S2–S4</b> → <b>pelvic splanchnics</b> → synapse in the <b>inferior hypogastric and pelvic plexuses</b> → short post-SF. May cause <b>uterine inhibition and vasodilation</b>.</dd><dt class=a>Afferents</dt><dd><b>Above the pelvic pain line</b> (fundus, body, tubes, ovaries) → with the sympathetics → <b>T11/12–L2</b> (mid-trunk, back, flank). <b>Below</b> (cervix, vagina) → with the parasympathetics → <b>S2–S4</b> (gluteal region, thigh, leg).</dd><dt class=n>Somatic</dt><dd><b>Pudendal nerve (S2–S4)</b>: sensory to most of the perineum, motor to the perineal muscles. Not autonomic. Contractions in menses and childbirth are hormonal, not nerve-driven.</dd>`,
+ routes:[
+ {id:"f_s",base:"p4",sys:"s",name:"Uterus: sympathetic (P4)",key:"T11/12–L2 → lumbar splanchnics → inferior hypogastric plexus",fig:"chain",
+  v:[{cfg:{labs:["T11","T12","L2"],iml:[1,1,1],extra:"p4",spl:"Lumbar splanchnic nn.",gang:["prevertebral g. &amp;","inf. hypogastric plexus"],box:["Uterus, tubes, ovaries","contraction, vasoconstriction"]},steps:[{c:"pre",d:[preTo(1)+P4SPL],soma:[[540,LV[1]]],pass:[[300,GY(1)]],syn:[[484,586]]},{c:"post",d:[P4POST]}]}],
+  list:[L(0,"<b>Pre-SF</b>: IML of <b class=pl>T11/12–L2</b>"),L(0,"<b>passes through the chain without synapsing</b>; leaves via the <b class=pl>lumbar splanchnic nerves</b>"),L(0,"<b>synapses</b> in <b class=pl>prevertebral ganglia</b> and the <b class=pl>inferior hypogastric plexus</b>"),L(1,"<b>Post-SF</b>: through the superior and inferior hypogastric plexuses to the pelvic viscera")],
+  tgt:"<b>Effect:</b> may cause uterine contraction and vasoconstriction, but hormonal control complicates this",len:[4,1]},
+ {id:"f_p",base:"c3",sys:"p",name:"Uterus: parasympathetic (pelvic splanchnics)",key:"S2–S4 → inferior hypogastric / pelvic plexuses",fig:"ladder",
+  v:[{cfg:{cn:[],sac:1,boxes:["lu"],rename:{lu:["Uterus, cervix, vagina",""]},tl:[[300,536,"inf. hypogastric plexus","middle"]]},steps:pelSteps([PEL_LU])}],
+  list:[L(0,"<b>Pre-SF</b>: <b class=pl>S2–S4</b> spinal segments"),L(0,"to the plexuses via the <b class=pl>pelvic splanchnic nerves</b>"),L(0,"<b>synapses</b> in ganglia within the <b class=pl>inferior hypogastric and pelvic plexuses</b>"),L(1,"<b>Post-SF</b>: comparatively short, to the reproductive viscera")],
+  tgt:"<b>Effect:</b> may cause uterine inhibition and vasodilation (again, hormones complicate this)",len:[5,1]},
+ {id:"f_a",base:"va",sys:"a",name:"Uterus: visceral afferents and the pelvic pain line",key:"Above the line → T11/12–L2; below → S2–S4",vl:["Above the line (fundus, body)","Below the line (cervix, vagina)"],
+  v:[{fig:"chain",cfg:{labs:["T11","T12","L2"],iml:[1,1,1],extra:"p4",spl:"Lumbar splanchnic nn.",gang:["inferior","hypogastric plexus"],box:["Fundus, body, tubes, ovaries","above the pelvic pain line"],affUp:1},steps:affSteps(AFF_P4),
+    list:[L(0,"From organs <b>above the pelvic pain line</b> (fundus and body of the uterus, tubes, ovaries), pain travels <b>retrograde with the sympathetics</b>"),L(0,"cell body in the <b class=pl>T11/12–L2 DRG</b>"),L(1,"perceived as coming from the <b>T11/12–L2 dermatomes</b>: mid-trunk, back, flank")]},
+   {fig:"ladder",cfg:{cn:[],sac:1,boxes:["lu"],rename:{lu:["Cervix &amp; upper vagina","below the pelvic pain line"]},ppl:530,affUp:1,tl:[[300,536,"pelvic plexus","middle"]]},steps:PEL_AFF,
+    list:[L(0,"From organs <b>below the pelvic pain line</b> (cervix, vagina), pain travels <b>retrograde with the parasympathetics</b> (pelvic splanchnics)"),L(0,"cell body in the <b class=pl>S2–S4 DRG</b>"),L(1,"perceived as coming from the <b>S2–S4 dermatomes</b>: posterior gluteal region, thigh, leg")]}],
+  list:[],tgt:"<b>Pelvic pain line</b> = the lower limit of the peritoneum. Childbirth: a lumbar epidural blocks from the waist down; a caudal (S2–S4) block still lets her feel contractions"}]};
+
+const HEADS=["Eye: dilator pupillae, sup. tarsal m.","Lacrimal gland: ↓ tears","Salivary glands: vasoconstriction","Parotid: vasoconstriction"];
+const HEAD_POST=[16,36,56,76].map(y=>`M300,46 C288,${y} 262,${y} 222,${y}`);
+const NC=(nuc,pre,syn,post,fn,sns)=>[L(0,`<b>Nucleus:</b> <b class=pl>${nuc}</b>`),L(0,`<b>Pre-SF:</b> ${pre}`),L(0,`<b>Synapse:</b> <b class=pl>${syn}</b>`),L(1,`<b>Post-SF:</b> ${post}`),L(1,`<b>Function:</b> ${fn}`),L(1,`<b>Sympathetic partner:</b> ${sns}`)];
+U.neuro={course:"POM2",name:"Neuro",lec:"Autonomic Nervous System: the four cranial parasympathetic ganglia, sympathetics to the head, Horner syndrome vs CN III palsy, and bladder control.",
+ facts:`<dt class=p>Cranial PSNS</dt><dd>Four ganglia: <b>ciliary</b> (III), <b>pterygopalatine</b> and <b>submandibular</b> (VII), <b>otic</b> (IX); post-SF ride on CN V.</dd><dt class=s>Head SNS</dt><dd>All synapse in the <b>superior cervical ganglion</b>; post-SF follow the carotid arteries.</dd><dt class=n>Dysfunction</dt><dd><b>Horner</b> (cervical sympathetic trunk): miosis, mild ptosis, flushing, anhidrosis. <b>CN III palsy</b>: dilated pupil, no accommodation, complete ptosis, down and out.</dd><dt class=n>Bladder</dt><dd>PSNS (pelvic splanchnics): detrusor contracts, internal sphincter relaxes. SNS (lumbar splanchnics): internal sphincter contracts. Pudendal: external sphincter.</dd>`,
+ routes:[
+ {id:"n_c",base:"c1",sys:"p",name:"The four cranial parasympathetic ganglia",key:"Nucleus → CN → ganglion → CN V branch → target",fig:"ladder",vl:["Ciliary","Pterygopalatine","Submandibular","Otic"],
+  v:[Object.assign(cranV(["III"]),{list:NC("accessory oculomotor (Edinger-Westphal) nucleus","inferior branch of the <b class=pl>oculomotor nerve (CN III)</b>","ciliary ganglion","<b class=pl>short ciliary nerves</b>","ciliary muscle (accommodation) and sphincter pupillae (constriction)","synapse in the superior cervical ganglion → internal carotid plexus through the cavernous sinus → superior tarsal muscle and dilator pupillae")}),
+   Object.assign(cranV(["VIIa"]),{list:NC("superior salivatory nucleus","<b class=pl>facial nerve</b> → greater petrosal nerve → nerve of the pterygoid canal","pterygopalatine ganglion","V2 to the <b class=pl>lacrimal gland</b>; small nerves to the nasal cavity, palate and pharynx mucosa","tear production; mucosal glands","SCG → internal carotid plexus → deep petrosal nerve → nerve of the pterygoid canal → through the ganglion: ↓ tear production; vessels and mucosa")}),
+   Object.assign(cranV(["VIIb"]),{list:NC("superior salivatory nucleus","<b class=pl>facial nerve</b> → chorda tympani, which joins the <b class=pl>lingual nerve (V3)</b>","submandibular ganglion","to the submandibular and sublingual glands","secretomotor to the submandibular and sublingual salivary glands","SCG → follows the facial and lingual arteries (external carotid): vasoconstriction of the gland vessels")}),
+   Object.assign(cranV(["IX"]),{list:NC("inferior salivatory nucleus","<b class=pl>glossopharyngeal nerve</b> → tympanic nerve → tympanic plexus → lesser petrosal nerve","otic ganglion","<b class=pl>auriculotemporal nerve (V3)</b>","secretomotor to the <b>parotid</b> gland","SCG → branches of the external carotid: vasoconstriction of the parotid vessels")})],
+  list:[],tgt:"<b>Loss</b> of these (e.g. facial nerve lesion) → ↓ tears, mucus and saliva: dry eyes, nose and mouth",len:[4,1]},
+ {id:"n_h",base:"p2",sys:"s",name:"Sympathetics to the head (P2)",key:"Ascend the chain → synapse in the superior cervical ganglion",fig:"chain",vl:["Normal","Horner syndrome"],
+  v:[{cfg:{labs:["C7","T1","T2"],iml:[0,1,1],scg:1,heads:HEADS},steps:[{c:"pre",d:[preTo(1)+" L300,46"],soma:[[540,LV[1]]],syn:[[300,46]]},{c:"post",d:HEAD_POST}]},
+   {cfg:{labs:["C7","T1","T2"],iml:[0,1,1],scg:1,heads:HEADS,lesion:[300,104],lesLab:"cervical sympathetic trunk"},steps:[{c:"pre",d:[preTo(1)+" L300,112"],soma:[[540,LV[1]]]}],
+    tgt:"<b>Horner syndrome</b> (ipsilateral): <b>miosis</b> (constricted pupil), <b>ptosis</b> (milder: only superior tarsal m.), <b>vasodilation</b> (flushing), <b>anhidrosis</b>. Eye still directed normally",tcls:"les"}],
+  list:[L(0,"<b>Pre-SF</b>: IML of T1–T2, into the chain"),L(0,"<b>ascends</b> the cervical sympathetic trunk"),L(0,"<b>synapses</b> in the <b class=pl>superior cervical ganglion</b>"),L(1,"<b>Post-SF</b>: along the internal carotid plexus (eye, lacrimal) or external carotid branches (salivary glands) to the targets")],
+  tgt:"<b>Targets:</b> dilator pupillae and superior tarsal muscle; ↓ tears; vasoconstriction of the salivary glands; sweat glands of the face",len:[1,4]},
+ {id:"n_3",base:"c1",sys:"p",name:"CN III palsy (loss of parasympathetics and motor)",key:"Compare with Horner: the pupil is BIG here",fig:"ladder",
+  v:[{cfg:{cn:["CN III"],boxes:["eye"],lesion:[330,35],lesLab:"",tl:[[246,27,"ciliary g.","middle"]]},steps:[{c:"pre",d:["M416,34 C390,34 360,35 340,35"],soma:[[422,34]]}]}],
+  list:[L(0,"<b>Pre-SF</b> from the Edinger-Westphal nucleus in CN III, cut by the lesion"),L(1,"no synapse in the <b class=pl>ciliary ganglion</b>, no short ciliary nerve signal"),L(1,"sphincter pupillae and ciliary muscle lose their supply")],
+  tgt:"<b>CN III palsy</b>: pupil <b>dilated and unreactive</b>; <b>no accommodation</b> (blurry vision); <b>complete ptosis</b> (LPS is somatic CN III); eye <b>down and out</b> (SR, MR, IR, IO are somatic CN III)",tcls:"les"},
+ {id:"n_bp",base:"c3",sys:"p",name:"Bladder: parasympathetic",key:"Pelvic splanchnics: the voiding side",fig:"ladder",
+  v:[{cfg:{cn:[],sac:1,boxes:["lu"],rename:{lu:["Bladder","detrusor ↑, internal sphincter ↓"]},tl:[[300,536,"inf. hypogastric / pelvic plexus","middle"]]},steps:pelSteps([PEL_LU])}],
+  list:[L(0,"<b>Pre-SF</b>: <b class=pl>pelvic splanchnics</b> (S2–S4)"),L(0,"<b>synapses</b> in the <b class=pl>inferior hypogastric / pelvic plexuses</b>"),L(1,"<b>Post-SF</b>: motor to the <b>detrusor</b>, inhibitory to the <b>internal urethral sphincter</b>")],
+  tgt:"<b>Somatic:</b> the <b>pudendal nerve (S2–S4)</b> runs the external urethral sphincter and the pelvic and perineal muscles",len:[5,1]},
+ {id:"n_bs",base:"p4",sys:"s",name:"Bladder: sympathetic",key:"Lumbar splanchnics: the storage side",fig:"chain",
+  v:[{cfg:{labs:["T12","L1","L2"],iml:[1,1,1],extra:"p4",spl:"Lumbar splanchnic nn.",gang:["inferior hypogastric /","pelvic plexus"],box:["Bladder","internal urethral sphincter contracts"]},steps:[{c:"pre",d:[preTo(1)+P4SPL],soma:[[540,LV[1]]],pass:[[300,GY(1)]],syn:[[484,586]]},{c:"post",d:[P4POST]}]}],
+  list:[L(0,"<b>Pre-SF</b>: <b class=pl>lumbar splanchnics</b> (L1–L2)"),L(0,"<b>synapses</b> in the <b class=pl>inferior hypogastric / pelvic plexuses</b>"),L(1,"<b>Post-SF</b>: <b>contraction of the internal urethral sphincter</b>")],
+  tgt:"<b>Storage:</b> sympathetics keep the internal sphincter shut; parasympathetics empty the bladder",len:[4,1]},
+ {id:"n_ba",base:"va",sys:"a",name:"Bladder: visceral afferents",key:"Inferior bladder → PSNS (voiding reflex); superior → SNS",vl:["Inferior bladder","Superior bladder"],
+  v:[{fig:"ladder",cfg:{cn:[],sac:1,boxes:["lu"],rename:{lu:["Inferior bladder","below the pelvic pain line"]},ppl:530,affUp:1},steps:PEL_AFF,
+    list:[L(0,"<b>Inferior bladder</b> (below the pelvic pain line): afferents <b>follow the parasympathetics</b>"),L(0,"cell body in the <b class=pl>S2–S4 DRG</b>"),L(1,"drives the <b>voiding reflex</b>")]},
+   {fig:"chain",cfg:{labs:["T12","L1","L2"],iml:[1,1,1],extra:"p4",spl:"Lumbar splanchnic nn.",gang:["inferior","hypogastric plexus"],box:["Superior bladder","above the pelvic pain line"],affUp:1},steps:affSteps(AFF_P4),
+    list:[L(0,"<b>Superior bladder</b> (above the pelvic pain line): afferents <b>follow the sympathetics</b>"),L(0,"cell body in the <b class=pl>thoracolumbar DRG</b>"),L(1,"pain referred to the lower trunk dermatomes")]}],
+  list:[],tgt:"<b>Pelvic pain line</b> again decides the route"}]};
+
+/* ================= PSNS cross-sections ================= */
+/* sacral: S2–S4 lateral horn → ventral root → ventral ramus → pelvic splanchnic → ganglion by the organ */
+const pelPre=i=>{const y=LV[i],n=ny(y,156);return `M540,${y} C546,${y+20} 546,${y+40} 540,${y+56} C500,${y+72} 450,${y+58} 415,${y+32} C395,${y+16} 378,${y+6} 360,${ny(y,360)} L156,${n} C150,${n+10} 150,${n+24} 150,${n+40} L150,587`};
+function pelX(boxes){const posts=boxes.length===1?["M150,613 L150,646"]:["M150,613 C120,620 95,630 91,646","M150,613 C210,620 305,630 315,646"];
+ return {fig:"chain",cfg:{labs:["S2","S3","S4"],iml:[1,1,1],noWRC:1,imlLab:"LH",pel:boxes},steps:[{c:"pre",d:[0,1,2].map(pelPre),soma:LV.map(y=>[540,y]),pass:[],syn:[[150,600]]},{c:"post",d:posts}]}}
+/* brainstem: nucleus → cranial nerve → ganglion near the target → short post */
+const CNX={eye:["Midbrain","Edinger-Westphal nucleus","CN III (inferior branch)","ciliary g.","short ciliary nn."],
+ lac:["Pons","superior salivatory nucleus","CN VII → greater petrosal","pterygopalatine g.","V2"],
+ sal:["Pons","superior salivatory nucleus","CN VII → chorda tympani","submandibular g.","lingual n. (V3)"],
+ par:["Medulla","inferior salivatory nucleus","CN IX → lesser petrosal","otic g.","auriculotemporal (V3)"]};
+function bsSVG(c){const ys=c.t.map(t=>t.y);
+ let s=`<svg viewBox="0 0 660 440" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">`;
+ s+=tube("M446,215 L300,215",18);for(const y of ys)if(y!==215)s+=tube(`M302,215 C272,215 262,${y} 232,${y} L150,${y}`,12);else s+=tube("M300,215 L150,215",12);
+ s+=`<ellipse cx="548" cy="215" rx="104" ry="88" fill="#fff" stroke="#2a2a2a" stroke-width="2"/>`;
+ s+=c.level==="Midbrain"?`<circle cx="560" cy="185" r="7" fill="#fff" stroke="#2a2a2a" stroke-width="1.5"/>`+T(574,182,"aqueduct",{fs:10,c:"#999"}):`<path d="M520,130 L600,130 L560,170 Z" fill="#f4f4f2" stroke="#2a2a2a" stroke-width="1.5"/>`+T(560,124,"4th ventricle",{fs:10,c:"#999",a:"middle"});
+ s+=`<ellipse cx="525" cy="200" rx="20" ry="11" fill="#7a4cc2" stroke="#2a2a2a" stroke-width="1.2"/>`;
+ s+=T(548,330,c.level,{fs:17,w:700,c:"#333",a:"middle"})+T(548,348,"brainstem cross-section",{fs:11,c:"#888",a:"middle"});
+ s+=T(548,265,c.nuc,{fs:11.5,w:600,c:"#5a2fa0",a:"middle"});
+ s+=T(440,245,c.nerve,{fs:11.5,w:600,c:"#333",a:"end"});
+ c.t.forEach(t=>{s+=`<circle cx="205" cy="${t.y}" r="12" fill="#fff" stroke="#2a2a2a" stroke-width="1.8"/>`+T(205,t.y-18,t.g,{fs:11,a:"middle"})+(t.via?T(178,t.y+26,"via "+t.via,{fs:10,c:"#888",a:"middle"}):"");
+  s+=`<rect x="6" y="${t.y-20}" width="142" height="40" rx="6" fill="${BOXC[0]}" stroke="${BOXC[1]}"/>`+T(77,t.y+(t.b?-3:4),t.a,{fs:11,w:600,a:"middle",c:BOXC[2]})+(t.b?T(77,t.y+11,t.b,{fs:10,a:"middle",c:BOXC[2]}):"")});
+ return s+`<g class="ov"></g></svg>`}
+function bsX(c){return {fig:"bs",cfg:c,steps:[{c:"pre",d:c.t.map(t=>`M525,200 C505,206 470,215 446,215 L300,215`+(t.y===215?"":` C272,215 262,${t.y} 232,${t.y}`)+` L217,${t.y}`),soma:[[525,200]],syn:c.t.map(t=>[205,t.y])},{c:"post",d:c.t.map(t=>`M205,${t.y} L150,${t.y}`)}]}}
+const boxTxt=(k,cfg)=>{const rn=(cfg.rename||{})[k];if(rn)return rn;const b=BOX.find(b=>b[0]===k);return [b[1],b[2]]};
+function xsecOf(v){const c=v.cfg;if(!c||c.lesion||!c.boxes||!c.boxes.length)return null;
+ if(c.sac)return pelX(c.boxes.map(k=>boxTxt(k,c)));
+ if(c.cn&&c.cn.includes("CN X")){const n=c.boxes.length,ys=n===1?[215]:c.boxes.map((_,i)=>80+i*(270/(n-1)));
+  return bsX({level:"Medulla",nuc:"dorsal motor nucleus of X",nerve:"Vagus nerve (CN X)",t:c.boxes.map((k,i)=>{const [a,b]=boxTxt(k,c);return {y:ys[i],a,b,g:"plexus g."}})})}
+ if(c.boxes.length===1&&CNX[c.boxes[0]]){const k=c.boxes[0],m=CNX[k],[a,b]=boxTxt(k,c);return bsX({level:m[0],nuc:m[1],nerve:m[2],t:[{y:215,a,b,g:m[3],via:m[4]}]})}
+ return null}
+
+
+/* ================= whole-cord overview: SNS + PSNS on one cord (after the lecture summary figures) ================= */
+const segTop=n=>SEGS.find(s=>s[0]===n)[1],segBot=n=>{const g=SEGS.find(s=>s[0]===n);return g[1]+g[2]};
+function ovBoxes(u){const b=new Set();for(const r of u.routes)for(const v of r.v)if((v.fig||r.fig)==="ladder")v.cfg.boxes.forEach(x=>b.add(x));return [...b]}
+function bracket(b,x,y0,y1,col,lab,on){return `<g class="zone ${on?"on":"off"}" data-b="${b}"><rect class="hit" x="${x-12}" y="${y0-4}" width="34" height="${y1-y0+8}" rx="6"/><path class="br" d="M${x+8},${y0} L${x},${y0} L${x},${y1} L${x+8},${y1}" fill="none" stroke="${col}" stroke-width="5" stroke-linejoin="round"/>`+T(x+18,(y0+y1)/2,lab,{fs:12,w:700,c:col,a:"middle",t:`rotate(-90 ${x+18} ${(y0+y1)/2})`})+`</g>`}
+function boxZone(b,x,y,w,h,col,lab,on,lx,ly){return `<g class="zone ${on?"on":"off"}" data-b="${b}"><rect class="hit" x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/><rect class="br" x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="none" stroke="${col}" stroke-width="3.5"/>`+T(lx,ly,lab,{fs:11.5,w:700,c:col})+`</g>`}
+function overviewSVG(k){const u=U[k],used=new Set(u.routes.map(r=>r.base));
+ let s=ladderSVG({cn:["CN III","CN VII","CN IX","CN X"],sac:1,boxes:k==="fom"?BOX.map(b=>b[0]):ovBoxes(u),noCordLab:1}).replace('viewBox="0 0 560 640"','viewBox="0 0 660 640"').replace('<g class="ov"></g></svg>',"");
+ const t1=segTop("T1"),l2=segBot("L2");
+ s+=`<rect x="443" y="${t1}" width="6" height="${l2-t1}" fill="#e8832a"/>`+T(452,t1-4,"IML",{fs:10,c:"#c7671a",w:700});
+ s+=`<rect x="482" y="140" width="14" height="455" rx="7" fill="#fff" stroke="#e8832a" stroke-width="2"/><ellipse cx="489" cy="154" rx="11" ry="18" fill="#fff" stroke="#e8832a" stroke-width="2"/>`;
+ for(const [n,y,h] of SEGS)if(/^[TL]/.test(n)||/^S[1-4]$/.test(n))s+=`<ellipse cx="489" cy="${y+h/2}" rx="8" ry="${Math.min(5,h/2-1)}" fill="#fff" stroke="#e8832a" stroke-width="1.5"/><path d="M450,${y+h/2} L481,${y+h/2}" stroke="#e8b07a" stroke-width="1.2"/>`;
+ s+=T(489,132,"chain",{fs:10.5,c:"#c7671a",a:"middle"});
+ const anyS=u.routes.some(r=>r.sys==="s");
+ s+=`<g class="zone ${anyS?"on":"off"}" data-b="sns"><rect class="hit" x="420" y="${t1-6}" width="36" height="${l2-t1+12}" rx="6"/><rect class="br" x="424" y="${t1-3}" width="28" height="${l2-t1+6}" rx="5" fill="none" stroke="#d9731f" stroke-width="3.5"/>`+T(414,(t1+l2)/2-8,"SNS (IML T1–L2)",{fs:12.5,w:700,c:"#d9731f",a:"end"})+T(414,(t1+l2)/2+9,"click for the cross-section",{fs:11.5,c:"#b86a1f",a:"end"})+`</g>`;
+ s+=`<g class="zone ${used.has("va")?"on":"off"}" data-b="va"><rect class="hit" x="232" y="${t1-4}" width="50" height="${segBot("S4")-t1+8}" rx="6"/><path class="br" d="M262,${t1} L254,${t1} L254,${segBot("S4")} L262,${segBot("S4")}" fill="none" stroke="#2563eb" stroke-width="4" stroke-dasharray="7 5"/>`+T(244,(t1+segBot("S4"))/2,"Pain: visceral afferents",{fs:12,w:700,c:"#2563eb",a:"middle",t:`rotate(-90 244 ${(t1+segBot("S4"))/2})`})+`</g>`;
+ s+=bracket("p3",516,segTop("T1"),segBot("T4"),"#d9731f","P3 Thorax",used.has("p3"));
+ s+=bracket("p4",516,segTop("T5"),segBot("L2"),"#d9731f","P4 Abdomen/pelvis",used.has("p4"));
+ s+=bracket("p1",562,t1,l2,"#b85a10","P1 Body wall",used.has("p1"));
+ s+=bracket("p2",608,140,595,"#9a4a0c","P2 Limbs &amp; head",used.has("p2"));
+ s+=boxZone("c1",410,24,60,68,"#6b3fb8","CN III, VII, IX",used.has("c1"),476,40);
+ s+=boxZone("c2",410,96,60,20,"#6b3fb8","CN X (vagus)",used.has("c2"),476,111);
+ s+=boxZone("c3",420,segTop("S2")-2,36,segBot("S4")-segTop("S2")+4,"#6b3fb8","S2–S4",used.has("c3"),462,segBot("S4")+16);
+ return s+`</svg>`}
+const ZB={sns:[380,segTop("T1")-40,280,330],va:[0,segTop("T1")-40,460,500],p3:[400,segTop("T1")-30,250,120],p4:[400,segTop("T5")-20,250,250],p1:[400,segTop("T1")-20,250,330],p2:[380,120,270,500],c1:[0,0,480,170],c2:[0,60,480,400],c3:[0,440,500,190]};
+function zoomTo(svg,b,cb){const a=[0,0,660,640],t0=performance.now(),D=reduce?0:700;
+ const f=now=>{const k=D?Math.min(1,(now-t0)/D):1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;svg.setAttribute("viewBox",a.map((v,i)=>v+(b[i]-v)*e).join(" "));if(k<1)requestAnimationFrame(f);else setTimeout(()=>{cb();setTimeout(()=>svg.setAttribute("viewBox",a.join(" ")),900)},reduce?0:200)};requestAnimationFrame(f)}
+
+const ORDER=[["FOM",["fom"]],["POM1",["resp","cardio","gi","gu"]],["POM2",["repro","neuro"]]];
+const RT={};for(const k in U)for(const r of U[k].routes){r.unit=k;RT[r.id]=r}
+U.all={course:"All",name:"FOM + POM1 + POM2",lec:"Every unit at once. Each pop-up has one tab per unit, so you can compare how the same pathway is used across systems.",
+ facts:Object.keys(U).map(k=>`<dt class=n>${k==="fom"?"FOM":U[k].name}</dt><dd>${U[k].lec}</dd>`).join(""),routes:Object.values(RT)};
+ORDER.push(["All",["all"]]);
+for(const r of Object.values(RT)){if(r.sys!=="p")continue;const nv=[],nl=[];
+ r.v.forEach((v,i)=>{const x=xsecOf(v),lab=r.vl?r.vl[i]:null;
+  if(x){nv.push(Object.assign(x,{list:v.list,tgt:v.tgt,tcls:v.tcls,whole:Object.assign({fig:v.fig||r.fig},v)}));nl.push(lab||"Cross-section")}
+  else{nv.push(v);nl.push(lab||"Whole cord")}});
+ r.v=nv;if(nv.length>1)r.vl=nl;else delete r.vl}
+
+/* ================= engine ================= */
+const NS="http://www.w3.org/2000/svg";
+function el(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+function prepStep(o,st){
+ const g=el("g",{visibility:"hidden"},o.ov),col=COL[st.c];
+ const ps=st.d.map(d=>{const p=el("path",{d,fill:"none",stroke:col,"stroke-width":5,"stroke-linecap":"round","stroke-linejoin":"round"},g);const L=p.getTotalLength();p.style.strokeDasharray=`${L} ${L+20}`;p.style.strokeDashoffset=L;return {p,L}});
+ for(const [x,y] of st.soma||[])el("circle",{cx:x,cy:y,r:7,fill:col,stroke:"#fff","stroke-width":2},g);
+ const heads=ps.map(()=>el("circle",{r:11,fill:`url(#gw-${st.c})`},g));
+ const end=()=>{heads.forEach(h=>h.remove());ps.forEach(e=>e.p.style.strokeDashoffset=0);
+  for(const [x,y] of st.pass||[])el("circle",{cx:x,cy:y,r:16,fill:"none",stroke:"#e0457b","stroke-width":2.5,"stroke-dasharray":"4 3"},g);
+  for(const [x,y] of st.syn||[]){el("circle",{cx:x,cy:y,r:7,fill:COL.post,stroke:"#fff","stroke-width":2},g);el("circle",{cx:x,cy:y,r:12,class:"syn pulse"},g)}
+  if(st.c!=="pre"&&st.c!=="aff")ps.forEach(e=>{const a=e.p.getPointAtLength(e.L),b=e.p.getPointAtLength(Math.max(0,e.L-8));const ang=Math.atan2(a.y-b.y,a.x-b.x)*180/Math.PI;
+   el("path",{d:"M-6,-6 L5,0 L-6,6",fill:"none",stroke:col,"stroke-width":3.5,"stroke-linecap":"round","stroke-linejoin":"round",transform:`translate(${a.x} ${a.y}) rotate(${ang})`},g)})};
+ const maxL=Math.max(...ps.map(e=>e.L));
+ return {L:maxL,run:(dur,my)=>{g.removeAttribute("visibility");if(reduce){end();return Promise.resolve()}
+ return new Promise(done=>{let t0=null;const f=now=>{
+  if(my!==o.token)return done();
+  if(t0===null)t0=now;const s=maxL*Math.min(1,(now-t0)/dur);
+  ps.forEach((e,i)=>{const k=Math.min(e.L,s);e.p.style.strokeDashoffset=e.L-k;if(k<e.L){const pt=e.p.getPointAtLength(k);heads[i].setAttribute("cx",pt.x);heads[i].setAttribute("cy",pt.y)}else heads[i].setAttribute("opacity",0)});
+  if(s<maxL)requestAnimationFrame(f);else{end();done()}};requestAnimationFrame(f)})}}}
+function runStep(o,st,my){const p=prepStep(o,st);return p.run(p.L/SPEED,my)}
+
+function mark(o,k){const n=RT[o.id].v[o.vi].steps.length;o.lis.forEach(l=>{const j=+l.dataset.step;l.classList.remove("on","dim","cut");if(j>=n)l.classList.add("cut");else if(j===k)l.classList.add("on");else if(j>k)l.classList.add("dim")})}
+async function play(o,upto){
+ const my=++o.token;o.played=true;o.ov.innerHTML="";
+ const v=RT[o.id].v[o.vi],steps=v.steps,last=Math.min(upto==null?steps.length-1:upto,steps.length-1),W=v.whole;
+ const ph=st=>(st.c==="pre"||st.c==="aff")?0:1,grp=steps.map(()=>[]);let o2=null;
+ if(W&&o.ov2){o.ov2.innerHTML="";o2={get token(){return o.token},ov:o.ov2};
+  W.steps.forEach(st=>{let k=steps.findIndex(m=>ph(m)===ph(st));if(k<0)k=ph(st)?steps.length-1:0;grp[k].push(st)})}
+ for(let k=0;k<=last;k++){if(my!==o.token)return;mark(o,k);
+  const m=prepStep(o,steps[k]),ws=o2?grp[k].map(st=>prepStep(o2,st)):[],wsum=ws.reduce((a,w)=>a+w.L,0),dur=Math.max(m.L,wsum)/SPEED;
+  await Promise.all([m.run(dur,my),(async()=>{for(const w of ws){if(my!==o.token)return;await w.run(dur*w.L/wsum,my)}})()]);
+  if(my!==o.token)return;if(k<last)await wait(450)}
+ if(my===o.token)mark(o,last);
+}
+const DOT={s:["pre","post"],p:["pre","post"],a:["aff","aff2"]};
+const DIR={s:"SYMPATHETIC · thoracolumbar · fight or flight",p:"PARASYMPATHETIC · craniosacral · rest and digest",a:"VISCERAL AFFERENT · sensory, organ to brain"};
+const SW={s:"var(--sns)",p:"var(--ps)",a:"var(--aff)"};
+/* cord-level picker: pick the pathway by clicking its section of the cord */
+const CSEG=["Mb","Pons","Med"].concat(...[["C",8],["T",12],["L",5],["S",5]].map(([l,n])=>Array.from({length:n},(_,i)=>l+(i+1))));
+const segI=t=>CSEG.indexOf(t);
+function levOf(v,r){const f=v.fig||r.fig,c=v.cfg,sp=[];
+ const add=(a,b)=>{if(a>=0&&b>=0)sp.push([Math.min(a,b),Math.max(a,b)])};
+ const bsI={"Edinger":0,"superior":1,"inferior":2,"dorsal":2};
+ if(f==="chain"){if(c.pel){add(segI("S2"),segI("S4"))}else{const ix=[];(c.labs||[]).forEach((l,i)=>{if(c.iml&&!c.iml[i])return;String(l).split("–").forEach(x=>{const j=segI(x.trim());if(j>=0)ix.push(j)})});if(ix.length)add(Math.min(...ix),Math.max(...ix))}}
+ else if(f==="bs"){const n=String(c.nuc||"");const k=Object.keys(bsI).find(k=>n.startsWith(k));add(k?bsI[k]:2,k?bsI[k]:2)}
+ else{const m={"CN III":0,"CN VII":1,"CN IX":2,"CN X":2},ix=(c.cn||[]).map(x=>m[x]).filter(x=>x!=null);if(ix.length)add(Math.min(...ix),Math.max(...ix));if(c.sac)add(segI("S2"),segI("S4"))}
+ return sp}
+const spTxt=sp=>sp.map(([a,b])=>a<3?(a===b?["Midbrain","Pons","Medulla"][a]:"Brainstem"):CSEG[a]+(a===b?"":"–"+CSEG[b])).join(" + ");
+function pickHTML(id,vi){const r=RT[id];if(!r.vl||r.vl.length<2)return "";
+ const reg=[],tabReg=[];r.v.forEach((v,i)=>{const sp=levOf(v,r),k=JSON.stringify(sp);let g=reg.find(g=>g.k===k);if(!g){g={k,sp,tabs:[]};reg.push(g)}g.tabs.push(i);tabReg[i]=g});
+ if(reg.length<2)return `<div class="cond">${r.vl.map((t,i)=>`<button data-v="${i}" class="${i===vi?"on":""}">${t}</button>`).join("")}</div>`;
+ const X0=8,W=(544-X0)/(CSEG.length+9),x=i=>X0+(i<=3?i*4:12+(i-3))*W,LH=16;
+ const sh=t=>{t=t.replace(/<[^>]+>/g,"").replace(/^[^:·]*:\s*/,"");const p=t.split(" · ");t=p[p.length-1].replace(/\s*\(.*\)/,"").replace(/^With the /,"with ");return t.length>18?t.slice(0,17)+"…":t};
+ reg.sort((a,b)=>a.sp[0][0]-b.sp[0][0]);const lanes=[];
+ for(const g of reg){const nm=[...new Set(g.tabs.map(i=>sh(r.vl[i])))];g.nm=nm.length>1?nm[0]+" +"+(nm.length-1):nm[0];
+  const a=g.sp[0][0],e=g.sp[g.sp.length-1][1],lw=g.nm.length*5.6+6;let x0=x(a),x1=x(e+1)+lw;g.left=x1>548;if(g.left){x0=x(a)-lw;x1=x(e+1)}
+  let L=lanes.findIndex(v=>v<x0-2);if(L<0){L=lanes.length;lanes.push(-1e9)}lanes[L]=x1;g.L=L}
+ const nl=lanes.length,cy=12+nl*LH+6,H=cy+40,col=SW[r.sys],cur=tabReg[vi];
+ let o=`<svg viewBox="0 0 552 ${H}" role="group" aria-label="Pick a section of the cord">`;
+ o+=`<rect x="${x(0)}" y="${cy}" width="${x(3)-x(0)}" height="16" rx="8" fill="var(--card)" stroke="var(--mut)"/><rect x="${x(3)}" y="${cy+3}" width="${x(CSEG.length)-x(3)}" height="10" rx="5" fill="var(--card)" stroke="var(--mut)"/>`;
+ CSEG.forEach((t,i)=>{const use=reg.find(g=>g.sp.some(([a,b])=>i>=a&&i<=b));o+=`<rect class="seg" data-g="${use?reg.indexOf(use):""}" x="${x(i)+.5}" y="${cy-1}" width="${x(i+1)-x(i)-1}" height="18" fill="transparent"><title>${["Midbrain","Pons","Medulla"][i]||t}</title></rect>`;if(i>3&&!["C1","T1","L1","S1"].includes(t))o+=`<line x1="${x(i)}" x2="${x(i)}" y1="${cy+3}" y2="${cy+13}" stroke="var(--line)"/>`});
+ [["BS",0,3],["C",3,11],["T",11,23],["L",23,28],["S",28,33]].forEach(([t,a,b])=>{o+=`<text x="${(x(a)+x(b))/2}" y="${cy+32}" text-anchor="middle" font-size="11" fill="var(--mut)" font-weight="700">${t==="BS"?"Brainstem":t+"1–"+t+(b-a)}</text>`;if(a)o+=`<line x1="${x(a)}" x2="${x(a)}" y1="${cy}" y2="${cy+22}" stroke="var(--mut)"/>`});
+ reg.forEach((g,gi)=>{const y=12+g.L*LH;o+=`<g class="bd${g===cur?" on":""}" data-g="${gi}"><title>${spTxt(g.sp)}: ${g.tabs.map(i=>r.vl[i].replace(/<[^>]+>/g,"")).join(" / ")}</title>`;
+  g.sp.forEach(([a,b])=>{o+=`<rect x="${x(a)+1}" y="${y}" width="${x(b+1)-x(a)-2}" height="${LH-3}" rx="3" fill="${col}"/><line x1="${(x(a)+x(b+1))/2}" x2="${(x(a)+x(b+1))/2}" y1="${y+LH-3}" y2="${cy}" stroke="${col}" stroke-dasharray="2 2" opacity=".6"/>`});
+  const [a,b]=g.sp[0],w=x(b+1)-x(a),t=spTxt([g.sp[0]]).replace("Brainstem","BS").replace("Midbrain","Mb").replace("Medulla","Med");
+  o+=w>t.length*6+4?`<text x="${(x(a)+x(b+1))/2}" y="${y+9.5}" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="700" pointer-events="none">${t}</text>`:"";{const e=g.sp[g.sp.length-1][1];o+=g.left?`<text x="${x(a)-4}" y="${y+9.5}" text-anchor="end" font-size="10.5" fill="var(--ink)">${g.nm}</text>`:`<text x="${x(e+1)+4}" y="${y+9.5}" font-size="10.5" fill="var(--ink)">${g.nm}</text>`}
+  o+=`</g>`});
+ o+=`</svg>`;
+ return `<div class="cpick"><p class="hint">Click a section of the cord (${reg.length} on this view) — currently <b>${spTxt(cur.sp)}</b></p>${o}${cur.tabs.length>1?`<div class="cond">${cur.tabs.map(i=>`<button data-v="${i}" class="${i===vi?"on":""}">${r.vl[i]}</button>`).join("")}</div>`:`<div class="cond"><button class="on" data-v="${vi}">${r.vl[vi]}</button></div>`}</div>`;
+}
+function sideHTML(id,vi){const r=RT[id],v=r.v[vi],list=v.list||r.list,tgt=v.tgt||r.tgt,tc=v.tcls||r.tcls||"";
+ return `<h3><span class="sw" style="background:${SW[r.sys]}"></span>${r.name}</h3>
+ <span class="key">${r.key}</span>
+ ${pickHTML(id,vi)}
+ <div class="pw"><ul>${list.map(([st,h])=>`<li data-step="${st}" style="--dot:${COL[DOT[r.sys][Math.min(st,1)]]}" title="Tap to play up to this neuron"><span>${h}</span></li>`).join("")}</ul><p class="tap">Tap a step to replay from the start up to it.</p></div>
+ ${tgt?`<p class="tgt ${tc}">${tgt}</p>`:""}
+ <button class="rp">▶ Replay</button>`}
+function figHTML(id,vi){const r=RT[id],v=r.v[vi],f=v.fig||r.fig;return f==="chain"?chainSVG(v.cfg):f==="bs"?bsSVG(v.cfg):ladderSVG(v.cfg)}
+/* zoom box on the whole cord + guide lines to the cross-section */
+function zoomBox(host,W){const svg=host.querySelector(".whole svg"),c=W.cfg,ys=[];
+ for(const [n,y] of CN)if((c.cn||[]).includes(n))ys.push(y-13,y+13);
+ if(c.sac)for(const [n,y,h] of SEGS)if(["S2","S3","S4"].includes(n))ys.push(y-5,y+h+5);
+ if(!ys.length)return;const y0=Math.min(...ys),y1=Math.max(...ys);
+ const r=el("rect",{x:406,y:y0,width:66,height:y1-y0,rx:6,fill:"rgba(250,199,117,.18)",stroke:"#d08a1c","stroke-width":2.5,"stroke-dasharray":"6 4"},svg);
+ host._zr=r;drawZ(host);if(!host._ro){host._ro=new ResizeObserver(()=>drawZ(host));host._ro.observe(host)}}
+function drawZ(host){const z=host.querySelector(".zlines"),r=host._zr,xs=host.querySelector(".xs");if(!z||!r||!r.isConnected||!xs)return;
+ const H=host.getBoundingClientRect(),R=r.getBoundingClientRect(),X=xs.getBoundingClientRect();
+ z.setAttribute("width",H.width);z.setAttribute("height",H.height);
+ const P=(x,y)=>`${x-H.left},${y-H.top}`;
+ z.innerHTML=`<path d="M${P(R.left,R.top)} L${P(X.right,X.top)} M${P(R.left,R.bottom)} L${P(X.right,X.bottom)}" stroke="#d08a1c" stroke-width="1.6" stroke-dasharray="5 4" fill="none" opacity=".85"/>`}
+function mount(host,id,vi=0){const W=RT[id].v[vi].whole;
+ const wf=W?(W.fig==="chain"?chainSVG(W.cfg):W.fig==="bs"?bsSVG(W.cfg):ladderSVG(W.cfg)):"";
+ host.classList.toggle("three",!!W);
+ host.innerHTML=`<div class="figw xs">${W?'<span class="fcap">Zoomed in: cross-section</span>':""}${figHTML(id,vi)}</div>`+(W?`<div class="figw whole"><span class="fcap">Whole cord</span>${wf}</div><svg class="zlines" aria-hidden="true"></svg>`:"")+`<div class="side">${sideHTML(id,vi)}</div>`;
+ if(W)zoomBox(host,W);
+ const o=host._o||{token:0};o.token++;Object.assign(o,{id,vi,played:false,ov:host.querySelector(".xs .ov"),ov2:W?host.querySelector(".whole .ov"):null,lis:[...host.querySelectorAll(".pw li[data-step]")]});host._o=o;
+ mark(o,-1);
+ host.querySelector(".rp").onclick=()=>play(o);
+ o.lis.forEach(li=>li.onclick=()=>play(o,+li.dataset.step));
+ host.querySelectorAll(".cond button").forEach(b=>b.onclick=()=>{mount(host,id,+b.dataset.v);play(host._o)});
+ host.querySelectorAll(".cpick .bd,.cpick .seg").forEach(e=>e.onclick=()=>{const g=e.dataset.g;if(g==="")return;const r=RT[id];
+  const bd=host.querySelector(`.cpick .bd[data-g="${g}"]`);const t=bd.querySelector("title").textContent.split(":")[0];
+  const i=r.v.findIndex(v=>spTxt(levOf(v,r))===t);if(i>=0&&i!==vi){mount(host,id,i);play(host._o)}});
+ return o}
+
+/* ================= page: the NS tree (your organisation) + a pop-up player ================= */
+const LEAF={p1:["1","Body wall / trunk","synapse at the same level"],p2:["2","Limbs &amp; head","ascends / descends the chain"],p3:["3","Thorax","cardiopulmonary splanchnics"],p4:["4","Abdomen &amp; pelvis","splanchnic, synapse outside the chain"],
+ c1:["1","Cranial","CN III, VII, IX"],c2:["2","Vagus","CN X: thorax, abdomen"],c3:["3","Pelvic splanchnics","S2–S4: hindgut, pelvis"],va:["","Referred pain","runs back along the SNS / PSNS routes"]};
+const LAB={n_c:"4 cranial ganglia",n_3:"CN III palsy",n_h:"Head · Horner",n_bp:"Bladder",n_bs:"Bladder",n_ba:"Bladder",f_a:"Uterus · pelvic pain line"};
+const labOf=r=>LAB[r.id]||r.name.split(":")[0];
+const lab2=r=>(CUR==="all"?(r.unit==="fom"?"Intro":U[r.unit].name)+": ":"")+(r.unit==="fom"?LEAF[r.base][1].replace("&amp;","&"):labOf(r));
+let CUR="fom";const dlg=document.getElementById("dlg"),stage=document.getElementById("stage");
+document.getElementById("course").innerHTML=ORDER.map(([c,ks],i)=>`${i?'<span class="ar">→</span>':""}<div class="cg"><b>${c}</b>${ks.map(k=>`<button data-u="${k}">${k==="fom"?"Intro":U[k].name}</button>`).join("")}</div>`).join("");
+document.querySelectorAll("#course button").forEach(b=>b.onclick=()=>showUnit(b.dataset.u));
+function leaf(b){const rs=U[CUR].routes.filter(r=>r.base===b),[n,t,w]=LEAF[b];
+ if(!rs.length)return `<div class="leaf x" title="not covered in this unit"><span class="num">${n}</span>${t}<small>${w}</small></div>`;
+ if(CUR==="fom")return `<button class="leaf" data-r="${rs[0].id}"><span class="num">${n}</span>${t}<small>${w}</small></button>`;
+ return `<div class="leaf"><span class="num">${n}</span>${t}<div class="sub">${rs.map(r=>`<button data-r="${r.id}">▶ ${labOf(r)}</button>`).join("")}</div></div>`}
+/* clickable cord thumbnails: open one player whose tabs are the unit's SNS (or PSNS) pathways */
+function combo(sys){const rs=U[CUR].routes.filter(r=>r.sys===sys&&r.v.every(v=>(v.fig||r.fig)===(sys==="s"?"chain":"ladder")));if(!rs.length)return null;
+ const vl=[],v=[];for(const r of rs)r.v.forEach((x,i)=>{vl.push(rs.length===1&&r.vl?r.vl[i]:lab2(r)+(r.v.length>1&&r.vl?` · ${r.vl[i]}`:""));v.push(Object.assign({},x,{fig:x.fig||r.fig,list:x.list||r.list,tgt:x.tgt||r.tgt}))});
+ const id="combo_"+sys;RT[id]={id,sys,unit:CUR,fig:sys==="s"?"chain":"ladder",name:sys==="s"?"SNS through the spinal cord":"PSNS: craniosacral outflow",key:sys==="s"?"IML → ventral root → WRC → chain → …":"CN nuclei / S2–S4 → ganglion near target",vl,v,list:[]};return id}
+function thumb(sys){const id=combo(sys);if(!id)return "";
+ const svg=sys==="s"?chainSVG({labs:["","T","",],iml:[1,1,1]}).replace('viewBox="0 0 660 690"','viewBox="0 175 660 230" preserveAspectRatio="xMidYMid slice"'):ladderSVG({cn:["CN III","CN VII","CN IX","CN X"],sac:1,boxes:[],noCordLab:1}).replace('viewBox="0 0 560 640"','viewBox="380 10 140 620" preserveAspectRatio="xMidYMid meet"');
+ return `<button class="thumb" data-r="${id}">${svg}<span>▶ ${sys==="s"?"Spinal cord cross-section":"Cord: brainstem + S2–S4"}</span></button>`}
+function openBase(b){if(b==="sns"){openPath(combo("s"));return}
+ const rs=U[CUR].routes.filter(r=>r.base===b);if(!rs.length)return;if(rs.length===1){openPath(rs[0].id);return}
+ const vl=[],v=[];for(const r of rs)r.v.forEach((x,i)=>{vl.push(lab2(r)+(r.v.length>1&&r.vl?` · ${r.vl[i]}`:""));v.push(Object.assign({},x,{fig:x.fig||r.fig,list:x.list||r.list,tgt:x.tgt||r.tgt,tcls:x.tcls||r.tcls}))});
+ const id="combo_"+b;RT[id]={id,sys:rs[0].sys,unit:CUR,fig:rs[0].fig,name:LEAF[b][1],key:rs[0].key,vl,v,list:[]};openPath(id)}
+function renderMain(){const u=U[CUR],has=b=>b==="sns"?u.routes.some(r=>r.sys==="s"):u.routes.some(r=>r.base===b);
+ const cord=document.getElementById("cord");cord.innerHTML=overviewSVG(CUR);const svg=cord.querySelector("svg");
+ const btn=(b,t)=>`<button data-b="${b}" ${has(b)?"":"disabled"}>${t}</button>`;
+ document.getElementById("org").innerHTML=`<h3>${u.course} · ${u.name}</h3><p class="lec">${u.lec}</p>
+  <div class="og s"><h4>SNS · thoracolumbar T1–L3</h4><p class="rule">short pre · synapse in the chain · long post</p>${btn("sns","Cross-section: all of this unit's SNS")}${btn("p1","1 · Body wall / trunk")}${btn("p2","2 · Limbs &amp; head")}${btn("p3","3 · Thorax")}${btn("p4","4 · Abdomen &amp; pelvis")}</div>
+  <div class="og p"><h4>PSNS · 4 CN + S2–S4</h4><p class="rule">long pre · synapse near the target · short post</p>${btn("c1","1 · Cranial (III, VII, IX)")}${btn("c2","2 · Vagus (X)")}${btn("c3","3 · Pelvic splanchnics")}</div>
+  <div class="og a"><h4>Visceral sensory</h4><p class="rule">pain travels backwards along these routes</p>${btn("va","Referred pain")}</div>
+  <details><summary>Key facts for ${u.name}</summary><dl class="facts">${u.facts}</dl></details>`;
+ const zone=b=>svg.querySelector(`.zone[data-b="${b}"]`);
+ const go=b=>{const z=zone(b);if(z&&ZB[b])zoomTo(svg,ZB[b],()=>openBase(b));else openBase(b)};
+ svg.querySelectorAll(".zone.on").forEach(z=>z.onclick=()=>go(z.dataset.b));
+ document.querySelectorAll("#org button[data-b]:not([disabled])").forEach(bt=>{const b=bt.dataset.b;bt.onclick=()=>go(b);
+  bt.onmouseenter=()=>zone(b)&&zone(b).classList.add("hl");bt.onmouseleave=()=>zone(b)&&zone(b).classList.remove("hl")});
+ svg.querySelectorAll(".zone.on").forEach(z=>{const bt=document.querySelector(`#org button[data-b="${z.dataset.b}"]`);if(!bt)return;
+  z.onmouseenter=()=>bt.classList.add("hl");z.onmouseleave=()=>bt.classList.remove("hl")})}
+function openDlg(t){document.getElementById("dlgT").innerHTML=t;if(!dlg.open)dlg.showModal()}
+function openPath(id){const r=RT[id];openDlg(`${U[CUR].course} · ${U[CUR].name}`);mount(stage,id);play(stage._o)}
+function openMap(){const u=U[CUR];stage._o&&stage._o.token++;openDlg(`${u.course} · ${u.name} · whole cord`);
+ stage.innerHTML=`<div class="figw">${overviewSVG(CUR)}</div><div class="side"><p class="lec">${u.lec}</p><dl class="facts">${u.facts}</dl><p class="tap">Click a highlighted part of the cord to zoom into that pathway. Faded parts aren't covered in this unit.</p></div>`;
+ const svg=stage.querySelector("svg");svg.querySelectorAll(".zone.on").forEach(z=>z.onclick=()=>{const r=u.routes.find(r=>r.base===z.dataset.b);zoomTo(svg,ZB[z.dataset.b],()=>openPath(r.id))})}
+document.getElementById("dlgX").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener("close",()=>{stage._o&&stage._o.token++});
+function showUnit(k){CUR=k;if(location.hash!=="#"+k)history.replaceState(null,"","#"+k);
+ document.querySelectorAll("#course button").forEach(b=>b.classList.toggle("on",b.dataset.u===k));renderMain()}
+addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(U[k]&&k!==CUR)showUnit(k)});
+showUnit(U[location.hash.slice(1)]?location.hash.slice(1):"fom");
+</script>
+</body>
+</html>
