@@ -54,6 +54,7 @@ button{font:inherit;font-size:13px;padding:6px 12px;border-radius:7px;border:1px
 @media (max-width:820px){.tract{grid-template-columns:1fr}}
 .figw{position:relative;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #e6e4de}
 .figw svg{display:block;width:100%;height:auto;max-height:84vh}
+.tract .tb{grid-column:1/-1;width:100%;max-width:900px;justify-self:center}.tract .tb svg{max-height:none}
 .tract{position:relative}.tract.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.82fr);column-gap:30px}
 .zlines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:2}
 @media (max-width:1000px){.tract.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tract.three .side{grid-column:1/-1}}
@@ -599,9 +600,64 @@ function cnSVG(c){const ks=c.k,G=cnGeo(ks.length),one=ks.length===1,F=one?13:10.
 function cnX(ks,les){const G=cnGeo(ks.length);
  const pre={c:"pre",d:G.map(g=>`M${g.sx},140 L${g.sx},${les?166:196}`),soma:G.map(g=>[g.sx,140])};if(!les)pre.syn=G.map(g=>[g.sx,196]);
  return {fig:"cn",cfg:{k:ks,les:les?1:0},steps:les?[pre]:[pre,{c:"post",d:G.map(g=>`M${g.sx},196 L${g.sx},316 L${g.x+22},316`)}]}}
-function xsecOf(v){const c=v.cfg;if(c&&c.lesion&&c.boxes&&c.boxes.length===1&&c.boxes[0]==="eye")return cnX(["eye"],1);
+/* ===== one cranial ganglion as an anatomical cross-section, in the style of the SNS chain figure:
+   brainstem nucleus → cranial nerve → ganglion (synapse) → a CN V branch → target ===== */
+const CSL={
+ Midbrain:{o:"M560,172 C575,158 600,156 614,170 C640,176 652,205 650,240 C648,280 632,318 600,338 C585,346 572,340 566,322 L560,306 L554,322 C548,340 535,346 520,338 C488,318 472,280 470,240 C468,205 480,176 506,170 C520,156 545,158 560,172 Z",
+  x:`<circle cx="538" cy="254" r="11" fill="#f6dede" stroke="#c98a8a"/><circle cx="582" cy="254" r="11" fill="#f6dede" stroke="#c98a8a"/><path d="M500,282 C520,302 540,302 552,298 M568,298 C580,302 600,302 620,282" fill="none" stroke="#555" stroke-width="5" stroke-opacity=".5" stroke-linecap="round"/><circle cx="560" cy="200" r="7" fill="#f4f4f2" stroke="#2a2a2a" stroke-width="1.5"/>`+T(572,197,"aqueduct",{fs:9,c:"#999"})+T(600,272,"red n.",{fs:9,c:"#b07070"}),nuc:[556,224],e:[556,316]},
+ Pons:{o:"M470,200 C470,160 500,150 530,156 L590,156 C620,150 650,160 650,200 C660,260 650,330 600,350 C575,358 545,358 520,350 C470,330 460,260 470,200 Z",
+  x:`<path d="M530,160 L590,160 L560,196 Z" fill="#f4f4f2" stroke="#2a2a2a" stroke-width="1.5"/><path d="M474,250 C520,240 600,240 648,250" fill="none" stroke="#bbb" stroke-dasharray="5 4"/><path d="M482,282 C520,296 600,296 642,282 M490,310 C525,322 595,322 632,310" fill="none" stroke="#ddd" stroke-width="3"/>`+T(580,210,"4th ventricle",{fs:9,c:"#999",a:"middle"})+T(560,338,"basilar pons",{fs:9,c:"#aaa",a:"middle"}),nuc:[526,222],e:[470,262]},
+ Medulla:{o:"M480,190 C480,160 520,150 560,150 C600,150 640,160 640,190 C652,215 652,250 640,270 C640,300 620,330 590,340 C575,344 568,338 560,330 C552,338 545,344 530,340 C500,330 480,300 480,270 C468,250 468,215 480,190 Z",
+  x:`<path d="M520,158 L600,158 L560,186 Z" fill="#f4f4f2" stroke="#2a2a2a" stroke-width="1.5"/><ellipse cx="494" cy="266" rx="9" ry="20" fill="#f1ece0" stroke="#999"/><ellipse cx="626" cy="266" rx="9" ry="20" fill="#f1ece0" stroke="#999"/><path d="M560,296 L560,330" stroke="#bbb"/>`+T(580,198,"4th ventricle",{fs:9,c:"#999",a:"middle"})+T(560,322,"pyramids",{fs:9,c:"#aaa",a:"middle"})+T(512,296,"olive",{fs:9,c:"#aaa"}),nuc:[530,206],e:[476,236]}};
+const CSD={eye:{lv:"Midbrain",nuc:"Edinger-Westphal nucleus",cn:"CN III (oculomotor)",via:"inferior division",g:"ciliary g.",v:"V1: nasociliary n.",post:"short ciliary nn.",t:["Eye","constrict + near focus"]},
+ lac:{lv:"Pons",nuc:"superior salivatory nucleus",cn:"CN VII (facial)",via:"greater petrosal n.",g:"pterygopalatine g.",v:"V2: maxillary n.",post:"zygomatic → lacrimal",t:["Lacrimal gland","+ nose, palate mucus"]},
+ sal:{lv:"Pons",nuc:"superior salivatory nucleus",cn:"CN VII (facial)",via:"chorda tympani",g:"submandibular g.",v:"V3: mandibular n.",post:"lingual n.",t:["Submandibular &amp;","sublingual glands"]},
+ par:{lv:"Medulla",nuc:"inferior salivatory nucleus",cn:"CN IX (glossopharyngeal)",via:"lesser petrosal n.",g:"otic g.",v:"V3: mandibular n.",post:"auriculotemporal n.",t:["Parotid gland","saliva"]}};
+const csHead=k=>{const L=CSL[CSD[k].lv],[nx,ny]=L.nuc,[ex,ey]=L.e;return `M${nx},${ny} L${ex},${ey} C${ex-50},${ey+40} 470,320 420,320`};
+function csSVG(c){const d=CSD[c.k],L=CSL[d.lv],[nx,ny]=L.nuc,[ex,ey]=L.e;
+ let s=`<svg viewBox="0 0 660 430" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">`;
+ s+=tube("M318,78 C318,150 290,240 282,306",12)+tube("M264,320 L148,320",12);
+ s+=`<ellipse cx="318" cy="64" rx="34" ry="16" fill="#f4f1e8" stroke="#2a2a2a" stroke-width="1.6"/>`+T(360,60,"trigeminal ganglion",{fs:11})+T(360,74,"(CN V, sensory)",{fs:10,c:"#888"});
+ s+=T(314,200,d.v,{fs:11,w:600,c:"#555"});
+ s+=tube(`M${ex},${ey} C${ex-50},${ey+40} 470,320 420,320 L296,320`,14);
+ s+=`<path d="${L.o}" fill="#fff" stroke="#2a2a2a" stroke-width="2"/>`+L.x;
+ s+=`<ellipse cx="${nx}" cy="${ny}" rx="15" ry="9" fill="#7a4cc2" stroke="#2a2a2a" stroke-width="1.2"/>`;
+ s+=`<line x1="560" y1="132" x2="${nx}" y2="${ny-9}" stroke="#7a4cc2" stroke-dasharray="3 3"/>`+T(560,126,d.nuc,{fs:11.5,w:700,c:"#5a2fa0",a:"middle"});
+ s+=T(560,392,d.lv,{fs:17,w:700,c:"#333",a:"middle"})+T(560,410,"brainstem cross-section",{fs:11,c:"#888",a:"middle"});
+ s+=cnTx(372,290,d.cn,{fs:12,w:700,c:"#333",a:"middle",max:150})+T(372,306,d.via,{fs:10.5,c:"#666",a:"middle"});
+ s+=`<ellipse cx="280" cy="320" rx="18" ry="13" fill="#ece4fa" stroke="#6b3fb8" stroke-width="2"/>`+T(280,354,d.g,{fs:12,w:700,c:"#4b2591",a:"middle"});
+ s+=T(206,307,d.post,{fs:10.5,c:"#555",a:"middle"});
+ s+=box(8,300,140,40,d.t[0],d.t[1]);
+ s+=T(8,404,"CN V sensory fibres pass through the ganglion without synapsing;",{fs:10.5,c:"#888"})+T(8,418,"the short post-SF ride a CN V branch to the target",{fs:10.5,c:"#888"});
+ if(c.les)s+=`<g stroke="#d21f1f" stroke-width="5" stroke-linecap="round"><path d="M386,310 L406,330 M406,310 L386,330"/></g>`+T(396,350,"LESION",{fs:12,w:700,c:"#d21f1f",a:"middle"});
+ return s+`<g class="ov"></g></svg>`}
+function csX(k,les){const L=CSL[CSD[k].lv],pre={c:"pre",d:[csHead(k)+(les?" L404,320":" L280,320")],soma:[L.nuc]};if(!les)pre.syn=[[280,320]];
+ return {fig:"cs",cfg:{k,les:les?1:0},steps:les?[pre]:[pre,{c:"post",d:["M280,320 L152,320"]}]}}
+/* ===== all the cranial ganglia at once: the three brainstem levels stacked, one row per ganglion ===== */
+const CSA_S=.42,CSA_Y={Midbrain:90,Pons:270,Medulla:450},CSA_T={eye:90,lac:220,sal:320,par:450};
+const csaP=(p,yc)=>[r1((p[0]-560)*CSA_S+580),r1((p[1]-250)*CSA_S+yc)];
+function csaPath(k){const d=CSD[k],L=CSL[d.lv],yc=CSA_Y[d.lv],ty=CSA_T[k],[nx,ny]=csaP(L.nuc,yc),[ex,ey]=csaP(L.e,yc),c1=`${ex-40},${ey+(k==="lac"?-30:30)}`;
+ return {n:[nx,ny],nerve:`M${ex},${ey} C${c1} 480,${ty} 436,${ty}`,pre:`M${nx},${ny} L${ex},${ey} C${c1} 480,${ty} 436,${ty} L280,${ty}`,ty}}
+function csaSVG(c){const ks=c.k,lvs=[...new Set(ks.map(k=>CSD[k].lv))];
+ let s=`<svg viewBox="0 -14 660 560" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">`;
+ for(const k of ks){const d=CSD[k],p=csaPath(k),ty=p.ty;
+  s+=tube(`M282,${ty-58} L282,${ty-14}`,10)+tube(`M264,${ty} L148,${ty}`,10)+tube(p.nerve+` L296,${ty}`,12);
+  s+=T(292,ty-38,d.v,{fs:10,c:"#777"})}
+ for(const lv of lvs){const L=CSL[lv],yc=CSA_Y[lv],nuc=[...new Set(ks.filter(k=>CSD[k].lv===lv).map(k=>CSD[k].nuc))];
+  s+=`<g transform="translate(${r1(580-560*CSA_S)},${r1(yc-250*CSA_S)}) scale(${CSA_S})"><path d="${L.o}" fill="#fff" stroke="#2a2a2a" stroke-width="4.5"/>${L.x.replace(/<text[\s\S]*?<\/text>/g,"")}</g>`;
+  const [nx,ny]=csaP(L.nuc,yc);s+=`<ellipse cx="${nx}" cy="${ny}" rx="9" ry="6" fill="#7a4cc2" stroke="#2a2a2a"/>`;
+  s+=T(580,yc-50,nuc.join(" / "),{fs:10.5,w:700,c:"#5a2fa0",a:"middle"})+T(580,yc+58,lv,{fs:13,w:700,c:"#333",a:"middle"})}
+ for(const k of ks){const d=CSD[k],ty=CSA_T[k];
+  s+=cnTx(368,ty-8,d.cn.replace(/ \(.*\)/,"")+" · "+d.via,{fs:10.5,w:600,c:"#333",a:"middle",max:132});
+  s+=`<ellipse cx="280" cy="${ty}" rx="16" ry="11" fill="#ece4fa" stroke="#6b3fb8" stroke-width="2"/>`+T(280,ty+28,d.g,{fs:11.5,w:700,c:"#4b2591",a:"middle"});
+  s+=cnTx(206,ty-8,d.post,{fs:10,c:"#555",a:"middle",max:110})+box(8,ty-20,140,40,d.t[0],d.t[1])}
+ s+=T(8,528,"Each ganglion: long pre-SF from a brainstem nucleus → synapse → short post-SF riding a CN V branch",{fs:10.5,c:"#888"});
+ return s+`<g class="ov"></g></svg>`}
+function csaX(ks){const P=ks.map(csaPath);
+ return {fig:"csa",cfg:{k:ks},steps:[{c:"pre",d:P.map(p=>p.pre),soma:P.map(p=>p.n),syn:P.map(p=>[280,p.ty])},{c:"post",d:P.map(p=>`M280,${p.ty} L152,${p.ty}`)}]}}
+function xsecOf(v){const c=v.cfg;if(c&&c.lesion&&c.boxes&&c.boxes.length===1&&c.boxes[0]==="eye")return csX("eye",1);
  if(!c||c.lesion||!c.boxes||!c.boxes.length)return null;
- if(!c.sac&&!(c.cn||[]).includes("CN X")&&c.boxes.every(b=>GX[b]))return cnX(c.boxes);
+ if(!c.sac&&!(c.cn||[]).includes("CN X")&&c.boxes.every(b=>GX[b]))return c.boxes.length===1?csX(c.boxes[0]):csaX(c.boxes);
  if(c.sac)return pelX(c.boxes.map(k=>boxTxt(k,c)));
  if(c.cn&&c.cn.includes("CN X")){const n=c.boxes.length,ys=n===1?[215]:c.boxes.map((_,i)=>80+i*(270/(n-1)));
   return bsX({level:"Medulla",nuc:"dorsal motor nucleus of X",nerve:"Vagus nerve (CN X)",t:c.boxes.map((k,i)=>{const [a,b]=boxTxt(k,c);return {y:ys[i],a,b,g:"plexus g."}})})}
@@ -652,12 +708,76 @@ const RT={};for(const k in U)for(const r of U[k].routes){r.unit=k;RT[r.id]=r}
 U.all={course:"All",name:"FOM + POM1 + POM2",lec:"Every unit at once. Each pop-up has one tab per unit, so you can compare how the same pathway is used across systems.",
  facts:Object.keys(U).map(k=>`<dt class=n>${k==="fom"?"FOM":U[k].name}</dt><dd>${U[k].lec}</dd>`).join(""),routes:Object.values(RT)};
 ORDER.push(["All",["all"]]);
+/* ===== the textbook figures, with the same pathway animated over them (shown under the cross-section and whole cord) ===== */
+const TB={sns:[894,1020,"figs/sns.jpg"],psns:[808,1002,"figs/psns.jpg"]};
+const TLY=(()=>{const y={C1:88,C2:107,C3:125,C4:143,C5:159,C6:172,C7:184,C8:200,T1:215,T2:232,T3:251,T4:268,T5:288,T6:308,T7:330,T8:352,T9:374,T10:396,T11:418,T12:440,L1:464,L2:485,L3:505,L4:526,L5:544,S1:565,S2:582,S3:600,S4:617,S5:630,Co:648};return n=>y[n]})();
+const TCX=y=>r1(y<=500?243:243-(y-500)*.15);
+const TST={eye:[432,55],ht:[440,135],lg:[428,215],ul:[120,190,1],bw:[110,490,1],fg:[473,352],mg:[426,417],kid:[473,533],hg:[403,478],ure:[468,600],ut:[273,677],bl:[462,665],ll:[135,627,1]};
+const TSG={cel:[341,342],smg:[341,384],img:[341,476],ar:[404,512],hyp:[368,626]};
+/* the cross-section inset (lower right of the SNS figure) */
+const TI={lh:[745,698],tg:[637,780],up:[637,678],dn:[637,875],cel:[716,862],ent:[777,872],drg:[682,695],dh:[763,698],
+ vr:"M745,698 C735,715 730,730 715,735 C700,738 680,722 654,712 C630,722 605,735 600,748 C598,762 615,775 637,780",
+ spl:" C655,795 670,815 680,840 C690,856 700,862 716,862"};
+function tbSns(sp){const yo=TLY(sp.o),cx=TCX(yo),T=[].concat(sp.t),soma=[207,yo],pre=[],post=[],syn=[],pass=[],cut=[];
+ let g;
+ if(sp.g){g=TSG[sp.g];pre.push(`M207,${yo} L${cx},${yo} C${cx+50},${yo} ${g[0]-60},${g[1]} ${g[0]},${g[1]}`);pass.push([cx,yo])}
+ else{const ys=sp.sl==="SCG"?88:TLY(sp.sl);g=[TCX(ys),ys];
+  if(sp.les){const yc=150;pre.push(`M207,${yo} L${cx},${yo} L${cx},${yc}`);cut.push([cx,yc-10])}
+  else pre.push(`M207,${yo} L${cx},${yo}`+(ys!==yo?` L${g[0]},${ys}`:""))}
+ for(const t of T){const [tx,ty,left]=TST[t==="bl"?"bl":t];post.push(left?`M${g[0]},${g[1]} C${g[0]-40},${g[1]} ${tx+80},${ty} ${tx},${ty}`:`M${g[0]},${g[1]} C${g[0]+60},${g[1]} ${tx-80},${ty} ${tx},${ty}`)}
+ /* inset: the same route through a thoracic segment */
+ const ipre=[TI.vr],ipost=[],isyn=[],ipass=[];
+ if(sp.g){ipre[0]+=TI.spl;ipass.push(TI.tg);isyn.push(TI.cel);ipost.push(`M${TI.cel} C740,866 760,870 ${TI.ent}`)}
+ else if(sp.les){ipre[0]+=" L637,740";cut.push([637,736])}
+ else if(sp.sl!==sp.o){const up=sp.sl==="SCG"||TLY(sp.sl)<yo,e=up?TI.up:TI.dn;ipre[0]+=` L${e}`;isyn.push(e);ipost.push(up?"M637,678 C625,668 615,658 600,652":"M637,875 C625,865 615,858 600,856")}
+ else{isyn.push(TI.tg);ipost.push(T.some(t=>TST[t][2])?"M637,780 C625,768 612,760 600,752 L560,762":"M637,780 C650,770 660,762 668,750")}
+ if(sp.aff){const rev=d=>{const n=d.match(/-?[\d.]+/g).map(Number);return `M${n[6]},${n[7]} C${n[4]},${n[5]} ${n[2]},${n[3]} ${n[0]},${n[1]}`};
+  return {fig:"sns",cut,steps:[{c:"aff",d:post.map(rev).concat([`M${TI.ent} C760,870 740,866 ${TI.cel} C700,862 690,856 680,840 C670,815 655,795 637,780 C615,775 598,762 600,748 C605,735 630,722 654,712 C665,705 675,698 ${TI.drg}`]),pass:[g].concat([TI.cel,TI.tg])},
+   {c:"aff",d:[`M${g[0]},${g[1]} C${g[0]-50},${g[1]} ${cx+50},${yo} ${cx},${yo} L195,${yo}`],soma:[[195,yo],TI.drg]},{c:"aff2",d:[`M195,${yo} L195,40`,`M${TI.drg} C700,680 720,655 735,655 C755,660 762,680 ${TI.dh}`]}]}}
+ const s1={c:"pre",d:pre.concat(ipre),soma:[soma,TI.lh],pass:pass.concat(ipass)};
+ if(!sp.les)s1.syn=[g].concat(isyn);
+ return {fig:"sns",cut,steps:sp.les?[s1]:[s1,{c:"post",d:post.concat(ipost)}]}}
+const TV="M161,88 C250,180 380,280 426,303";
+const TPW={eye:{s:[181,39],pre:"M181,39 C200,50 230,54 260,54 L497,54",g:[497,54],post:"M497,54 L595,57"},
+ lac:{s:[176,54],pre:"M176,54 C200,80 230,93 260,93 L424,93",g:[424,93],post:"M424,93 C480,95 560,100 588,117"},
+ sal:{s:[176,54],pre:"M176,54 C200,80 230,93 260,93 C310,95 320,147 360,147 L403,147",g:[403,147],post:"M403,147 C470,150 520,200 572,260"},
+ par:{s:[168,70],pre:"M168,70 C230,140 300,193 406,193",g:[406,193],post:"M406,193 C460,193 510,200 523,224"},
+ ht:{s:[161,88],pre:TV+" C470,322 520,326 583,326",g:[583,326],post:"M583,326 L633,326"},
+ fg:{s:[161,88],pre:TV+" C445,315 450,330 450,531 C452,560 470,577 520,575 C560,572 600,567 625,567",g:[625,567],post:"M625,567 L649,567"},
+ mg:{s:[161,88],pre:TV+" C445,315 450,330 450,600 C455,640 490,659 519,659 L594,654",g:[594,654],post:"M594,654 L611,654"},
+ uu:{s:[161,88],pre:TV+" C445,315 450,330 450,600 C460,700 560,780 610,780",g:[610,780],post:"M610,780 L630,780"}};
+const TSAC=[[177,736],[170,760],[162,782]].map(([x,y])=>({s:[x,y],d:`M${x},${y} C${x+60},${y} 270,760 308,760`}));
+const TPEL={hg:[["M308,760 C360,740 420,737 470,737 C540,737 600,700 664,686",[664,686],"M664,686 L690,686"]],
+ lu:[["M308,760 C420,770 560,800 617,913",[617,913],"M617,913 L617,940"],["M308,760 C340,800 330,840 328,892",[328,892],"M328,892 L329,920"]]};
+function tbPs(c){const ks=(c.boxes||[]).filter(k=>TPW[k]||TPEL[k]),les=!!c.lesion,pre=[],soma=[],syn=[],post=[],cut=[];
+ const sac=ks.some(k=>TPEL[k]);if(sac){TSAC.forEach(t=>{pre.push(t.d);soma.push(t.s)})}
+ for(const k of ks){if(TPW[k]){const p=TPW[k];if(les){pre.push("M181,39 C200,50 230,54 260,54 L330,54");cut.push([336,54])}else{pre.push(p.pre);syn.push(p.g);post.push(p.post)}if(!soma.some(s=>s+""===p.s+""))soma.push(p.s)}
+  else for(const [d,g,po] of TPEL[k]){pre.push(d);syn.push(g);post.push(po)}}
+ if(!ks.length)return null;
+ const s1={c:"pre",d:pre,soma};if(!les)s1.syn=syn;
+ return {fig:"psns",cut,steps:les?[s1]:[s1,{c:"post",d:post}]}}
+/* structures the textbook figures leave out, drawn in the figures' own style */
+const TBADD={sns:()=>{const g=([x,y],lab,lx,ly,a)=>`<rect x="${a==="end"?lx-lab.length*6.1-4:lx-4}" y="${ly-12}" width="${lab.length*6.1+8}" height="16" rx="3" fill="#fff" fill-opacity=".9"/>`+`<text x="${lx}" y="${ly}" font-size="12" fill="#333" text-anchor="${a||"start"}" font-family="Georgia,serif">${lab}</text>`+`<circle cx="${x}" cy="${y}" r="9" fill="#e6e6e6" stroke="#444" stroke-width="1.3"/><circle cx="${x}" cy="${y}" r="2" fill="#333"/>`;
+  return `<path d="M341,476 C360,490 385,505 ${TSG.ar[0]-9},${TSG.ar[1]}" fill="none" stroke="#333" stroke-width="1.4"/><path d="M${TSG.ar[0]+9},${TSG.ar[1]} C430,515 450,525 470,533" fill="none" stroke="#333" stroke-width="1.3" stroke-dasharray="4 3"/>`+
+   `<path d="M245,560 C290,580 330,605 ${TSG.hyp[0]-9},${TSG.hyp[1]}" fill="none" stroke="#333" stroke-width="1.4"/>`+
+   g(TSG.ar,"Aorticorenal ganglion",TSG.ar[0]+36,TSG.ar[1]+42,"end")+g(TSG.hyp,"Hypogastric plexus",TSG.hyp[0]+24,TSG.hyp[1]+4)},
+ psns:()=>`<path d="M450,600 C460,700 560,780 606,780" fill="none" stroke="#333" stroke-width="1.5"/><circle cx="610" cy="780" r="3" fill="#333"/>`+
+   `<rect x="470" y="736" width="118" height="16" rx="3" fill="#fff" fill-opacity=".9"/><text x="474" y="748" font-size="12" fill="#333" font-family="Georgia,serif">CN X → renal plexus</text>`};
+/* visceral pain back along the pelvic splanchnics (organs below the pelvic pain line) */
+function tbPsAff(c){const rn=((c.rename||{}).lu||[""]).join(" "),ut=/cervix|uter|vagin/i.test(rn);
+ const d=ut?"M329,920 L328,892 C330,840 340,800 308,760":"M617,940 L617,913 C560,800 420,770 308,760";
+ return {fig:"psns",cut:[],steps:[{c:"aff",d:[d+" C270,760 230,760 170,760"],pass:[ut?[328,892]:[617,913],[308,760]],soma:[[170,760]]},{c:"aff2",d:["M170,760 C152,700 150,600 150,110"]}]}}
+function tbSVG(I){const [w,h,src]=TB[I.fig];
+ let s=`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif"><image href="${src}" x="0" y="0" width="${w}" height="${h}"/><rect width="${w}" height="${h}" fill="#fff" fill-opacity=".35"/>`+TBADD[I.fig]();
+ for(const [x,y] of I.cut||[])s+=`<g stroke="#d21f1f" stroke-width="5" stroke-linecap="round"><path d="M${x-10},${y-10} L${x+10},${y+10} M${x+10},${y-10} L${x-10},${y+10}"/></g>`;
+ return s+`<g class="ov"></g></svg>`}
 for(const r of Object.values(RT)){if(r.sys!=="p")continue;const nv=[],nl=[];
  r.v.forEach((v,i)=>{const x=xsecOf(v),lab=r.vl?r.vl[i]:null;
-  if(x){nv.push(Object.assign(x,{list:v.list,tgt:v.tgt,tcls:v.tcls,whole:psWhole(v)}));nl.push(lab||"Cross-section")}
+  if(x){nv.push(Object.assign(x,{list:v.list,tgt:v.tgt,tcls:v.tcls,whole:psWhole(v),img:tbPs(v.cfg)}));nl.push(lab||"Cross-section")}
   else{nv.push(v);nl.push(lab||"Whole cord")}});
  r.v=nv;if(nv.length>1)r.vl=nl;else delete r.vl}
-for(const id in SNSP){const r=RT[id];if(!r)continue;const sp=[].concat(SNSP[id]);r.v.forEach((v,i)=>{const x=Array.isArray(SNSP[id])?sp[i]:sp[0];if(x&&(v.fig||r.fig)==="chain")v.whole=snWhole(x)})}
+for(const r of Object.values(RT))r.v.forEach(v=>{if(!v.img&&v.cfg&&v.cfg.sac&&v.cfg.affUp)v.img=tbPsAff(v.cfg)});
+for(const id in SNSP){const r=RT[id];if(!r)continue;const sp=[].concat(SNSP[id]);r.v.forEach((v,i)=>{const x=Array.isArray(SNSP[id])?sp[i]:sp[0];if(x&&(v.fig||r.fig)==="chain"){v.whole=snWhole(x);v.img=tbSns(x)}})}
 
 /* ================= engine ================= */
 const NS="http://www.w3.org/2000/svg";
@@ -685,13 +805,14 @@ function runStep(o,st,my){const p=prepStep(o,st);return p.run(p.L/SPEED,my)}
 function mark(o,k){const n=RT[o.id].v[o.vi].steps.length;o.lis.forEach(l=>{const j=+l.dataset.step;l.classList.remove("on","dim","cut");if(j>=n)l.classList.add("cut");else if(j===k)l.classList.add("on");else if(j>k)l.classList.add("dim")})}
 async function play(o,upto){
  const my=++o.token;o.played=true;o.ov.innerHTML="";
- const v=RT[o.id].v[o.vi],steps=v.steps,last=Math.min(upto==null?steps.length-1:upto,steps.length-1),W=v.whole;
- const ph=st=>(st.c==="pre"||st.c==="aff")?0:1,grp=steps.map(()=>[]);let o2=null;
- if(W&&o.ov2){o.ov2.innerHTML="";o2={get token(){return o.token},ov:o.ov2};
-  W.steps.forEach(st=>{let k=steps.findIndex(m=>ph(m)===ph(st));if(k<0)k=ph(st)?steps.length-1:0;grp[k].push(st)})}
+ const v=RT[o.id].v[o.vi],steps=v.steps,last=Math.min(upto==null?steps.length-1:upto,steps.length-1);
+ const ph=st=>(st.c==="pre"||st.c==="aff")?0:1;
+ /* the whole cord and the textbook figure play alongside the cross-section, phase by phase */
+ const X=[[v.whole,o.ov2],[v.img,o.ov3]].filter(([F,ov])=>F&&ov).map(([F,ov])=>{ov.innerHTML="";const grp=steps.map(()=>[]);
+  F.steps.forEach(st=>{let k=steps.findIndex(m=>ph(m)===ph(st));if(k<0)k=ph(st)?steps.length-1:0;grp[k].push(st)});return {oo:{get token(){return o.token},ov},grp}});
  for(let k=0;k<=last;k++){if(my!==o.token)return;mark(o,k);
-  const m=prepStep(o,steps[k]),ws=o2?grp[k].map(st=>prepStep(o2,st)):[],wsum=ws.reduce((a,w)=>a+w.L,0),dur=Math.max(m.L,wsum)/SPEED;
-  await Promise.all([m.run(dur,my),(async()=>{for(const w of ws){if(my!==o.token)return;await w.run(dur*w.L/wsum,my)}})()]);
+  const m=prepStep(o,steps[k]),xs=X.map(x=>x.grp[k].map(st=>prepStep(x.oo,st))),sums=xs.map(ws=>ws.reduce((a,w)=>a+w.L,0)),dur=Math.max(m.L,...sums.map((t,i)=>t*(X[i].oo.ov.ownerSVGElement.viewBox.baseVal.width>800?.5:1)))/SPEED;
+  await Promise.all([m.run(dur,my),...xs.map(async(ws,i)=>{for(const w of ws){if(my!==o.token)return;await w.run(dur*w.L/sums[i],my)}})]);
   if(my!==o.token)return;if(k<last)await wait(450)}
  if(my===o.token)mark(o,last);
 }
@@ -706,6 +827,8 @@ function levOf(v,r){const f=v.fig||r.fig,c=v.cfg,sp=[];
  const bsI={"Edinger":0,"superior":1,"inferior":2,"dorsal":2};
  if(f==="chain"){if(c.pel){add(segI("S2"),segI("S4"))}else{const ix=[];(c.labs||[]).forEach((l,i)=>{if(c.iml&&!c.iml[i])return;String(l).split("–").forEach(x=>{const j=segI(x.trim());if(j>=0)ix.push(j)})});if(ix.length)add(Math.min(...ix),Math.max(...ix))}}
  else if(f==="cn"){const m={eye:0,lac:1,sal:1,par:2},ix=c.k.map(k=>m[k]);add(Math.min(...ix),Math.max(...ix))}
+ else if(f==="csa"){const m={eye:0,lac:1,sal:1,par:2},ix=c.k.map(k=>m[k]);add(Math.min(...ix),Math.max(...ix))}
+ else if(f==="cs"){const j={eye:0,lac:1,sal:1,par:2}[c.k];add(j,j)}
  else if(f==="bs"){const n=String(c.nuc||"");const k=Object.keys(bsI).find(k=>n.startsWith(k));add(k?bsI[k]:2,k?bsI[k]:2)}
  else{const m={"CN III":0,"CN VII":1,"CN IX":2,"CN X":2},ix=(c.cn||[]).map(x=>m[x]).filter(x=>x!=null);if(ix.length)add(Math.min(...ix),Math.max(...ix));if(c.sac)add(segI("S2"),segI("S4"))}
  return sp}
@@ -755,7 +878,7 @@ function sideHTML(id,vi){const r=RT[id],v=r.v[vi],list=v.list||r.list,tgt=v.tgt|
  ${tgt?`<p class="tgt ${tc}">${tgt}</p>`:""}
  <button class="rp">▶ Replay</button>
  ${slideHTML(id,vi)}`}
-function figHTML(id,vi){const r=RT[id],v=r.v[vi],f=v.fig||r.fig;return f==="chain"?chainSVG(v.cfg):f==="bs"?bsSVG(v.cfg):f==="cn"?cnSVG(v.cfg):ladderSVG(v.cfg)}
+function figHTML(id,vi){const r=RT[id],v=r.v[vi],f=v.fig||r.fig;return f==="chain"?chainSVG(v.cfg):f==="bs"?bsSVG(v.cfg):f==="cn"?cnSVG(v.cfg):f==="cs"?csSVG(v.cfg):f==="csa"?csaSVG(v.cfg):ladderSVG(v.cfg)}
 /* zoom box on the whole cord + guide lines to the cross-section */
 function zoomBox(host,W){const svg=host.querySelector(".whole svg"),c=W.cfg,ys=[];
  const zt=[...svg.querySelectorAll(".zt")];if(zt.length){const bb=zt.map(e=>e.getBBox()),x0=Math.min(...bb.map(b=>b.x))-8,y0=Math.min(...bb.map(b=>b.y))-8,x1=Math.max(...bb.map(b=>b.x+b.width))+8,y1=Math.max(...bb.map(b=>b.y+b.height))+8;
@@ -770,12 +893,12 @@ function drawZ(host){const z=host.querySelector(".zlines"),r=host._zr,xs=host.qu
  z.setAttribute("width",H.width);z.setAttribute("height",H.height);
  const P=(x,y)=>`${x-H.left},${y-H.top}`;
  z.innerHTML=`<path d="M${P(R.left,R.top)} L${P(X.right,X.top)} M${P(R.left,R.bottom)} L${P(X.right,X.bottom)}" stroke="#d08a1c" stroke-width="1.6" stroke-dasharray="5 4" fill="none" opacity=".85"/>`}
-function mount(host,id,vi=0){const W=RT[id].v[vi].whole;
+function mount(host,id,vi=0){const W=RT[id].v[vi].whole,I=RT[id].v[vi].img;
  const wf=W?(W.fig==="psw"?psWSVG(W.cfg):W.fig==="snw"?snWSVG(W.cfg):W.fig==="chain"?chainSVG(W.cfg):W.fig==="bs"?bsSVG(W.cfg):ladderSVG(W.cfg)):"";
  host.classList.toggle("three",!!W);
- host.innerHTML=`<div class="figw xs">${W?'<span class="fcap">Zoomed in: cross-section</span>':""}${figHTML(id,vi)}</div>`+(W?`<div class="figw whole"><span class="fcap">Whole cord</span>${wf}</div><svg class="zlines" aria-hidden="true"></svg>`:"")+`<div class="side">${sideHTML(id,vi)}</div>`;
+ host.innerHTML=`<div class="figw xs">${W?'<span class="fcap">Zoomed in: cross-section</span>':""}${figHTML(id,vi)}</div>`+(W?`<div class="figw whole"><span class="fcap">Whole cord</span>${wf}</div><svg class="zlines" aria-hidden="true"></svg>`:"")+`<div class="side">${sideHTML(id,vi)}</div>`+(I?`<div class="figw tb"><span class="fcap">Textbook figure: the same pathway</span>${tbSVG(I)}</div>`:"");
  if(W)zoomBox(host,W);
- const o=host._o||{token:0};o.token++;Object.assign(o,{id,vi,played:false,ov:host.querySelector(".xs .ov"),ov2:W?host.querySelector(".whole .ov"):null,lis:[...host.querySelectorAll(".pw li[data-step]")]});host._o=o;
+ const o=host._o||{token:0};o.token++;Object.assign(o,{id,vi,played:false,ov:host.querySelector(".xs .ov"),ov2:W?host.querySelector(".whole .ov"):null,ov3:I?host.querySelector(".tb .ov"):null,lis:[...host.querySelectorAll(".pw li[data-step]")]});host._o=o;
  mark(o,-1);
  host.querySelector(".rp").onclick=()=>play(o);
  o.lis.forEach(li=>li.onclick=()=>play(o,+li.dataset.step));
