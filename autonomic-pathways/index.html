@@ -613,26 +613,60 @@ const segTop=n=>SEGS.find(s=>s[0]===n)[1],segBot=n=>{const g=SEGS.find(s=>s[0]==
 function ovBoxes(u){const b=new Set();for(const r of u.routes)for(const v of r.v)if((v.fig||r.fig)==="ladder")v.cfg.boxes.forEach(x=>b.add(x));return [...b]}
 function bracket(b,x,y0,y1,col,lab,on){return `<g class="zone ${on?"on":"off"}" data-b="${b}"><rect class="hit" x="${x-12}" y="${y0-4}" width="34" height="${y1-y0+8}" rx="6"/><path class="br" d="M${x+8},${y0} L${x},${y0} L${x},${y1} L${x+8},${y1}" fill="none" stroke="${col}" stroke-width="5" stroke-linejoin="round"/>`+T(x+18,(y0+y1)/2,lab,{fs:12,w:700,c:col,a:"middle",t:`rotate(-90 ${x+18} ${(y0+y1)/2})`})+`</g>`}
 function boxZone(b,x,y,w,h,col,lab,on,lx,ly){return `<g class="zone ${on?"on":"off"}" data-b="${b}"><rect class="hit" x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/><rect class="br" x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="none" stroke="${col}" stroke-width="3.5"/>`+T(lx,ly,lab,{fs:11.5,w:700,c:col})+`</g>`}
-function overviewSVG(k){const u=U[k],used=new Set(u.routes.map(r=>r.base));
- let s=ladderSVG({cn:["CN III","CN VII","CN IX","CN X"],sac:1,boxes:k==="fom"?BOX.map(b=>b[0]):ovBoxes(u),noCordLab:1}).replace('viewBox="0 0 560 640"','viewBox="0 0 660 640"').replace('<g class="ov"></g></svg>',"");
- const t1=segTop("T1"),l2=segBot("L2");
- s+=`<rect x="443" y="${t1}" width="6" height="${l2-t1}" fill="#e8832a"/>`+T(452,t1-4,"IML",{fs:10,c:"#c7671a",w:700});
- s+=`<rect x="482" y="140" width="14" height="455" rx="7" fill="#fff" stroke="#e8832a" stroke-width="2"/><ellipse cx="489" cy="154" rx="11" ry="18" fill="#fff" stroke="#e8832a" stroke-width="2"/>`;
- for(const [n,y,h] of SEGS)if(/^[TL]/.test(n)||/^S[1-4]$/.test(n))s+=`<ellipse cx="489" cy="${y+h/2}" rx="8" ry="${Math.min(5,h/2-1)}" fill="#fff" stroke="#e8832a" stroke-width="1.5"/><path d="M450,${y+h/2} L481,${y+h/2}" stroke="#e8b07a" stroke-width="1.2"/>`;
- s+=T(489,132,"chain",{fs:10.5,c:"#c7671a",a:"middle"});
- const anyS=u.routes.some(r=>r.sys==="s");
- s+=`<g class="zone ${anyS?"on":"off"}" data-b="sns"><rect class="hit" x="420" y="${t1-6}" width="36" height="${l2-t1+12}" rx="6"/><rect class="br" x="424" y="${t1-3}" width="28" height="${l2-t1+6}" rx="5" fill="none" stroke="#d9731f" stroke-width="3.5"/>`+T(414,(t1+l2)/2-8,"SNS (IML T1–L2)",{fs:12.5,w:700,c:"#d9731f",a:"end"})+T(414,(t1+l2)/2+9,"click for the cross-section",{fs:11.5,c:"#b86a1f",a:"end"})+`</g>`;
- s+=`<g class="zone ${used.has("va")?"on":"off"}" data-b="va"><rect class="hit" x="232" y="${t1-4}" width="50" height="${segBot("S4")-t1+8}" rx="6"/><path class="br" d="M262,${t1} L254,${t1} L254,${segBot("S4")} L262,${segBot("S4")}" fill="none" stroke="#2563eb" stroke-width="4" stroke-dasharray="7 5"/>`+T(244,(t1+segBot("S4"))/2,"Pain: visceral afferents",{fs:12,w:700,c:"#2563eb",a:"middle",t:`rotate(-90 244 ${(t1+segBot("S4"))/2})`})+`</g>`;
- s+=bracket("p3",516,segTop("T1"),segBot("T4"),"#d9731f","P3 Thorax",used.has("p3"));
- s+=bracket("p4",516,segTop("T5"),segBot("L2"),"#d9731f","P4 Abdomen/pelvis",used.has("p4"));
- s+=bracket("p1",562,t1,l2,"#b85a10","P1 Body wall",used.has("p1"));
- s+=bracket("p2",608,140,595,"#9a4a0c","P2 Limbs &amp; head",used.has("p2"));
- s+=boxZone("c1",410,24,60,68,"#6b3fb8","CN III, VII, IX",used.has("c1"),476,40);
- s+=boxZone("c2",410,96,60,20,"#6b3fb8","CN X (vagus)",used.has("c2"),476,111);
- s+=boxZone("c3",420,segTop("S2")-2,36,segBot("S4")-segTop("S2")+4,"#6b3fb8","S2–S4",used.has("c3"),462,segBot("S4")+16);
+/* ================= main-page cord, textbook style: SNS fans out to the left, PSNS to the right ================= */
+const OX=340,OCX=318,OGX=222,OPG=560,OVG=640,OW=820,OH=700;
+const OST={eye:["Eye",34],ht:["Heart",104],lg:["Lungs",150],ul:["Upper limb",196],bw:["Body wall (skin)",250],fg:["Foregut",300],mg:["Midgut",350],kid:["Kidney",396],hg:["Hindgut",440],ure:["Ureter",484],ut:["Uterus, bladder",540],ll:["Lower limb",620]};
+const OSR={eye:{sl:"SCG"},ht:{sl:"T2"},lg:{sl:"T3"},ul:{sl:"C7"},bw:{sl:"T6"},fg:{g:"cel",o:"T7"},mg:{g:"smg",o:"T11"},kid:{g:"ar",o:"T11"},hg:{g:"img",o:"L1"},ure:{g:"hyp",o:"L1"},ut:{g:"hyp",o:"L1"},ll:{sl:"S1"}};
+const OSG={cel:["celiac",300],smg:["sup. mesenteric",350],ar:["aorticorenal",396],img:["inf. mesenteric",440],hyp:["hypogastric",540]};
+const OPW={eye:["Eye: pupil, lens",34,"III","ciliary"],lac:["Lacrimal gland",72,"VII","pterygopalatine"],sal:["Submandibular, sublingual",110,"VII","submandibular"],par:["Parotid gland",148,"IX","otic"],
+ ht:["Heart &amp; lungs",236,"X"],fg:["Foregut",300,"X"],mg:["Midgut",360,"X"],uu:["Kidney, gonads",420,"X"],hg:["Hindgut",506,"S"],lu:["Bladder, uterus, erectile",586,"S"]};
+const ONUC={III:[OX+60,24],VII:[OX+64,40],IX:[OX+64,56],X:[OX+60,70]};
+function ovUsed(u,all){const S=new Set(),P=new Set();if(all){Object.keys(OST).forEach(k=>S.add(k));Object.keys(OPW).forEach(k=>P.add(k));return {S,P}}
+ for(const r of u.routes){const sp=SNSP[r.id];if(sp)[].concat(sp).forEach(x=>x&&[].concat(x.t).forEach(t=>S.add(t==="bl"?"ut":t)));
+  for(const v of r.v){const c=(v.whole&&v.whole.fig==="psw"&&v.whole.cfg)||((v.fig||r.fig)==="ladder"&&v.cfg);if(c&&c.boxes)c.boxes.forEach(b=>P.add(b))}}
+ return {S,P}}
+function overviewSVG(k){const u=U[k],used=new Set(u.routes.map(r=>r.base)),{S,P}=ovUsed(u,k==="fom"||k==="all"),anyS=u.routes.some(r=>r.sys==="s");
+ const ln=(d,on,col)=>`<path d="${d}" fill="none" stroke="${on?col:"#e4e2dc"}" stroke-width="${on?1.8:1.2}" ${on&&col==="#2a6fb0"?"":on?'stroke-dasharray="5 3"':""}/>`;
+ let s=`<svg viewBox="0 -18 ${OW} ${OH+18}" data-vb="0 -18 ${OW} ${OH+18}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">`;
+ s+=`<rect x="${OX+36}" y="${wy("T1")-4}" width="32" height="${wy("L2")-wy("T1")+8}" fill="#d9731f" fill-opacity=".16"/>`;
+ s+=`<g transform="translate(${OX},0)">${wCord(["S2","S3","S4"])}</g>`;
+ /* SNS chain + prevertebral ganglia + organs (left) */
+ s+=`<line x1="${OCX}" y1="48" x2="${OCX}" y2="${wy("Co")}" stroke="#d9a25f" stroke-width="3"/>`;
+ WSEG.forEach(n=>{const y=wy(n);s+=`<ellipse cx="${OCX}" cy="${y}" rx="5" ry="6" fill="#fbe6cf" stroke="#d9a25f"/>`;if(WSEG.indexOf(n)>=8&&WSEG.indexOf(n)<=21)s+=`<line x1="${OCX+5}" y1="${y}" x2="${OX+38}" y2="${y}" stroke="#e8b07a" stroke-width="1.2"/>`});
+ s+=`<ellipse cx="${OCX}" cy="58" rx="8" ry="14" fill="#fbe6cf" stroke="#d9a25f"/><text x="${OCX}" y="${wy("Co")+16}" font-size="10" fill="#c7671a" text-anchor="middle">sympathetic chain</text>`;
+ for(const g in OSG){const [t,y]=OSG[g];s+=`<circle cx="${OGX}" cy="${y}" r="6" fill="#fff" stroke="#b9b6ae"/><text x="${OGX}" y="${y-9}" font-size="9" fill="#8a877f" text-anchor="middle">${t}</text>`}
+ for(const t in OST){const [lab,yt]=OST[t],r=OSR[t],on=S.has(t),col="#d9731f";
+  if(r.g){const yo=wy(r.o),yg=OSG[r.g][1];s+=ln(`M${OCX},${yo} C280,${yo} 260,${yg} ${OGX+6},${yg}`,on,"#2a6fb0")+ln(`M${OGX-6},${yg} C190,${yg} 180,${yt} 160,${yt}`,on,col)}
+  else{const yb=r.sl==="SCG"?58:wy(r.sl);s+=ln(`M${OCX-5},${yb} C250,${yb} 220,${yt} 160,${yt}`,on,col)}
+  s+=wLab(154,yt+4,lab,on,{a:"end",fs:11.5})}
+ /* PSNS (right) */
+ for(const k2 in OPW){const [lab,y,src,g]=OPW[k2],on=P.has(k2),col="#6b3fb8";let pre,gx;
+  if(src==="S"){gx=OVG;pre=["S2","S3","S4"].map(n=>`M${OX+62},${wy(n)} C${OX+150},${wy(n)} ${OX+200},${y} ${OX+260},${y} L${gx-6},${y}`).join(" ")}
+  else if(src==="X"){gx=OVG;const [nx,ny]=ONUC.X;pre=`M${nx},${ny} C${OX+150},${ny} ${OX+170},110 ${OX+170},170 L${OX+170},${y-20} C${OX+170},${y-6} ${OX+180},${y} ${OX+200},${y} L${gx-6},${y}`}
+  else{gx=OPG;const [nx,ny]=ONUC[src];pre=`M${nx},${ny} C${OX+150},${ny} ${OX+170},${y} ${gx-6},${y}`}
+  s+=`<path d="${pre}" fill="none" stroke="${on?col:"#e4e2dc"}" stroke-width="${on?1.8:1.2}"/>`+`<path d="M${gx+6},${y} L${gx+22},${y}" stroke="${on?"#23944a":"#e4e2dc"}" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+  s+=`<circle cx="${gx}" cy="${y}" r="5.5" fill="#fff" stroke="${on?"#555":"#d5d3cc"}"/>`+(g?`<text x="${gx}" y="${y-8}" font-size="9" fill="${on?"#8a877f":"#ccc"}" text-anchor="middle">${g}</text>`:"")+wLab(gx+26,y+4,lab,on,{fs:11.5})}
+ [["III","CN III"],["VII","CN VII"],["IX","CN IX"],["X","CN X"]].forEach(([q,t])=>{const [x,y]=ONUC[q];s+=`<circle cx="${x}" cy="${y}" r="3" fill="#6b3fb8"/><text x="${x+7}" y="${y+3}" font-size="9" fill="#6b3fb8" font-weight="700">${t}</text>`});
+ s+=`<text x="${OX+178}" y="200" font-size="10" fill="#6b3fb8" font-weight="700" transform="rotate(90 ${OX+178} 200)">vagus</text>`;
+ s+=`<text x="${OX+90}" y="${wy("S5")+22}" font-size="10" fill="#6b3fb8" font-weight="700">pelvic splanchnics</text>`;
+ s+=`<text x="10" y="0" font-size="12" font-weight="700" fill="#d9731f">SYMPATHETIC · T1–L2</text><text x="${OW-10}" y="0" font-size="12" font-weight="700" fill="#6b3fb8" text-anchor="end">PARASYMPATHETIC · CN + S2–S4</text>`;
+ /* clickable zones */
+ const zone=(b,on,rects,col,lab,lx,ly,anc)=>`<g class="zone ${on?"on":"off"}" data-b="${b}">`+rects.map(([x,y,w,h])=>`<rect class="hit" x="${x}" y="${y}" width="${w}" height="${h}" rx="7"/><rect class="br" x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="none" stroke="${col}" stroke-width="1.6" stroke-opacity=".6"/>`).join("")+(lab?`<text x="${lx}" y="${ly}" font-size="11.5" font-weight="700" fill="${col}" text-anchor="${anc||"start"}">${lab}</text>`:"")+`</g>`;
+ const t1=wy("T1"),l2=wy("L2");
+ s+=zone("sns",anyS,[[OCX-10,t1-10,OX+72-OCX+10,l2-t1+20]],"#d9731f","",0,0);
+ s+=`<text x="${OCX-14}" y="${(t1+l2)/2}" font-size="10.5" font-weight="700" fill="#d9731f" text-anchor="middle" transform="rotate(-90 ${OCX-14} ${(t1+l2)/2})" pointer-events="none">click: cord cross-section</text>`;
+ s+=zone("p2",used.has("p2"),[[4,22,160,24],[4,184,160,24],[4,608,160,24]],"#9a4a0c","2",170,40);
+ s+=zone("p3",used.has("p3"),[[4,92,160,70]],"#d9731f","3",170,132);
+ s+=zone("p1",used.has("p1"),[[4,238,160,24]],"#b85a10","1",170,256);
+ s+=zone("p4",used.has("p4"),[[4,286,248,264]],"#d9731f","4",258,300);
+ s+=zone("c1",used.has("c1"),[[OPG-10,16,OW-OPG+6,146]],"#6b3fb8","1",OPG-16,30,"end");
+ s+=zone("c2",used.has("c2"),[[OVG-10,218,OW-OVG+6,214]],"#6b3fb8","2",OVG-16,232,"end");
+ s+=zone("c3",used.has("c3"),[[OVG-10,488,OW-OVG+6,112],[OX+34,wy("S2")-8,40,wy("S4")-wy("S2")+16]],"#6b3fb8","3",OVG-16,502,"end");
+ s+=zone("va",used.has("va"),[[OX-40,OH-42,280,30]],"#2563eb","Pain: visceral afferents run backwards along these routes",OX-30,OH-23);
+ s+=`<text x="10" y="${OH-8}" font-size="10" fill="#8a877f">numbers = your pathways (SNS 1–4 left, PSNS 1–3 right)</text>`;
  return s+`</svg>`}
-const ZB={sns:[380,segTop("T1")-40,280,330],va:[0,segTop("T1")-40,460,500],p3:[400,segTop("T1")-30,250,120],p4:[400,segTop("T5")-20,250,250],p1:[400,segTop("T1")-20,250,330],p2:[380,120,270,500],c1:[0,0,480,170],c2:[0,60,480,400],c3:[0,440,500,190]};
-function zoomTo(svg,b,cb){const a=[0,0,660,640],t0=performance.now(),D=reduce?0:700;
+const ZB={sns:[160,wy("T1")-60,420,340],va:[OX-200,OH-260,520,260],p3:[0,60,460,150],p4:[0,250,460,330],p1:[0,180,460,150],p2:[0,0,470,680],c1:[OX,0,OW-OX,190],c2:[OX,40,OW-OX,420],c3:[OX,440,OW-OX,240]};
+function zoomTo(svg,b,cb){const a=(svg.dataset.vb||"0 0 660 640").split(" ").map(Number),t0=performance.now(),D=reduce?0:700;
  const f=now=>{const k=D?Math.min(1,(now-t0)/D):1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;svg.setAttribute("viewBox",a.map((v,i)=>v+(b[i]-v)*e).join(" "));if(k<1)requestAnimationFrame(f);else setTimeout(()=>{cb();setTimeout(()=>svg.setAttribute("viewBox",a.join(" ")),900)},reduce?0:200)};requestAnimationFrame(f)}
 
 const ORDER=[["FOM",["fom"]],["POM1",["resp","cardio","gi","gu"]],["POM2",["repro","neuro"]]];
