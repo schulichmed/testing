@@ -57,6 +57,10 @@ button{font:inherit;font-size:13px;padding:6px 12px;border-radius:7px;border:1px
 .zlines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:2}
 @media (max-width:1000px){.tract.three{grid-template-columns:minmax(0,1fr) minmax(0,.62fr)}.tract.three .side{grid-column:1/-1}}
 @media (max-width:620px){.tract.three{grid-template-columns:1fr}.zlines{display:none}}
+.slide{margin:14px 0 0;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.slide summary{cursor:pointer;padding:8px 10px;font-size:13.5px;font-weight:600;color:var(--amb)}
+.slide figure{margin:0;padding:0 10px 10px}.slide img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:#fff}
+.slide figcaption{font-size:12px;color:var(--mut);margin-top:4px}
 .fcap{position:absolute;top:6px;left:8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5f5e5a;background:#fffd;padding:1px 6px;border-radius:4px;z-index:1}
 .side h3{margin:0 0 6px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px}
 .side h3 .sw{flex:none;width:14px;height:14px;border-radius:4px}
@@ -441,10 +445,10 @@ U.neuro={course:"POM2",name:"Neuro",lec:"Autonomic Nervous System: the four cran
  facts:`<dt class=p>Cranial PSNS</dt><dd>Four ganglia: <b>ciliary</b> (III), <b>pterygopalatine</b> and <b>submandibular</b> (VII), <b>otic</b> (IX); post-SF ride on CN V.</dd><dt class=s>Head SNS</dt><dd>All synapse in the <b>superior cervical ganglion</b>; post-SF follow the carotid arteries.</dd><dt class=n>Dysfunction</dt><dd><b>Horner</b> (cervical sympathetic trunk): miosis, mild ptosis, flushing, anhidrosis. <b>CN III palsy</b>: dilated pupil, no accommodation, complete ptosis, down and out.</dd><dt class=n>Bladder</dt><dd>PSNS (pelvic splanchnics): detrusor contracts, internal sphincter relaxes. SNS (lumbar splanchnics): internal sphincter contracts. Pudendal: external sphincter.</dd>`,
  routes:[
  {id:"n_c",base:"c1",sys:"p",name:"The four cranial parasympathetic ganglia",key:"Nucleus → CN → ganglion → CN V branch → target",fig:"ladder",vl:["Ciliary","Pterygopalatine","Submandibular","Otic"],
-  v:[Object.assign(cranV(["III"]),{list:NC("accessory oculomotor (Edinger-Westphal) nucleus","inferior branch of the <b class=pl>oculomotor nerve (CN III)</b>","ciliary ganglion","<b class=pl>short ciliary nerves</b>","ciliary muscle (accommodation) and sphincter pupillae (constriction)","synapse in the superior cervical ganglion → internal carotid plexus through the cavernous sinus → superior tarsal muscle and dilator pupillae")}),
-   Object.assign(cranV(["VIIa"]),{list:NC("superior salivatory nucleus","<b class=pl>facial nerve</b> → greater petrosal nerve → nerve of the pterygoid canal","pterygopalatine ganglion","V2 to the <b class=pl>lacrimal gland</b>; small nerves to the nasal cavity, palate and pharynx mucosa","tear production; mucosal glands","SCG → internal carotid plexus → deep petrosal nerve → nerve of the pterygoid canal → through the ganglion: ↓ tear production; vessels and mucosa")}),
-   Object.assign(cranV(["VIIb"]),{list:NC("superior salivatory nucleus","<b class=pl>facial nerve</b> → chorda tympani, which joins the <b class=pl>lingual nerve (V3)</b>","submandibular ganglion","to the submandibular and sublingual glands","secretomotor to the submandibular and sublingual salivary glands","SCG → follows the facial and lingual arteries (external carotid): vasoconstriction of the gland vessels")}),
-   Object.assign(cranV(["IX"]),{list:NC("inferior salivatory nucleus","<b class=pl>glossopharyngeal nerve</b> → tympanic nerve → tympanic plexus → lesser petrosal nerve","otic ganglion","<b class=pl>auriculotemporal nerve (V3)</b>","secretomotor to the <b>parotid</b> gland","SCG → branches of the external carotid: vasoconstriction of the parotid vessels")})],
+  v:[Object.assign(cranV(["III"]),{tgt:"<b>Loss</b> (CN III palsy) → dilated pupil and no accommodation (blurry near vision)",list:NC("accessory oculomotor (Edinger-Westphal) nucleus","inferior branch of the <b class=pl>oculomotor nerve (CN III)</b>","ciliary ganglion","<b class=pl>short ciliary nerves</b>","ciliary muscle (accommodation) and sphincter pupillae (constriction)","synapse in the superior cervical ganglion → internal carotid plexus through the cavernous sinus → superior tarsal muscle and dilator pupillae")}),
+   Object.assign(cranV(["VIIa"]),{tgt:"<b>Loss</b> (facial nerve lesion) → ↓ tears and nasal mucus: dry eye and nose",list:NC("superior salivatory nucleus","<b class=pl>facial nerve</b> → greater petrosal nerve → nerve of the pterygoid canal","pterygopalatine ganglion","V2 to the <b class=pl>lacrimal gland</b>; small nerves to the nasal cavity, palate and pharynx mucosa","tear production; mucosal glands","SCG → internal carotid plexus → deep petrosal nerve → nerve of the pterygoid canal → through the ganglion: ↓ tear production; vessels and mucosa")}),
+   Object.assign(cranV(["VIIb"]),{tgt:"<b>Loss</b> (facial nerve lesion) → ↓ submandibular and sublingual saliva: dry mouth",list:NC("superior salivatory nucleus","<b class=pl>facial nerve</b> → chorda tympani, which joins the <b class=pl>lingual nerve (V3)</b>","submandibular ganglion","to the submandibular and sublingual glands","secretomotor to the submandibular and sublingual salivary glands","SCG → follows the facial and lingual arteries (external carotid): vasoconstriction of the gland vessels")}),
+   Object.assign(cranV(["IX"]),{tgt:"<b>Loss</b> (glossopharyngeal nerve lesion) → ↓ parotid saliva",list:NC("inferior salivatory nucleus","<b class=pl>glossopharyngeal nerve</b> → tympanic nerve → tympanic plexus → lesser petrosal nerve","otic ganglion","<b class=pl>auriculotemporal nerve (V3)</b>","secretomotor to the <b>parotid</b> gland","SCG → branches of the external carotid: vasoconstriction of the parotid vessels")})],
   list:[],tgt:"<b>Loss</b> of these (e.g. facial nerve lesion) → ↓ tears, mucus and saliva: dry eyes, nose and mouth",len:[4,1]},
  {id:"n_h",base:"p2",sys:"s",name:"Sympathetics to the head (P2)",key:"Ascend the chain → synapse in the superior cervical ganglion",fig:"chain",vl:["Normal","Horner syndrome"],
   v:[{cfg:{labs:["C7","T1","T2"],iml:[0,1,1],scg:1,heads:HEADS},steps:[{c:"pre",d:[preTo(1)+" L300,46"],soma:[[540,LV[1]]],syn:[[300,46]]},{c:"post",d:HEAD_POST}]},
@@ -613,13 +617,29 @@ function pickHTML(id,vi){const r=RT[id];if(!r.vl||r.vl.length<2)return "";
  o+=`</svg>`;
  return `<div class="cpick"><p class="hint">Click a section of the cord (${reg.length} on this view) — currently <b>${spTxt(cur.sp)}</b></p>${o}${cur.tabs.length>1?`<div class="cond">${cur.tabs.map(i=>`<button data-v="${i}" class="${i===vi?"on":""}">${r.vl[i]}</button>`).join("")}</div>`:`<div class="cond"><button class="on" data-v="${vi}">${r.vl[vi]}</button></div>`}</div>`;
 }
+/* lecture slides behind each pathway: FoM "Introduction to the Nervous System" and the "Autonomic Nervous System" lecture */
+const FOMs="FoM · Introduction to the Nervous System",ANSs="Autonomic Nervous System lecture";
+const SLD={ov:[FOMs,"Autonomic nervous system: SNS and PSNS on the whole cord"],p1:[FOMs,"SNS Pathway 1: body wall"],p2:[FOMs,"SNS Pathway 2: limbs and head"],p3:[FOMs,"SNS Pathway 3: thorax"],p4:[FOMs,"SNS Pathway 4: abdomen and pelvis"],
+ cr:[FOMs,"Parasympathetic pathway from the cranial nerves"],vag:[FOMs,"Parasympathetic pathway from the vagus nerve"],pel:[FOMs,"Parasympathetic pathway from the pelvic splanchnics"],
+ ref:[FOMs,"Visceral sensory fibres and referred pain"],ppl:[FOMs,"Pelvic pain line"],vpain:[FOMs,"Visceral pain: the uterus"],
+ psov:[ANSs,"Parasympathetic nervous system: craniosacral"],head:[ANSs,"Sympathetic pathway two: to the head (superior cervical ganglion)"],cgang:[ANSs,"Cranial parasympathetic ganglia"],
+ cil:[ANSs,"Ciliary ganglion"],ptg:[ANSs,"Pterygopalatine ganglion"],sub:[ANSs,"Submandibular ganglion"],otic:[ANSs,"Otic ganglion"],
+ horner:[ANSs,"Horner syndrome"],hvs3:[ANSs,"Horner syndrome vs CN III palsy"],blad:[ANSs,"Bladder control"]};
+const SLR={p1:["p1"],p2:["p2"],"p2:2":["p2","head"],p3:["p3"],p4:["p4"],c1:["cr","cgang"],"c1:1":["cil"],"c1:2":["ptg"],"c1:3":["sub"],"c1:4":["otic"],c2:["vag"],c3:["pel","psov"],va:["ref"],"va:1":["ppl"],
+ r_s:["p3"],r_v:["vag"],r_a:["ref"],h_s:["p3"],h_v:["vag"],h_a:["ref"],g_s:["p4"],g_v:["vag"],g_p:["pel"],u_s:["p4"],u_v:["vag"],u_p:["pel"],u_a:["ref"],
+ f_s:["p4"],f_p:["pel"],f_a:["ppl","vpain"],n_c:["cgang"],"n_c:0":["cil"],"n_c:1":["ptg"],"n_c:2":["sub"],"n_c:3":["otic"],n_h:["head","horner"],"n_h:1":["horner","hvs3"],n_3:["hvs3"],n_bp:["blad"],n_bs:["blad"],n_ba:["blad","ppl"],
+ combo_s:["ov"]};
+function slidesOf(id,vi){const v=RT[id].v[vi],src=v.src||id,si=v.src?v.si:vi;return SLR[src+":"+si]||SLR[src]||SLR[id]||[]}
+function slideHTML(id,vi){const ks=slidesOf(id,vi).filter(k=>SLD[k]);if(!ks.length)return "";
+ return `<details class="slide"><summary>Lecture slide${ks.length>1?"s ("+ks.length+")":""}: ${ks.map(k=>SLD[k][1]).join(" · ")}</summary>${ks.map(k=>`<figure><img loading="lazy" src="slides/${k}.jpg" alt="Lecture slide: ${SLD[k][1]}"><figcaption>${SLD[k][0]}: ${SLD[k][1]}</figcaption></figure>`).join("")}</details>`}
 function sideHTML(id,vi){const r=RT[id],v=r.v[vi],list=v.list||r.list,tgt=v.tgt||r.tgt,tc=v.tcls||r.tcls||"";
  return `<h3><span class="sw" style="background:${SW[r.sys]}"></span>${r.name}</h3>
  <span class="key">${r.key}</span>
  ${pickHTML(id,vi)}
  <div class="pw"><ul>${list.map(([st,h])=>`<li data-step="${st}" style="--dot:${COL[DOT[r.sys][Math.min(st,1)]]}" title="Tap to play up to this neuron"><span>${h}</span></li>`).join("")}</ul><p class="tap">Tap a step to replay from the start up to it.</p></div>
  ${tgt?`<p class="tgt ${tc}">${tgt}</p>`:""}
- <button class="rp">▶ Replay</button>`}
+ <button class="rp">▶ Replay</button>
+ ${slideHTML(id,vi)}`}
 function figHTML(id,vi){const r=RT[id],v=r.v[vi],f=v.fig||r.fig;return f==="chain"?chainSVG(v.cfg):f==="bs"?bsSVG(v.cfg):ladderSVG(v.cfg)}
 /* zoom box on the whole cord + guide lines to the cross-section */
 function zoomBox(host,W){const svg=host.querySelector(".whole svg"),c=W.cfg,ys=[];
@@ -663,14 +683,14 @@ function leaf(b){const rs=U[CUR].routes.filter(r=>r.base===b),[n,t,w]=LEAF[b];
  return `<div class="leaf"><span class="num">${n}</span>${t}<div class="sub">${rs.map(r=>`<button data-r="${r.id}">▶ ${labOf(r)}</button>`).join("")}</div></div>`}
 /* clickable cord thumbnails: open one player whose tabs are the unit's SNS (or PSNS) pathways */
 function combo(sys){const rs=U[CUR].routes.filter(r=>r.sys===sys&&r.v.every(v=>(v.fig||r.fig)===(sys==="s"?"chain":"ladder")));if(!rs.length)return null;
- const vl=[],v=[];for(const r of rs)r.v.forEach((x,i)=>{vl.push(rs.length===1&&r.vl?r.vl[i]:lab2(r)+(r.v.length>1&&r.vl?` · ${r.vl[i]}`:""));v.push(Object.assign({},x,{fig:x.fig||r.fig,list:x.list||r.list,tgt:x.tgt||r.tgt}))});
+ const vl=[],v=[];for(const r of rs)r.v.forEach((x,i)=>{vl.push(rs.length===1&&r.vl?r.vl[i]:lab2(r)+(r.v.length>1&&r.vl?` · ${r.vl[i]}`:""));v.push(Object.assign({},x,{src:r.id,si:i,fig:x.fig||r.fig,list:x.list||r.list,tgt:x.tgt||r.tgt}))});
  const id="combo_"+sys;RT[id]={id,sys,unit:CUR,fig:sys==="s"?"chain":"ladder",name:sys==="s"?"SNS through the spinal cord":"PSNS: craniosacral outflow",key:sys==="s"?"IML → ventral root → WRC → chain → …":"CN nuclei / S2–S4 → ganglion near target",vl,v,list:[]};return id}
 function thumb(sys){const id=combo(sys);if(!id)return "";
  const svg=sys==="s"?chainSVG({labs:["","T","",],iml:[1,1,1]}).replace('viewBox="0 0 660 690"','viewBox="0 175 660 230" preserveAspectRatio="xMidYMid slice"'):ladderSVG({cn:["CN III","CN VII","CN IX","CN X"],sac:1,boxes:[],noCordLab:1}).replace('viewBox="0 0 560 640"','viewBox="380 10 140 620" preserveAspectRatio="xMidYMid meet"');
  return `<button class="thumb" data-r="${id}">${svg}<span>▶ ${sys==="s"?"Spinal cord cross-section":"Cord: brainstem + S2–S4"}</span></button>`}
 function openBase(b){if(b==="sns"){openPath(combo("s"));return}
  const rs=U[CUR].routes.filter(r=>r.base===b);if(!rs.length)return;if(rs.length===1){openPath(rs[0].id);return}
- const vl=[],v=[];for(const r of rs)r.v.forEach((x,i)=>{vl.push(lab2(r)+(r.v.length>1&&r.vl?` · ${r.vl[i]}`:""));v.push(Object.assign({},x,{fig:x.fig||r.fig,list:x.list||r.list,tgt:x.tgt||r.tgt,tcls:x.tcls||r.tcls}))});
+ const vl=[],v=[];for(const r of rs)r.v.forEach((x,i)=>{vl.push(lab2(r)+(r.v.length>1&&r.vl?` · ${r.vl[i]}`:""));v.push(Object.assign({},x,{src:r.id,si:i,fig:x.fig||r.fig,list:x.list||r.list,tgt:x.tgt||r.tgt,tcls:x.tcls||r.tcls}))});
  const id="combo_"+b;RT[id]={id,sys:rs[0].sys,unit:CUR,fig:rs[0].fig,name:LEAF[b][1],key:rs[0].key,vl,v,list:[]};openPath(id)}
 function renderMain(){const u=U[CUR],has=b=>b==="sns"?u.routes.some(r=>r.sys==="s"):u.routes.some(r=>r.base===b);
  const cord=document.getElementById("cord");cord.innerHTML=overviewSVG(CUR);const svg=cord.querySelector("svg");
