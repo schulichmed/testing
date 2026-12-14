@@ -3,251 +3,288 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MSK X-ray practice</title>
-<meta name="description" content="One place to see and describe MSK X-rays: the module's films and reading points, Radiopaedia film sets beside a normal, MSK-Neuro animations, and a name-the-film drill.">
+<title>MSK X-ray trainer</title>
+<meta name="description" content="Train your eye on MSK X-rays: see each condition beside a normal, call normal or abnormal, find the sign, say the description.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0c0f;--ink:#eef1f4;--mute:#9aa4b0;--card:#14181d;--line:#252b33;--acc:#ff4d3d;--ok:#2fbf8f;--mod:#3b82f6;--rp:#f59e0b;--mn:#a855f7}
+:root{color-scheme:dark;--bg:#0a0c0f;--ink:#eef1f4;--mute:#97a1ad;--card:#14181d;--card2:#1b2027;--line:#262c34;--acc:#ff4d3d;--ok:#2fbf8f;--mod:#3b82f6;--rp:#f59e0b;--mn:#a855f7}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif}
 h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0}
-h1{font-size:clamp(32px,5vw,50px);font-weight:800}
-h2{font-size:clamp(24px,3.4vw,34px);font-weight:800}
-h3{font-size:19px;font-weight:600}
+button{font:inherit;color:inherit}
 a{color:inherit}
-button{font:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-header{background:#000;padding:34px 0 22px}
-header p{color:#b7c0ca;max-width:70ch;margin:12px 0 0}
-.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#cfd6de;align-items:center}
-.src{display:inline-block;border-radius:5px;padding:1px 8px;font-size:13px;font-weight:600;color:#fff;white-space:nowrap}
-.src.mod{background:var(--mod)}.src.rp{background:var(--rp);color:#111}.src.mn{background:var(--mn)}.src.nl{background:var(--ok)}.src.warn{background:#5b6b7d}
-nav.top{position:sticky;top:0;z-index:5;background:rgba(10,12,15,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-nav.top .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;align-items:center}
-nav.top a,.chip{flex:none;border:1px solid #333b45;border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:15px;min-height:40px;display:inline-flex;align-items:center;background:transparent;color:var(--ink);cursor:pointer}
-nav.top a:hover,.chip:hover,.chip[aria-pressed=true]{border-color:var(--acc)}
-.chip[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 18%,transparent)}
-.toggle{margin-left:auto}
-section{scroll-margin-top:62px;padding:38px 0;border-top:1px solid var(--line)}
-.lead{max-width:80ch;margin-bottom:18px}.lead p{margin:6px 0 0;color:var(--mute)}
-.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:22px}
-.check ul{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
-.check li label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 4px}
-.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--ok);flex:none}
-.check a{color:#ff8a7e}
-.pts{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-bottom:22px}
-details.pt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-details.pt summary{cursor:pointer;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-details.pt ul{margin:10px 0 0;padding-left:20px}details.pt li{margin-bottom:5px}
-details.pt small{color:var(--mute);display:block;margin-top:8px}
-.sub{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:26px 0 12px}
-.sub span{color:var(--mute);font-size:15px}
-.anims{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.anim{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.anim p{margin:0;color:var(--mute);font-size:15px}
-.anim .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:auto}
-.btn{font:600 15px "Source Sans 3",sans-serif;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:var(--acc);color:#fff;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.btn:focus-visible,.chip:focus-visible,a:focus-visible,.film button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
-.frame{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
-.frame .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#000;padding:8px 12px;flex-wrap:wrap}
-.frame iframe{display:block;width:100%;border:0;height:700px;background:#fff}
-.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-.film{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.film button.im{all:unset;cursor:zoom-in;background:#000;height:250px;display:flex;align-items:center;justify-content:center;position:relative}
-.film img{max-width:100%;max-height:250px;display:block}
-.film .n{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;border-radius:5px;padding:1px 6px}
-.film .cap{padding:10px 12px 12px;font-size:14.5px;display:flex;flex-direction:column;gap:5px}
-.film .cap b{font-family:Archivo,sans-serif;font-size:15px}
-.film .cap .f{color:#cfd6de}
-.film .cap .m{color:var(--mute);font-size:13px}
-.film.normal{border-color:var(--ok)}
-.set{margin-bottom:26px}
-.set h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
-.set h3 span{color:var(--mute);font-size:15px;font-weight:400;font-family:"Source Sans 3"}
-body.test .film .cap .hid{filter:blur(7px);cursor:pointer;user-select:none}
-body.test .film .cap .hid.show{filter:none}
-.more{margin-top:12px}
-.drill{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-@media(max-width:820px){.drill{grid-template-columns:minmax(0,1fr)}}
-.dimg{background:#000;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:320px;padding:8px;gap:6px}
-.dimg img{max-width:100%;max-height:480px;display:block}
-.dimg .views{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.opts{display:grid;gap:9px;margin-top:12px}
-.opt{font:inherit;text-align:start;min-height:46px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.opt:hover:not(:disabled){border-color:var(--acc)}
-.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
-.opt.wrong{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,transparent)}
-.why{margin-top:12px;padding:12px 14px;border-radius:10px;background:#1c2229}
-.why .cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
-.why .cmp figure{margin:0;background:#000;border-radius:8px;padding:4px;text-align:center}
-.why .cmp img{max-width:100%;max-height:220px}
-.why .cmp figcaption{font-size:13px;color:var(--mute)}
-.meta{color:var(--mute);font-size:14px;margin:0 0 6px}
-.fil{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.say{margin-top:10px;font-size:15px;color:#cfd6de}
-footer{padding:28px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-footer details{margin-top:10px}footer ul{columns:2 320px;padding-left:18px}footer li{break-inside:avoid;margin-bottom:3px}
-dialog{border:0;padding:0;background:#000;max-width:96vw;max-height:94vh;border-radius:10px;color:#ddd}
-dialog::backdrop{background:rgba(0,0,0,.88)}
-dialog .imgs{display:flex;gap:6px;overflow-x:auto;max-width:96vw}
-dialog img{display:block;max-height:80vh;max-width:92vw}
-dialog p{margin:0;padding:10px 14px;font-size:15px;max-width:96vw}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:5;background:rgba(10,12,15,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:58px}
+.top .brand{font:800 18px Archivo,sans-serif;text-decoration:none}
+.top .crumb{color:var(--mute);font-weight:600}
+.src{display:inline-block;border-radius:5px;padding:1px 8px;font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap;text-decoration:none;vertical-align:middle}
+.src.mod{background:var(--mod)}.src.rp{background:var(--rp);color:#111}.src.mn{background:var(--mn)}.src.nl{background:var(--ok);color:#06251b}.src.warn{background:#4a5563}
+.chip{flex:none;border:1px solid #333b45;border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px;min-height:42px;display:inline-flex;align-items:center;gap:8px;background:transparent;cursor:pointer;text-decoration:none}
+.chip:hover{border-color:var(--acc)}
+.chip[aria-pressed=true],.chip[aria-selected=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 20%,transparent)}
+.btn{font:600 16px "Source Sans 3",sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--acc);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.ghost{background:transparent;border:2px solid #39414c}
+.btn.ok{background:var(--ok);color:#06251b}
+.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+/* home */
+.hero{padding:40px 0 18px}
+.hero h1{font-size:clamp(36px,6vw,60px);font-weight:800}
+.hero p{color:#b9c2cc;font-size:19px;margin:10px 0 0;max-width:60ch}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0 8px}
+@media(max-width:640px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.step b{font:800 30px Archivo,sans-serif;color:var(--acc)}
+.step span{font-size:15.5px;color:#c9d1d9}.step strong{display:block;color:var(--ink);font:800 18px Archivo,sans-serif}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:22px 0 40px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tile:hover{border-color:var(--acc)}
+.tile:focus-visible{outline:3px solid var(--ok)}
+.tile .pic{height:150px;background:#000 center/cover no-repeat}
+.tile .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.tile h3{font-size:20px}
+.tile .sub{color:var(--mute);font-size:14px}
+.bar{height:6px;border-radius:9px;background:#262c34;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.tile.start{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.legend{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute)}
+.ck{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ck label{display:inline-flex;gap:8px;align-items:center;border:1px solid #333b45;border-radius:999px;padding:5px 13px 5px 9px;cursor:pointer;font-size:14.5px;min-height:38px}
+.ck input{width:18px;height:18px;accent-color:var(--ok)}
+.ck label:has(input:checked){border-color:var(--ok);color:var(--mute);text-decoration:line-through}
+/* region */
+.rhead{padding:22px 0 10px;display:flex;flex-direction:column;gap:12px}
+.rhead h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.rules{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.rule{flex:0 0 auto;width:min(300px,78vw);background:var(--card);border-radius:12px;padding:12px 14px;border-left:4px solid var(--acc)}
+.rule b{display:block;font:800 19px Archivo,sans-serif;margin-bottom:4px}
+.rule span{font-size:15px;color:#c3ccd5}
+.conds{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.conds .chip .pc{font-size:12px;color:var(--mute)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:8px;overflow-x:auto}
+.tab{all:unset;cursor:pointer;padding:12px 16px;font:600 16px Archivo,sans-serif;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.tab:focus-visible{outline:3px solid var(--ok)}
+.panel{padding:18px 0 50px}
+/* film panes */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.duo{grid-template-columns:1fr}}
+.pane{background:#000;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.pane .lab{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;flex-wrap:wrap}
+.pane .lab strong{font:800 18px Archivo,sans-serif}
+.pane .lab strong.ok{color:var(--ok)}.pane .lab strong.bad{color:#ff8a7e}
+.film{position:relative;height:min(58vh,480px);display:flex;align-items:center;justify-content:center;background:#050607;border-radius:10px;overflow:hidden;cursor:zoom-in}
+.film img{max-width:100%;max-height:100%;display:block}
+.film .over{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#050607}
+.film.flip .over{display:flex}
+.film .over::after{content:"NORMAL";position:absolute;top:10px;left:10px;background:var(--ok);color:#06251b;font:800 13px Archivo,sans-serif;padding:3px 8px;border-radius:5px}
+.views{display:flex;gap:6px;flex-wrap:wrap}.views .chip{min-height:32px;padding:2px 10px;font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.arrow{min-width:46px;min-height:46px;border-radius:50%;border:1px solid #39414c;background:var(--card);cursor:pointer;font-size:22px;line-height:1}
+.arrow:hover{border-color:var(--acc)}
+.n{color:var(--mute);font-size:14px}
+.side{display:flex;flex-direction:column;gap:12px}
+.box{background:var(--card);border-radius:14px;padding:14px 16px}
+.box h3{font-size:17px;margin-bottom:10px}
+.signs{display:flex;flex-direction:column;gap:8px}
+.sign{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;border:2px solid var(--line);font-weight:600;min-height:48px}
+.sign::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #4a5563}
+.sign[aria-pressed=true]{border-color:var(--ok)}.sign[aria-pressed=true]::before{background:var(--ok);border-color:var(--ok)}
+.sign.bad{border-color:var(--acc)}.sign.bad::before{background:var(--acc);border-color:var(--acc)}
+.sign:focus-visible{outline:3px solid var(--ok)}
+.ans{background:var(--card2);border-radius:10px;padding:10px 12px;font-size:15.5px;color:#d6dde4}
+.say{border-left:4px solid var(--acc);padding:8px 12px;background:var(--card2);border-radius:0 10px 10px 0;font-size:16px}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big2 .btn{min-height:64px;font-size:19px;border-radius:14px}
+.fb{font:800 20px Archivo,sans-serif}.fb.ok{color:var(--ok)}.fb.bad{color:#ff8a7e}
+.opts{display:grid;gap:8px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border-radius:12px;border:2px solid var(--line);font-weight:600;min-height:50px}
+.opt:hover{border-color:var(--acc)}.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}.opt.wrong{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.opt:focus-visible{outline:3px solid var(--ok)}
+.score{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.score b{font:800 22px Archivo,sans-serif;color:var(--ink)}
+.hold{user-select:none;-webkit-user-select:none;touch-action:none}
+.frame{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);margin-top:12px}
+.frame iframe{display:block;width:100%;border:0;height:640px;background:#fff}
+.notes h4{font:600 16px Archivo,sans-serif;margin:16px 0 6px}
+.notes ul{margin:0;padding-left:20px;columns:2 380px;column-gap:28px}.notes li{margin-bottom:6px;break-inside:avoid;color:#c3ccd5;font-size:15.5px}
+footer{padding:24px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer ul{columns:2 320px;padding-left:18px}footer li{break-inside:avoid;margin-bottom:3px}
+dialog{border:0;padding:0;background:#000;max-width:96vw;max-height:94vh;border-radius:10px}
+dialog::backdrop{background:rgba(0,0,0,.9)}
+dialog img{display:block;max-height:92vh;max-width:96vw}
 dialog form{position:absolute;top:6px;right:6px}
 dialog form button{min-width:44px;min-height:44px;border-radius:50%;border:0;background:#222;color:#fff;font-size:20px;cursor:pointer}
-@media(prefers-reduced-motion:no-preference){.film button.im img{transition:transform .2s}.film button.im:hover img{transform:scale(1.03)}}
+.kbd{font-size:12px;color:var(--mute);border:1px solid #39414c;border-radius:4px;padding:0 5px}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <h1>MSK X-ray practice</h1>
-    <p>See enough films that you recognize them at a glance, and practise describing them out loud. Each region starts with what the module says to look for, then the MSK-Neuro animations, then real films beside a normal one. The drill at the end mixes them all.</p>
-    <div class="legend">Every image says where it is from:
-      <span class="src mod">Module</span> lecture and chart films from the PoM 2 MSK notes (often re-used across lectures)
-      <span class="src rp">Radiopaedia</span> outside cases, credited by rID
-      <span class="src mn">MSK-Neuro</span> interactive animations from the MSK-Neuro study page
-    </div>
-    <div class="check" id="checklist">
-      <h3>X-ray pointers from the Schulich review checklist</h3>
-      <ul id="cl"></ul>
-    </div>
-  </div>
-</header>
-<nav class="top" aria-label="Sections"><div class="wrap" id="nav"></div></nav>
-<main class="wrap" id="main"></main>
-
-<section id="drill">
-  <div class="wrap">
-    <div class="lead"><h2>Drill: what is on this film?</h2><p>A film you haven't been told the answer to. Name it, then compare it with a normal one and say the description out loud in the module's order. Pick regions to narrow it down.</p></div>
-    <div class="fil" id="dfil"></div>
-    <div class="drill">
-      <div class="dimg" id="dimg"></div>
-      <div>
-        <p class="meta" id="dmeta"></p>
-        <h3 id="dq"></h3>
-        <div class="opts" id="dopts"></div>
-        <div class="why" id="dwhy" hidden></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="dnext" hidden>Next film</button><button class="btn ghost" id="dreset">Reset score</button></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <p><span class="src mod">Module</span> films and points come from the PoM 2 MSK lecture notes and charts (Axial Spine, Upper Extremity, Lower Extremity and Fracture Radiology and the clinical lectures); the reading points are the lectures' own and the clinical skills guide's.</p>
-    <p><span class="src mn">MSK-Neuro</span> animations are sections of the MSK-Neuro study page, shown as they are. Most of their films are course films; where a section uses images of other or unknown origin its card says so.</p>
-    <p><span class="src rp">Radiopaedia</span> films are from Radiopaedia.org, used under its Creative Commons non-commercial licence (CC BY-NC-SA 3.0) for study. Captions summarise each case's own findings.</p>
-    <details><summary>Radiopaedia case credits</summary><ul id="credits"></ul></details>
-  </div>
-</footer>
-
-<dialog id="dlg"><form method="dialog"><button aria-label="Close">×</button></form><div class="imgs" id="dimgs"></div><p id="dcap"></p></dialog>
-
-<script src="data.js"></script>
+<div class="top"><div class="wrap"><a class="brand" href="#/">MSK X-ray trainer</a><span class="crumb" id="crumb"></span></div></div>
+<main id="app"></main>
+<footer><div class="wrap">
+  <p><span class="src mod">Module</span> PoM 2 MSK lecture and chart films. <span class="src rp">Radiopaedia</span> Radiopaedia.org cases, CC BY-NC-SA 3.0, for study. <span class="src mn">MSK-Neuro</span> sections of the MSK-Neuro study page, embedded as they are; a tab flags any image of other or unknown origin.</p>
+  <details><summary>Radiopaedia case credits</summary><ul id="credits"></ul></details>
+</div></footer>
+<dialog id="dlg"><form method="dialog"><button aria-label="Close">×</button></form><img id="dlgimg" alt=""></dialog>
+<script src="guide.js"></script>
 <script>
 {
-const D=window.D;
+const G=window.G,$=id=>document.getElementById(id),app=$('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const $=id=>document.getElementById(id);
-const store={get(k,d){try{return JSON.parse(localStorage.getItem('mxp-'+k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem('mxp-'+k,JSON.stringify(v))}catch(_){}}};
-const rpLink=c=>`https://radiopaedia.org/cases/${c.s}`;
-const byLabel={};for(const c of D.cases)(byLabel[c.l]??=[]).push(c);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('mxt-'+k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem('mxt-'+k,JSON.stringify(v))}catch(_){}}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const GOAL=15;
+let prog=store.get('prog',{});            // condition key -> films called right
+const R={};for(const r of G){R[r.id]=r;for(const c of r.conds)c.rid=r.id}
+const allConds=G.flatMap(r=>r.conds.map(c=>({...c,rid:r.id})));
+const condOf=k=>allConds.find(c=>c.k===k);
 
-const CL=[
- ['describe','Describe a fracture: apex dorsal vs volar, displaced vs non-displaced, spiral vs comminuted'],
- ['arthritis','Degenerative vs inflammatory changes on X-ray'],
- ['arthritis','Hip OA: asymmetric joint space narrowing, osteophytes, cysts, sclerosis (LOSS)'],
- ['children','SCFE: the pathognomonic look (Klein\'s line)'],
- ['children','Peds hip: septic arthritis, transient synovitis, Perthes, SCFE (most urgent)'],
- ['children','Salter-Harris: type III and below the physis = worry (growth)'],
- ['hip','Hip: femoral neck vs intertrochanteric vs subtrochanteric fracture'],
- ['wrist','Broken arm / distal radius: angulation, length, joint surface'],
- ['shoulder','Shoulder dislocation'],
- ['arthritis','Big toe = gout; acute gout'],
- ['knee-ankle','Ottawa ankle and foot rules'],
- ['drill','Practise with about 15 X-rays of each condition next to a normal one']];
-const done=store.get('cl',{});
-$('cl').innerHTML=CL.map(([id,t],i)=>`<li><label><input type="checkbox" data-i="${i}" ${done[i]?'checked':''}><span>${esc(t)} · <a href="#${id}">go</a></span></label></li>`).join('');
-$('cl').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;done[i]=e.target.checked;store.set('cl',done)});
+const badge=f=>f.s==='rp'?`<a class="src rp" href="https://radiopaedia.org/cases/${esc(f.slug)}" target="_blank" rel="noopener">Radiopaedia rID ${esc(f.r)}</a>`:`<span class="src mod">Module</span>${f.lec?` <span class="n">${esc(f.lec)}</span>`:''}`;
+const want={scfe:'Normal child hip',perthes:'Normal child hip',salter:'Normal child elbow',torus:'Normal child elbow',greenstick:'Normal child elbow',supracond:'Normal child elbow',radhead:'Normal elbow',effusion:'Normal elbow',oaknee:'Normal knee',weber:'Normal ankle',lipo:'Normal knee',oahip:'Normal hip and pelvis'};
+function normalsFor(rid,k){const n=R[rid].normals;const w=want[k];const a=w?n.filter(f=>f.l===w):[];return [...a,...n.filter(f=>!a.includes(f))]}
+function pct(c){return Math.min(100,Math.round(100*(prog[c.k]||0)/Math.min(GOAL,c.films.length)))}
 
-$('nav').innerHTML=D.sections.map(s=>`<a href="#${s.id}">${esc(s.h.split(':')[0])}</a>`).join('')+`<a href="#drill">Drill</a><button class="chip toggle" id="testbtn" aria-pressed="false">Hide answers</button>`;
+/* ---------- home ---------- */
+const CL=[['describe','Describe a fracture'],['arthritis','Degenerative vs inflammatory'],['arthritis','Hip OA'],['children','SCFE'],['children','Peds hip'],['children','Salter-Harris'],['hip','Neck vs inter vs subtroch'],['wrist','Distal radius'],['shoulder','Shoulder dislocation'],['arthritis','Gout'],['knee-ankle','Ottawa'],['mix','15 films each vs normal']];
+function home(){
+ $('crumb').textContent='';
+ const done=store.get('cl',{});
+ const tile=r=>{const fs=r.conds.flatMap(c=>c.films);const img=(fs.find(f=>f.s==='rp')||fs[0]||r.normals[0]);const p=r.conds.length?Math.round(r.conds.reduce((a,c)=>a+pct(c),0)/r.conds.length):null;
+  return `<button class="tile${r.id==='read'?' start':''}" data-go="#/${r.id}"><div class="pic" style="background-image:url('${img?esc(img.i[0][0]):''}')"></div><div class="bd"><h3>${esc(r.h)}</h3>
+  <span class="sub">${r.conds.length?esc(r.conds.map(c=>c.n).slice(0,4).join(' · '))+(r.conds.length>4?' …':''):'The order to read every film, then the animations'}</span>${p!=null?`<div class="bar" title="${p}% trained"><i style="width:${p}%"></i></div>`:''}</div></button>`};
+ app.innerHTML=`<div class="wrap"><div class="hero"><h1>Train your eye</h1><p>Know a normal film cold, spot what is off, and say it in the right words.</p>
+ <div class="steps"><div class="step"><b>1</b><span><strong>See it</strong>Normal beside abnormal. Hold to flip between them.</span></div><div class="step"><b>2</b><span><strong>Spot it</strong>Normal or not? Which sign gives it away?</span></div><div class="step"><b>3</b><span><strong>Say it</strong>Describe it out loud, then check.</span></div></div>
+ <div class="legend">Every film is tagged <span class="src mod">Module</span> or <span class="src rp">Radiopaedia</span>; animations are <span class="src mn">MSK-Neuro</span></div>
+ <div class="ck" id="ck">${CL.map(([id,t],i)=>`<label><input type="checkbox" data-i="${i}" ${done[i]?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div></div>
+ <div class="tiles">${G.map(tile).join('')}<button class="tile" data-go="#/mix"><div class="pic" style="background:linear-gradient(135deg,#2a0f0c,#0d1b16)"></div><div class="bd"><h3>Mixed: everything</h3><span class="sub">Any film from any region. The exam-day test.</span></div></button></div></div>`;
+ $('ck').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;done[i]=e.target.checked;store.set('cl',done)});
+}
 
-const normalsFor=s=>s.normals.flatMap(l=>(byLabel[l]||[]).slice(0,1));
-const rpCard=(c,i)=>{const n=c.k==='normal';return `<div class="film${n?' normal':''}"><button class="im" data-c="${esc(c.s)}" aria-label="Enlarge ${esc(n?c.l:'film')}"><img src="${esc(c.img[0][0])}" alt="${esc(c.img[0][1]||'X-ray')}" loading="lazy">${c.img.length>1?`<span class="n">${c.img.length} views</span>`:''}</button>
-<div class="cap">${n?'<span><span class="src nl">Normal</span></span>':''}<b class="${n?'':'hid'}">${esc(c.l)}</b><span class="f hid">${esc(c.find)}</span><span class="m">${esc([c.pt,c.pres].filter(Boolean).join(' · '))}</span><span><a class="src rp" href="${rpLink(c)}">Radiopaedia rID ${esc(c.rid)}</a></span></div></div>`};
-const modCard=m=>`<div class="film"><button class="im" data-m="${esc(m.f)}" data-cap="${esc(m.cap)}" aria-label="Enlarge module film"><img src="${esc(m.f)}" alt="Module film" loading="lazy"></button><div class="cap"><span class="f hid">${esc(m.cap)}</span><span><span class="src mod">Module</span> <span class="m">${esc(m.lt)}</span></span></div></div>`;
-const animCard=a=>{const o=a.src.other+a.src.unknown;return `<div class="anim"><h3>${esc(a.t)}</h3><p>${esc(a.w)}</p>
-<div class="row"><span class="src mn">MSK-Neuro</span>${a.src.module?`<span class="src mod">${a.src.module} module films</span>`:''}${o?`<span class="src warn">${o} image${o>1?'s':''} of other or unknown source</span>`:''}${a.ok==='partial'?'<span class="src warn">partly interactive here</span>':''}</div>
-<div class="row"><button class="btn" data-anim="${esc(a.slug)}" data-t="${esc(a.t)}">Open</button><a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="anim/${esc(a.slug)}.html">Full screen</a></div></div>`};
+/* ---------- region ---------- */
+let S={};   // region state
+function region(rid,ck,tab){
+ const mix=rid==='mix';const r=mix?{id:'mix',h:'Mixed: everything',rules:[],conds:allConds,normals:G.flatMap(g=>g.normals),anims:[],notes:[]}:R[rid];
+ if(!r){home();return}
+ const conds=r.conds;const cur=ck==='all'||!ck?(conds.length>1||mix?'all':conds[0]?.k):ck;
+ const tabs=conds.length?(cur==='all'?['spot']:['see','spot']):[];if(r.anims.length)tabs.push('watch');if(r.notes.length)tabs.push('notes');
+ tab=tabs.includes(tab)?tab:tabs[0];
+ S={r,mix,ck:cur,tab};
+ $('crumb').textContent='/ '+r.h;
+ const T={see:'1 · See it',spot:'2 · Spot and say',watch:'Animations',notes:'Lecture notes'};
+ app.innerHTML=`<div class="wrap"><div class="rhead"><h2>${esc(r.h)}</h2>
+ ${r.rules.length?`<div class="rules">${r.rules.map(([b,t])=>`<div class="rule"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>`:''}
+ ${conds.length&&!mix?`<div class="conds" role="tablist" aria-label="Conditions">${conds.length>1?`<button class="chip" data-ck="all" aria-pressed="${cur==='all'}">Mix all ${conds.length}</button>`:''}${conds.map(c=>`<button class="chip" data-ck="${c.k}" aria-pressed="${cur===c.k}">${esc(c.n)} <span class="pc">${prog[c.k]||0}/${Math.min(GOAL,c.films.length)}</span></button>`).join('')}</div>`:''}
+ ${rid==='wrist'?'<p style="margin:0;font-size:15px">More distal radius and scaphoid films with a quiz: <a href="../distal-radius-xrays/" style="color:#ff8a7e;font-weight:600">Distal radius fractures on X-ray →</a></p>':''}
+ <div class="tabs" role="tablist">${tabs.map(t=>`<button class="tab" role="tab" data-tab="${t}" aria-selected="${t===tab}">${T[t]}</button>`).join('')}</div></div>
+ <div class="panel" id="panel"></div></div>`;
+ ({see,spot,watch,notes})[tab]();
+}
+const go=(ck,tab)=>{location.hash=`#/${S.r.id}${ck?'/'+ck:''}${tab?'/'+tab:''}`};
 
-$('main').innerHTML=D.sections.map(s=>{
- const nm=normalsFor(s);
- const sets=s.sets.map(k=>{const cs=D.cases.filter(c=>c.k===k);return `<div class="set"><h3>${esc(D.labels[k])} <span>${cs.length} films${nm.length?' · normal first':''}</span></h3><div class="films">${nm.map(rpCard).join('')}${cs.map(rpCard).join('')}</div></div>`}).join('');
- const lone=!s.sets.length&&nm.length?`<div class="set"><h3>Normal <span>for comparison</span></h3><div class="films">${nm.map(rpCard).join('')}</div></div>`:'';
- const mod=s.mod.length?`<div class="sub"><h3>Module films</h3><span>${s.mod.length} film${s.mod.length>1?'s':''} from the lectures and charts</span></div><div class="films" data-more>${s.mod.map(modCard).join('')}</div>${s.mod.length>8?`<button class="btn ghost more" data-show>Show all ${s.mod.length}</button>`:''}`:'';
- return `<section id="${s.id}"><div class="lead"><h2>${esc(s.h)}</h2>${s.id==='wrist'?'<p>The distal radius and scaphoid have their own page with real films and a quiz: <a href="../distal-radius-xrays/">Distal radius fractures on X-ray</a>.</p>':''}</div>
-<div class="pts">${s.points.map((p,i)=>`<details class="pt"${i===0?' open':''}><summary>${esc(p.t)} <span class="src mod">Module</span></summary><ul>${p.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><small>${esc(p.lec.join(' · '))}</small></details>`).join('')}</div>
-${s.anim.length?`<div class="sub"><h3>Animations</h3><span>open one to use it here</span></div><div class="anims">${s.anim.map(animCard).join('')}</div><div data-frame></div>`:''}
-${sets||lone?`<div class="sub"><h3>Real films</h3><span>Radiopaedia cases, each beside a normal</span></div>${sets}${lone}`:''}
-${mod}</section>`}).join('');
+/* 1 · see it: normal vs abnormal, flip, find the signs */
+let V={};
+function see(){const c=condOf(S.ck);const nl=normalsFor(c.rid,c.k);V={c,nl,i:0,ni:0,av:0,nv:0,found:new Set(),ans:false};drawSee()}
+function filmHTML(f,v,over){return `<div class="film${over?' hasover':''}" data-zoom="${esc(f.i[v][0])}"><img src="${esc(f.i[v][0])}" alt="${esc(f.s==='rp'?f.l:'Lecture film')}">${over?`<div class="over"><img src="${esc(over.i[0][0])}" alt="Normal for comparison"></div>`:''}</div>`}
+function viewChips(f,v,who){return f.i.length>1?`<div class="views">${f.i.map((x,j)=>`<button class="chip" data-v="${who}:${j}" aria-pressed="${j===v}">${esc(x[1]||'View '+(j+1))}</button>`).join('')}</div>`:''}
+function drawSee(){const {c,nl}=V,f=c.films[V.i],n=nl[V.ni];
+ $('panel').innerHTML=`<div class="duo">
+ ${n?`<div class="pane"><div class="lab"><strong class="ok">Normal</strong>${nl.length>1?`<span class="row"><button class="arrow" data-nstep="-1" aria-label="Previous normal">‹</button><button class="arrow" data-nstep="1" aria-label="Next normal">›</button></span>`:''}</div>${filmHTML(n,Math.min(V.nv,n.i.length-1))}${viewChips(n,V.nv,'n')}<div class="row">${badge(n)}</div></div>`:''}
+ <div class="pane"><div class="lab"><strong class="bad">${esc(c.n)}</strong><span class="row"><button class="arrow" data-step="-1" aria-label="Previous example">‹</button><span class="n">${V.i+1} / ${c.films.length}</span><button class="arrow" data-step="1" aria-label="Next example">›</button></span></div>
+ ${filmHTML(f,V.av,n)}${viewChips(f,V.av,'a')}<div class="row">${n?`<button class="btn ghost hold" data-hold>Hold: flip to normal</button>`:''}${badge(f)}</div></div></div>
+ <div class="duo" style="margin-top:12px"><div class="box"><h3>Find each sign on the film, then tap it</h3><div class="signs">${c.signs.map((s,j)=>`<button class="sign" data-sign="${j}" aria-pressed="${V.found.has(j)}">${esc(s)}</button>`).join('')}</div></div>
+ <div class="box"><h3>Say it</h3><div class="say">${esc(c.say)}</div><div class="row" style="margin-top:10px"><button class="btn ghost" data-ans>${V.ans?'Hide':'Check this film\'s report'}</button><button class="btn" data-tab="spot">Test me →</button></div>${V.ans?`<div class="ans" style="margin-top:10px">${esc(f.f)}</div>`:''}</div></div>`}
 
-/* collapse long module grids */
-for(const g of document.querySelectorAll('[data-more]')){[...g.children].slice(8).forEach(x=>x.hidden=true)}
-document.addEventListener('click',e=>{
- const sh=e.target.closest('[data-show]');if(sh){const g=sh.previousElementSibling;[...g.children].forEach(x=>x.hidden=false);sh.remove();return}
- const h=e.target.closest('.hid');if(h&&document.body.classList.contains('test')){h.classList.toggle('show');return}
- const b=e.target.closest('button.im');if(b){openImg(b);return}
- const a=e.target.closest('[data-anim]');if(a){openAnim(a);return}
+/* 2 · spot and say: a film at a time */
+let Q={};
+function spot(){Q={score:store.get('sc-'+S.r.id+'-'+S.ck,{n:0,r:0}),last:[]};nextFilm()}
+function poolConds(){return S.ck==='all'?S.r.conds:[condOf(S.ck)]}
+function nextFilm(){const cs=poolConds();const isN=Math.random()<.3&&S.r.normals.length;
+ let item;
+ if(isN){const rid=S.mix?pick(G.filter(g=>g.normals.length)).id:S.r.id;const nf=S.ck!=='all'?normalsFor(rid,S.ck).slice(0,3):R[rid].normals;const fresh=nf.filter(f=>!Q.last.includes(f.i[0][0]));item={f:pick(fresh.length?fresh:nf),normal:true,rid}}
+ else{let c,f,tries=0;do{c=pick(cs);f=pick(c.films);tries++}while(Q.last.includes(f.i[0][0])&&tries<20);item={f,c,rid:c.rid}}
+ Q.last=[item.f.i[0][0],...Q.last].slice(0,10);Q.cur=item;Q.stage='na';Q.v=0;Q.signs=null;Q.condPick=null;Q.firstRight=true;drawSpot()}
+function signChoices(c){const own=c.signs;const others=shuffle([...new Set(R[c.rid].conds.filter(x=>x.k!==c.k).flatMap(x=>x.signs))].filter(s=>!own.includes(s))).slice(0,2);return shuffle([...own.map(s=>[s,1]),...others.map(s=>[s,0])])}
+function drawSpot(){const q=Q.cur,f=q.f,sc=Q.score;const nl=normalsFor(q.rid,q.c?.k);const nrm=q.normal?null:nl[0];
+ let side='';
+ if(Q.stage==='na')side=`<h3 style="font-size:22px">Normal or abnormal?</h3><p class="n" style="margin:4px 0 12px">Run your order before you answer. <span class="kbd">N</span> / <span class="kbd">A</span></p><div class="big2"><button class="btn ok" data-na="n">Normal</button><button class="btn" data-na="a">Abnormal</button></div>`;
+ else{
+  const right=(Q.na==='n')===!!q.normal;
+  side=`<div class="fb ${right?'ok':'bad'}">${right?'Right':'No'}: ${q.normal?'this one is normal':'this is abnormal'}</div>`;
+  if(q.normal){side+=`<div class="ans" style="margin-top:10px">${esc(f.f)}</div><p class="n">Learn this look. Normal is the reference you compare everything against.</p>`;}
+  else{
+   const cs=S.ck==='all';
+   if(cs&&Q.stage==='cond'){const opts=Q.opts||(Q.opts=shuffle([q.c.n,...shuffle((S.mix?allConds.filter(x=>x.rid===q.rid):S.r.conds).filter(x=>x.k!==q.c.k).map(x=>x.n)).slice(0,3)]).slice(0,4));
+    side+=`<h3 style="margin:14px 0 8px">What is it?</h3><div class="opts">${opts.map(o=>`<button class="opt" data-cond="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
+   else{
+    if(cs)side+=`<p style="margin:8px 0 0"><b>${Q.condPick===q.c.n?'Yes':'It is'}: ${esc(q.c.n)}</b>${Q.condPick&&Q.condPick!==q.c.n?` <span class="n">(you said ${esc(Q.condPick)})</span>`:''}</p>`;
+    Q.signs=Q.signs||{list:signChoices(q.c),tapped:new Set()};
+    side+=`<h3 style="margin:14px 0 8px">Tap every sign you can see</h3><div class="signs">${Q.signs.list.map(([s,ok],j)=>{const t=Q.signs.tapped.has(j);return `<button class="sign${t&&!ok?' bad':''}" data-tap="${j}" aria-pressed="${t&&ok?'true':'false'}">${esc(s)}${t?(ok?'':' <span class="n">(not here)</span>'):''}</button>`}).join('')}</div>`;
+    if(Q.stage==='say'){side+=`<h3 style="margin:16px 0 8px">Say it out loud, then compare</h3><div class="say">${esc(q.c.say)}</div><div class="ans" style="margin-top:8px"><b>This film:</b> ${esc(f.f)}</div>`}
+    else side+=`<div class="row" style="margin-top:12px"><button class="btn" data-say>I've said it: check →</button></div>`;
+   }
+  }
+  if(Q.stage==='say'||q.normal)side+=`<div class="row" style="margin-top:14px"><button class="btn" data-next>Next film →</button><span class="kbd">Enter</span></div>`;
+ }
+ $('panel').innerHTML=`<div class="score"><span><b>${sc.r}</b> / ${sc.n} right</span>${S.ck!=='all'?`<span>${esc(condOf(S.ck).n)}: ${prog[S.ck]||0} of ${Math.min(GOAL,condOf(S.ck).films.length)} trained</span>`:''}</div>
+ <div class="duo" style="margin-top:10px"><div class="pane"><div class="lab"><strong>${Q.stage==='na'?'What do you see?':q.normal?'<span class="ok" style="color:var(--ok)">Normal</span>':esc(q.c.n)}</strong>${Q.stage!=='na'?badge(f):''}</div>
+ ${filmHTML(f,Q.v,Q.stage!=='na'&&nrm?nrm:null)}${viewChips(f,Q.v,'q')}${Q.stage!=='na'&&nrm?`<div class="row"><button class="btn ghost hold" data-hold>Hold: flip to normal</button></div>`:''}</div>
+ <div class="side">${side}</div></div>`;
+}
+function score(right){Q.score.n++;if(right)Q.score.r++;store.set('sc-'+S.r.id+'-'+S.ck,Q.score)}
+
+/* animations + notes */
+function watch(){const as=S.r.anims;const cur=store.get('anim-'+S.r.id,as[0].slug);const a=as.find(x=>x.slug===cur)||as[0];
+ $('panel').innerHTML=`<div class="conds">${as.map(x=>`<button class="chip" data-anim="${x.slug}" aria-pressed="${x.slug===a.slug}">${esc(x.t)}</button>`).join('')}</div>
+ <p class="n" style="margin:10px 0 0"><span class="src mn">MSK-Neuro</span> ${a.mod?`<span class="src mod">${a.mod} module films</span> `:''}${a.oth?`<span class="src warn">${a.oth} image${a.oth>1?'s':''} of other or unknown source</span> `:''}${a.part?'<span class="src warn">some buttons only work on MSK-Neuro</span> ':''}<a href="anim/${a.slug}.html" target="_blank" rel="noopener">full screen ↗</a></p>
+ <div class="frame"><iframe title="${esc(a.t)}" src="anim/${a.slug}.html"></iframe></div>`;
+ const f=$('panel').querySelector('iframe');f.addEventListener('load',()=>{try{const d=f.contentDocument;const fit=()=>{f.style.height=Math.max(420,d.documentElement.scrollHeight)+'px'};fit();let q=0;new ResizeObserver(()=>{cancelAnimationFrame(q);q=requestAnimationFrame(fit)}).observe(d.body)}catch(_){}})}
+function notes(){$('panel').innerHTML=`<div class="notes">${S.r.notes.map(n=>`<h4>${esc(n.t)} <span class="src mod">Module</span></h4><ul>${n.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</div>`}
+
+/* ---------- events ---------- */
+app.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('[data-go]')){location.hash=b.dataset.go;return}
+ if(b=t.closest('[data-ck]')){go(b.dataset.ck);return}
+ if(b=t.closest('[data-tab]')){go(S.ck,b.dataset.tab);return}
+ if(b=t.closest('[data-anim]')){store.set('anim-'+S.r.id,b.dataset.anim);watch();return}
+ if(b=t.closest('[data-hold]'))return;
+ if(b=t.closest('[data-zoom]')){$('dlgimg').src=b.dataset.zoom;try{$('dlg').showModal()}catch(_){$('dlg').setAttribute('open','')}return}
+ if(S.tab==='see'){
+  if(b=t.closest('[data-step]')){const n=V.c.films.length;V.i=(V.i+ +b.dataset.step+n)%n;V.av=0;V.found.clear();V.ans=false;drawSee();return}
+  if(b=t.closest('[data-nstep]')){const n=V.nl.length;V.ni=(V.ni+ +b.dataset.nstep+n)%n;V.nv=0;drawSee();return}
+  if(b=t.closest('[data-v]')){const[w,j]=b.dataset.v.split(':');w==='n'?V.nv=+j:V.av=+j;drawSee();return}
+  if(b=t.closest('[data-sign]')){const j=+b.dataset.sign;V.found.has(j)?V.found.delete(j):V.found.add(j);drawSee();return}
+  if(t.closest('[data-ans]')){V.ans=!V.ans;drawSee();return}
+ }
+ if(S.tab==='spot'){
+  if(b=t.closest('[data-v]')){Q.v=+b.dataset.v.split(':')[1];drawSpot();return}
+  if(b=t.closest('[data-na]'))return answerNA(b.dataset.na);
+  if(b=t.closest('[data-cond]')){Q.condPick=b.dataset.cond;const ok=Q.condPick===Q.cur.c.n;if(!ok)Q.firstRight=false;Q.stage='signs';drawSpot();return}
+  if(b=t.closest('[data-tap]')){Q.signs.tapped.add(+b.dataset.tap);drawSpot();return}
+  if(t.closest('[data-say]')){Q.stage='say';finish();drawSpot();return}
+  if(t.closest('[data-next]')){nextFilm();return}
+ }
 });
-$('testbtn').addEventListener('click',e=>{const on=document.body.classList.toggle('test');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Show answers':'Hide answers';document.querySelectorAll('.hid.show').forEach(x=>x.classList.remove('show'))});
+function answerNA(x){if(Q.stage!=='na')return;Q.na=x;const right=(x==='n')===!!Q.cur.normal;if(!right)Q.firstRight=false;
+ if(Q.cur.normal){score(right);Q.stage='done'}else Q.stage=S.ck==='all'?'cond':'signs';drawSpot()}
+function finish(){const q=Q.cur;const ok=Q.firstRight;score(ok);if(ok){prog[q.c.k]=(prog[q.c.k]||0)+1;store.set('prog',prog)}}
+document.addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea')||$('dlg').open)return;
+ if(S.tab==='spot'&&location.hash.startsWith('#/')&&Q.cur){const k=e.key.toLowerCase();
+  if(Q.stage==='na'&&(k==='n'||k==='a')){answerNA(k);return}
+  if(k==='enter'&&(Q.stage==='say'||(Q.cur.normal&&Q.stage==='done'))&&!e.target.closest('button')){nextFilm();return}}
+ if(S.tab==='see'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&!e.target.closest('iframe')){const n=V.c.films.length;V.i=(V.i+(e.key==='ArrowRight'?1:-1)+n)%n;V.av=0;V.found.clear();V.ans=false;drawSee()}});
+/* hold to flip: mouse, touch, or Space/Enter held on the button */
+const flip=(on,b)=>{const film=b?.closest('.pane')?.querySelector('.film');if(film)film.classList.toggle('flip',on)};
+app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-hold]');if(b){e.preventDefault();flip(true,b);const up=()=>{flip(false,b);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointerup',up);addEventListener('pointercancel',up)}});
+app.addEventListener('keydown',e=>{const b=e.target.closest?.('[data-hold]');if(b&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip(true,b)}});
+app.addEventListener('keyup',e=>{const b=e.target.closest?.('[data-hold]');if(b)flip(false,b)});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 
-const dlg=$('dlg');
-function openImg(b){let imgs,cap;if(b.dataset.c){const c=D.cases.find(x=>x.s===b.dataset.c);imgs=c.img.map(i=>[i[0],i[1]]);cap=document.body.classList.contains('test')&&c.k!=='normal'?'Name it, then show answers to check.':`${c.l}. ${c.find} (Radiopaedia rID ${c.rid}, ${c.by||'author on Radiopaedia'})`}else{imgs=[[b.dataset.m,'Module film']];cap=document.body.classList.contains('test')?'Module film':b.dataset.cap}
- $('dimgs').innerHTML=imgs.map(i=>`<img src="${esc(i[0])}" alt="${esc(i[1]||'X-ray')}">`).join('');$('dcap').textContent=cap;try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}}
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-
-function openAnim(btn){const sec=btn.closest('section'),slot=sec.querySelector('[data-frame]');
- if(slot.dataset.slug===btn.dataset.anim){slot.innerHTML='';slot.dataset.slug='';return}
- slot.dataset.slug=btn.dataset.anim;
- slot.innerHTML=`<div class="frame"><div class="bar"><span><span class="src mn">MSK-Neuro</span> ${esc(btn.dataset.t)}</span><button class="btn ghost" data-close>Close</button></div><iframe title="${esc(btn.dataset.t)}" src="anim/${esc(btn.dataset.anim)}.html"></iframe></div>`;
- const f=slot.querySelector('iframe');slot.querySelector('[data-close]').onclick=()=>{slot.innerHTML='';slot.dataset.slug=''};
- f.addEventListener('load',()=>{try{const d=f.contentDocument;const fit=()=>{f.style.height=Math.max(400,d.documentElement.scrollHeight)+'px'};fit();const ro=new ResizeObserver(fit);ro.observe(d.body)}catch(_){}});
- slot.scrollIntoView({behavior:'smooth',block:'start'})}
-
-/* credits */
-$('credits').innerHTML=D.cases.map(c=>`<li><a href="${rpLink(c)}">${esc(c.l)}</a>: case courtesy of ${esc(c.by||'the contributor')}, Radiopaedia.org, rID ${esc(c.rid)}</li>`).join('');
-
-/* drill */
-const REG={shoulder:'Shoulder',elbow:'Elbow',hip:'Hip',child:'Children',knee:'Knee',ankle:'Ankle',hand:'Hand and wrist',pattern:'Fracture pattern'};
-const normReg={'Normal shoulder':'shoulder','Normal elbow':'elbow','Normal child elbow':'child','Normal hip and pelvis':'hip','Normal child hip':'child','Normal knee':'knee','Normal ankle':'ankle','Normal wrist':'hand','Normal cervical spine':'spine'};
-const reg=c=>c.k==='normal'?normReg[c.l]:D.region[c.k];
-let on=new Set(store.get('dreg',Object.keys(REG)));
-$('dfil').innerHTML=Object.entries(REG).map(([k,v])=>`<button class="chip" data-r="${k}" aria-pressed="${on.has(k)}">${v}</button>`).join('');
-$('dfil').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const k=b.dataset.r;on.has(k)?on.delete(k):on.add(k);if(!on.size)on.add(k);b.setAttribute('aria-pressed',on.has(k));[...$('dfil').children].forEach(x=>x.setAttribute('aria-pressed',on.has(x.dataset.r)));store.set('dreg',[...on]);next()});
-let sc=store.get('score',{n:0,r:0,streak:0}),cur=null,view=0;
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const allLabels=[...new Set(D.cases.map(c=>c.l))];
-function meta(){$('dmeta').textContent=`Score ${sc.r} / ${sc.n} · streak ${sc.streak}`}
-function showView(){const c=cur;$('dimg').innerHTML=`<img src="${esc(c.img[view][0])}" alt="Film to name">${c.img.length>1?`<div class="views">${c.img.map((v,i)=>`<button class="chip" data-v="${i}" aria-pressed="${i===view}">${esc(v[1]||'View '+(i+1))}</button>`).join('')}</div>`:''}`}
-$('dimg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;view=+b.dataset.v;showView()});
-let last=[];
-function next(){const pool=D.cases.filter(c=>on.has(reg(c))&&!last.includes(c.s));if(!pool.length)return;cur=pool[Math.floor(Math.random()*pool.length)];last=[cur.s,...last].slice(0,12);view=0;showView();
- const same=shuffle(allLabels.filter(l=>l!==cur.l&&D.cases.some(c=>c.l===l&&reg(c)===reg(cur))));const other=shuffle(allLabels.filter(l=>l!==cur.l&&!same.includes(l)));
- const opts=shuffle([cur.l,...[...same,...other].slice(0,3)]);
- $('dq').textContent='What is on this film?';$('dopts').innerHTML=opts.map(l=>`<button class="opt" data-l="${esc(l)}">${esc(l)}</button>`).join('');$('dwhy').hidden=true;$('dnext').hidden=true;meta()}
-$('dopts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const ok=b.dataset.l===cur.l;sc.n++;if(ok){sc.r++;sc.streak++}else sc.streak=0;store.set('score',sc);
- for(const o of $('dopts').children){o.disabled=true;if(o.dataset.l===cur.l)o.classList.add('right')}if(!ok)b.classList.add('wrong');
- const nrm=D.cases.find(c=>c.k==='normal'&&reg(c)===reg(cur)&&c!==cur);
- $('dwhy').innerHTML=`<b>${ok?'Correct':'Not quite'}: ${esc(cur.l)}</b><div>${esc(cur.find)}</div><div class="m" style="color:var(--mute);font-size:14px">${esc([cur.pt,cur.pres].filter(Boolean).join(' · '))} · <a class="src rp" href="${rpLink(cur)}">Radiopaedia rID ${esc(cur.rid)}</a></div>
- ${nrm&&cur.k!=='normal'?`<div class="cmp"><figure><img src="${esc(cur.img[view][0])}" alt="This film"><figcaption>This film</figcaption></figure><figure><img src="${esc(nrm.img[0][0])}" alt="${esc(nrm.l)}"><figcaption>${esc(nrm.l)} (rID ${esc(nrm.rid)})</figcaption></figure></div>`:''}
- <p class="say">Now say it: views → location → type → descriptors → joint surface → other findings → bone quality.</p>`;
- $('dwhy').hidden=false;$('dnext').hidden=false;meta();$('dnext').focus()});
-$('dnext').addEventListener('click',next);
-$('dreset').addEventListener('click',()=>{sc={n:0,r:0,streak:0};store.set('score',sc);meta()});
-next();
+/* ---------- routing ---------- */
+let lastRid=null;function route(){const [,rid,ck,tab]=(location.hash||'#/').split('/');if(!rid)home();else region(rid,ck,tab);if(rid!==lastRid)scrollTo(0,0);lastRid=rid}
+addEventListener('hashchange',route);route();
+const seen=new Set();$('credits').innerHTML=G.flatMap(r=>[...r.normals,...r.conds.flatMap(c=>c.films)]).filter(f=>f.s==='rp'&&!seen.has(f.slug)&&seen.add(f.slug)).map(f=>`<li><a href="https://radiopaedia.org/cases/${esc(f.slug)}">${esc(f.l)}</a>: case courtesy of ${esc(f.by||'the contributor')}, Radiopaedia.org, rID ${esc(f.r)}</li>`).join('');
 }
 </script>
 </body>
