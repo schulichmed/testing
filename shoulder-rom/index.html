@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoulder ROM simulator</title>
+<meta name="claude:search" content="An interactive shoulder exam simulator for active versus passive range of motion. Drag a flat diagram's arm or use the slider in active or passive mode to see where motion stops in osteoarthritis, inflammatory arthritis, rotator cuff tear and frozen shoulder. Includes a mystery patient quiz. Teal and coral teaching diagram, like a clinical skills study tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F7F6,#0F1A1D);--ink:light-dark(#18252B,#E6EEEC);--soft:light-dark(#5A6A70,#9DB0B2);--main:light-dark(#1F7A7A,#4FB8B0);--accent:light-dark(#D9664A,#F08A6E);--panel:light-dark(#FFFFFF,#162428);--line:light-dark(#DCE4E2,#26383C);--mainsoft:light-dark(#DDEDEB,#163A3A);--accentsoft:light-dark(#FBE3DC,#3E2620);--bone:light-dark(#D3D9D8,#3A4A4E);--bonesoft:light-dark(#E6EBEA,#22323A);--boneline:light-dark(#7C8A8E,#8FA2A4);--track:light-dark(#18252B1A,#E6EEEC22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:20px;font-weight:700}
+header{max-width:1240px;margin:auto;padding:28px 20px 8px}
+header p{margin:8px 0 0;color:var(--soft);max-width:68ch}
+main{max-width:1240px;margin:auto;padding:12px 20px 40px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:12px;position:relative;touch-action:none}
+svg#fig{display:block;width:100%;height:auto;cursor:grab;user-select:none}
+svg#fig.drag{cursor:grabbing}
+.hint{position:absolute;left:20px;top:16px;font-size:14px;color:var(--soft)}
+.readout{display:flex;gap:10px;flex-wrap:wrap;padding:6px 8px 4px}
+.chip{border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+.chip.a{background:var(--mainsoft);color:var(--main)}
+.chip.p{background:var(--accentsoft);color:var(--accent)}
+.side{display:grid;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.card h2{margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px/1.2 Inter,sans-serif;min-height:44px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--main)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:var(--panel)}
+#mode button[data-m=passive][aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{min-height:56px;text-align:left}
+.seg small{display:block;font-weight:400;font-size:13px;opacity:.85}
+input[type=range]{width:100%;height:44px;accent-color:var(--main)}
+.msg{font-size:17px;min-height:3.2em;margin:4px 0 0}
+.msg b{color:var(--accent)}
+.clues{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.clues li{padding:10px 14px;border-radius:12px;background:var(--bonesoft);font-size:15px}
+.clues li b{display:inline-block;min-width:7.5em}
+.verdict{padding:14px 16px;border-radius:14px;font-weight:600;margin-top:10px}
+.verdict.ok{background:var(--mainsoft);color:var(--main)}
+.verdict.no{background:var(--accentsoft);color:var(--accent)}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.rule div{border-radius:14px;padding:12px 14px;font-size:15px}
+.rule div:first-child{background:var(--mainsoft)}.rule div:last-child{background:var(--accentsoft)}
+.rule strong{display:block;font-family:"Inter Tight",sans-serif;font-size:18px}
+#guess{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Who moves the arm?</h1>
+<p>Pick a shoulder, choose <b>active</b> (the patient lifts) or <b>passive</b> (you lift, the patient relaxes), then drag the arm up. Compare where each one stops.</p>
+</header>
+<main>
+<section class="stage" aria-label="Shoulder diagram">
+<span class="hint" id="hint">Drag the arm upward</span>
+<svg id="fig" viewBox="-430 -500 920 960" role="img" aria-label="Front view of a shoulder joint with a movable arm and a range gauge"></svg>
+<div class="readout"><span class="chip a" id="ra">Active max: not tested</span><span class="chip p" id="rp">Passive max: not tested</span></div>
+<label for="sl" style="position:absolute;left:-9999px">Arm elevation</label>
+<input id="sl" type="range" min="0" max="180" value="5">
+<p class="msg" id="msg" aria-live="polite">Start with active: ask the patient to lift their arm out to the side.</p>
+</section>
+<div class="side">
+<div class="card">
+<h2>1 · Who moves it</h2>
+<div class="seg" id="mode">
+<button data-m="active" aria-pressed="true">Active<small>Patient lifts: joint + cuff + nerve</small></button>
+<button data-m="passive" aria-pressed="false">Passive<small>You lift: the joint alone</small></button>
+</div>
+</div>
+<div class="card">
+<h2>2 · Which shoulder</h2>
+<div class="row" id="conds"></div>
+</div>
+<div class="card" id="clueCard">
+<h2 id="clueTitle">Clues</h2>
+<ul class="clues" id="clues"></ul>
+<div id="guess">
+<p style="margin:14px 0 8px;font-weight:600">Test both active and passive, then call it:</p>
+<div class="row" id="guessBtns"></div>
+<div id="verdict"></div>
+</div>
+</div>
+<div class="card">
+<h2>The rule</h2>
+<div class="rule">
+<div><strong>Passive lost too</strong>Structural: the joint is blocked. OA, frozen shoulder.</div>
+<div><strong>Passive kept</strong>Pain or a weak cuff. Inflammatory, cuff tear.</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+{
+const C = {
+  normal: {name:'Normal', act:170, pas:178, clues:[['End-feel','Firm, stretchy'],['Pain','None'],['Cuff strength','Strong'],['X-ray','Normal']],
+    stopA:'Full range. Healthy joint, cuff and nerves.', stopP:'Full range, a little past active.'},
+  oa: {name:'Osteoarthritis', act:75, pas:75, oa:true, clues:[['Stiffness','Under 30 min, worse with use'],['End-feel','Hard, bony, crepitus'],['Cuff strength','Intact'],['X-ray','Joint narrowed, osteophytes, sclerosis']],
+    stopA:'<b>Bony block at 75°.</b> Now try passive.', stopP:'<b>Stops at 75° again.</b> Bone blocks it whoever moves it: structural.'},
+  ra: {name:'Inflammatory (RA)', act:60, pas:165, ra:true, clues:[['Stiffness','Over 60 min, eases with use'],['Exam','Warm, boggy, painful through the arc'],['Cuff strength','Weak'],['X-ray','Even narrowing, erosions, osteopenia']],
+    stopA:'<b>Stops at 60°: pain and a weak cuff.</b> Now try passive.', stopP:'<b>Passive goes to 165°.</b> The joint still moves; pain and the cuff limit active.'},
+  tear: {name:'Rotator cuff tear', act:40, pas:172, tear:true, clues:[['History','Older, fall or overuse'],['Exam','Can’t lift or hold the arm up'],['Cuff strength','Very weak'],['X-ray','Often normal']],
+    stopA:'<b>Can’t lift past 40°:</b> the engine is broken.', stopP:'<b>Passive is near full.</b> The joint is fine; the cuff can’t drive it.'},
+  frozen: {name:'Frozen shoulder', act:70, pas:70, frozen:true, clues:[['History','Diabetes, 40s–60s, gradual'],['Pattern','External rotation lost most'],['End-feel','Firm, capsular'],['X-ray','Normal']],
+    stopA:'<b>Tight capsule stops it at 70°.</b> Now try passive.', stopP:'<b>Stops at 70° again,</b> but the X-ray is normal. That sets it apart from OA.'}
+};
+const keys = Object.keys(C);
+let L = {act:0, pas:0}, revealed = false, score = 0, tries = 0, bag = [], lastPick = '', clueBag = [];
+let cond = 'normal', mode = 'active', mystery = false, angle = 5, target = 5, maxA = null, maxP = null, hitAt = -9, raf = 0;
+const $ = (s) => document.querySelector(s);
+const fig = $('#fig'), sl = $('#sl');
+const pt = (r, a) => { const t = a * Math.PI / 180; return [r * Math.sin(t), r * Math.cos(t)]; };
+const arc = (r, a) => { a = Math.max(.3, Math.min(179.7, a)); const p = pt(r, a); return `M0 ${r} A${r} ${r} 0 0 0 ${p[0].toFixed(1)} ${p[1].toFixed(1)}`; };
+
+function draw() {
+  const c = (mystery && !revealed) ? {} : C[cond], bone = 'fill:var(--bone);stroke:var(--boneline);stroke-width:3;stroke-linejoin:round';
+  let ticks = '';
+  for (let a = 0; a <= 180; a += 30) { const p = pt(428, a), q = pt(472, a); ticks += `<path d="M${p[0]} ${p[1]}L${q[0]} ${q[1]}" style="stroke:var(--track);stroke-width:4"/>`; }
+  fig.innerHTML = `<path d="${arc(450, 180)}" style="fill:none;stroke:var(--track);stroke-width:12;stroke-linecap:round"/>${ticks}
+  <path id="gp" style="fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;stroke-dasharray:3 16"/>
+  <path id="ga" style="fill:none;stroke:var(--main);stroke-width:16;stroke-linecap:round"/>
+  <path d="M-82 -86 L-150 -150 L-360 -120 Q-330 60 -270 270 L-200 250 L-84 84 Z" style="fill:var(--bonesoft);stroke:var(--boneline);stroke-width:3;stroke-linejoin:round"/>
+  <path d="M-160 -150 Q-40 -196 104 -136 L96 -114 Q-30 -162 -142 -124 Z" style="${bone}"/>
+  ${c.ra ? '<ellipse id="syn" cx="-14" cy="6" rx="132" ry="124" style="fill:var(--accent);opacity:.25"/>' : ''}
+  ${c.frozen ? '<ellipse cx="-20" cy="4" rx="118" ry="112" style="fill:none;stroke:var(--accent);stroke-width:14;opacity:.45"/>' : ''}
+  <g id="arm">
+    <path d="M-28 30 Q-24 220 -26 392 Q0 424 26 392 Q24 220 30 30 Z" style="${bone}"/>
+    <ellipse cx="0" cy="404" rx="46" ry="28" style="${bone}"/>
+    ${c.oa ? '<path d="M-42 46 L-74 86 L-24 60 Z M-12 62 L-22 100 L8 64 Z" style="fill:var(--bone);stroke:var(--accent);stroke-width:4;stroke-linejoin:round"/>' : ''}
+    <circle r="64" style="${bone}"/>
+    <path d="M-26 -36 A40 40 0 0 1 22 -40" style="fill:none;stroke:var(--bg);stroke-width:8;opacity:.6;stroke-linecap:round"/>
+    ${c.ra ? '<circle cx="-50" cy="-38" r="9" style="fill:var(--accent)"/><circle cx="-62" cy="10" r="7" style="fill:var(--accent)"/><circle cx="-34" cy="52" r="8" style="fill:var(--accent)"/>' : ''}
+    <g id="hand" style="opacity:0"><circle cy="404" r="42" style="fill:none;stroke:var(--accent);stroke-width:5"/><circle cy="404" r="18" style="fill:var(--accent)"/></g>
+  </g>
+  <path d="M${c.oa ? -62 : -58} -74 Q${c.oa ? -80 : -92} 0 ${c.oa ? -62 : -58} 74 L-84 82 Q-126 0 -84 -82 Z" style="${bone}"/>
+  ${c.oa ? '<path d="M-84 80 L-104 112 L-70 86 Z" style="fill:var(--bone);stroke:var(--accent);stroke-width:4"/>' : '<path d="M-60 -66 Q-90 0 -60 66" style="fill:none;stroke:var(--main);stroke-width:6;opacity:.7"/>'}
+  ${c.tear ? '<path id="cuff" d="M-96 -78 Q-50 -104 -10 -100 M40 -84 Q96 -44 92 2" style="fill:none;stroke:var(--main);stroke-width:18;stroke-linecap:round"/>'
+    : `<path id="cuff" d="M-96 -78 Q-20 -120 60 -70 Q96 -44 92 2" style="fill:none;stroke:var(--main);stroke-width:${c.ra ? 7 : 18};stroke-linecap:round${c.ra ? ';stroke-dasharray:14 12' : ''}"/>`}
+  <g id="pain" style="opacity:0"><circle id="p1" style="fill:none;stroke:var(--accent);stroke-width:6"/><circle id="p2" style="fill:none;stroke:var(--accent);stroke-width:6"/></g>
+  <path id="wall" style="stroke:var(--accent);stroke-width:14;stroke-linecap:round;opacity:0"/>`;
+  render();
+}
+
+function render() {
+  const now = performance.now() / 1000;
+  $('#arm').setAttribute('transform', `rotate(${(-angle).toFixed(2)})`);
+  $('#hand').style.opacity = mode === 'passive' ? 1 : 0;
+  const cuff = $('#cuff');
+  cuff.style.opacity = mode === 'passive' ? .3 : (angle > 8 ? 1 : .75);
+  $('#ga').setAttribute('d', maxA == null ? '' : arc(450, mode === 'active' ? Math.max(maxA, angle) : maxA));
+  $('#gp').setAttribute('d', mode === 'passive' ? arc(492, Math.max(maxP || 0, angle)) : (maxP == null ? '' : arc(492, maxP)));
+  if (mode === 'active' && maxA == null) $('#ga').setAttribute('d', arc(450, angle));
+  const lim = L[mode === 'active' ? 'act' : 'pas'];
+  const since = now - hitAt, pinned = target > lim + 2 && angle >= lim - .5;
+  const w = $('#wall'), b0 = pt(420, lim), b1 = pt(520, lim);
+  w.setAttribute('d', `M${b0[0]} ${b0[1]}L${b1[0]} ${b1[1]}`);
+  w.style.opacity = pinned && lim < 170 ? 1 : 0;
+  const painy = C[cond].ra && !(mystery && !revealed) && (mode === 'active' ? angle > 25 : angle > 60);
+  const pg = $('#pain'); pg.style.opacity = painy ? 1 : 0;
+  ['#p1', '#p2'].forEach((s, i) => { const ph = (now * .9 + i * .5) % 1; const e = $(s); e.setAttribute('r', 70 + 110 * ph); e.style.opacity = (1 - ph) * .9; });
+  const syn = $('#syn'); if (syn) { syn.setAttribute('rx', 132 + 8 * Math.sin(now * 2.4)); syn.setAttribute('ry', 124 + 8 * Math.sin(now * 2.4 + .5)); }
+}
+
+function loop() {
+  const lim = L[mode === 'active' ? 'act' : 'pas'];
+  const goal = Math.min(target, lim);
+  const prev = angle, nowT = performance.now(), dt = Math.min(1, (nowT - (loop.last || nowT)) / 1000); loop.last = nowT;
+  angle += (goal - angle) * (1 - Math.exp(-dt * 12));
+  if (Math.abs(goal - angle) < .05) angle = goal;
+  if (target > lim + 2 && prev < lim - .5 && angle >= lim - .5) hitAt = performance.now() / 1000;
+  if (angle > 10) {
+    if (mode === 'active') maxA = Math.max(maxA || 0, Math.round(angle)); else maxP = Math.max(maxP || 0, Math.round(angle));
+  }
+  if (target > lim + 2 && angle >= lim - .5) report(true);
+  render();
+  readout();
+  raf = document.hidden ? setTimeout(loop, 100) : requestAnimationFrame(loop);
+}
+
+let lastMsg = '';
+function report(stopped) {
+  const c = C[cond];
+  let m = (mode === 'active' ? c.stopA : c.stopP).replace(/\d+°/, (mode === 'active' ? L.act : L.pas) + '°');
+  if (mystery) m = mode === 'active' ? `Active stops at <b>${L.act}°</b>.` : `Passive stops at <b>${L.pas}°</b>.`;
+  if (cond === 'normal' && !mystery) m = mode === 'active' ? c.stopA : c.stopP;
+  if (m !== lastMsg) { $('#msg').innerHTML = m; lastMsg = m; }
+}
+function readout() {
+  $('#ra').textContent = 'Active max: ' + (maxA == null ? 'not tested' : maxA + '°');
+  $('#rp').textContent = 'Passive max: ' + (maxP == null ? 'not tested' : maxP + '°');
+  if (mystery) $('#guess').style.display = 'block';
+}
+
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// Mystery cases: varied ages, stories and ranges, so no two patients look the same.
+const V = {
+  oa: [() => `${rnd(64, 82)}-year-old retired ${pick(['carpenter', 'painter', 'tennis coach', 'farmer'])}, years of gradually worsening shoulder ache.`,
+       () => `${rnd(60, 78)}-year-old with an old shoulder dislocation, now stiff and aching by the end of the day.`],
+  ra: [() => `${rnd(32, 58)}-year-old with both shoulders and ${pick(['the small joints of the hands', 'both wrists', 'the knuckles'])} sore and stiff.`,
+       () => `${rnd(35, 60)}-year-old, tired for months, joint pain worst on waking.`],
+  tear: [() => `${rnd(62, 80)}-year-old who fell onto an outstretched arm ${pick(['last week', 'two weeks ago', 'a month ago'])}.`,
+         () => `${rnd(55, 72)}-year-old ${pick(['swimmer', 'house painter', 'mechanic'])} with weeks of overhead work, now struggling to lift the arm.`],
+  frozen: [() => `${rnd(42, 60)}-year-old with ${pick(['type 2 diabetes', 'type 1 diabetes', 'a recent thyroid problem'])}, shoulder getting stiffer over ${rnd(3, 8)} months.`,
+           () => `${rnd(45, 62)}-year-old, painful shoulder after a minor strain, now barely able to reach behind the back.`]
+};
+const RANGES = {
+  oa: () => { const a = rnd(60, 95); return {act: a, pas: a + rnd(0, 5)}; },
+  ra: () => ({act: rnd(45, 80), pas: rnd(145, 170)}),
+  tear: () => ({act: rnd(25, 60), pas: rnd(160, 178)}),
+  frozen: () => { const a = rnd(55, 90); return {act: a, pas: a + rnd(0, 5)}; }
+};
+function nextMystery() {
+  if (!bag.length) bag = shuffle(keys.filter(k => k !== 'normal'));
+  if (bag[0] === lastPick && bag.length > 1) bag.push(bag.shift());
+  lastPick = bag.shift();
+  setCond(lastPick, true);
+}
+function showClues() {
+  const shown = C[cond].clues.length - clueBag.length;
+  $('#clues').innerHTML = `<li>${V[cond].story}</li>` + C[cond].clues.filter(c => !clueBag.includes(c)).map(([a, b]) => `<li><b>${a}</b> ${b}</li>`).join('')
+    + (clueBag.length ? `<li style="background:none;padding:0"><button id="more">Reveal a clue (${clueBag.length} left)</button></li>` : '');
+}
+function setCond(k, isMystery) {
+  cond = k; mystery = !!isMystery; revealed = false; maxA = null; maxP = null; angle = 5; target = 5; sl.value = 5; lastMsg = '';
+  L = mystery ? RANGES[k]() : {act: C[k].act, pas: C[k].pas};
+  document.querySelectorAll('#conds button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === (mystery ? 'mystery' : k))));
+  $('#clueTitle').textContent = mystery ? `Mystery patient · score ${score}/${tries}` : C[k].name;
+  if (mystery) { V[k].story = pick(V[k])(); clueBag = shuffle(C[k].clues); showClues(); }
+  else $('#clues').innerHTML = C[k].clues.map(([a, b]) => `<li><b>${a}</b> ${b}</li>`).join('');
+  $('#guess').style.display = mystery ? 'block' : 'none';
+  $('#guessBtns').style.display = '';
+  $('#verdict').innerHTML = '';
+  setMode('active');
+  draw();
+  readout();
+}
+function setMode(m) {
+  mode = m; target = 5; sl.value = 5; lastMsg = '';
+  document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+  $('#msg').innerHTML = m === 'active' ? 'Active: the patient lifts their arm out to the side. Drag it up.' : 'Passive: the patient relaxes and you lift the arm (coral dot at the elbow). Drag it up.';
+  $('#hint').textContent = m === 'active' ? 'Drag the arm up (patient lifts)' : 'Drag the arm up (you lift)';
+}
+
+$('#conds').innerHTML = keys.map(k => `<button data-c="${k}" aria-pressed="false">${C[k].name}</button>`).join('') + '<button data-c="mystery" aria-pressed="false">Mystery patient</button>';
+$('#guessBtns').innerHTML = keys.map(k => `<button data-g="${k}">${C[k].name}</button>`).join('');
+$('#clues').addEventListener('click', e => { if (e.target.id === 'more') { clueBag.shift(); showClues(); } });
+$('#conds').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.c === 'mystery') nextMystery();
+  else setCond(b.dataset.c, false); });
+$('#mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
+$('#guessBtns').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  const v = $('#verdict');
+  if (maxA == null || maxP == null) { v.className = 'verdict no'; v.textContent = 'Test both active and passive first.'; return; }
+  if (revealed) return;
+  const c = C[cond], right = b.dataset.g === cond;
+  revealed = true; tries++; if (right) score++;
+  clueBag = []; showClues(); draw();
+  $('#clueTitle').textContent = `${c.name} · score ${score}/${tries}`;
+  $('#guessBtns').style.display = 'none';
+  v.className = 'verdict ' + (right ? 'ok' : 'no');
+  v.innerHTML = (right ? 'Correct: ' : 'Not quite. It was ') + c.name + `. Active ${L.act}°, passive ${L.pas}°. ` + (L.pas - L.act > 40 ? 'Passive kept, active lost: pain or the cuff, not the joint.' : 'Passive lost too: the joint itself is blocked.')
+    + (c.oa || c.frozen ? ' OA vs frozen shoulder: check the X-ray and end-feel.' : ' Inflammatory vs cuff tear: check the story, stiffness and other joints.')
+    + ' <button data-c2="again" style="margin-top:10px">Next patient</button>';
+});
+$('#verdict').addEventListener('click', e => { if (e.target.dataset.c2) nextMystery(); });
+
+function toAngle(ev) {
+  const r = fig.getBoundingClientRect(), vb = fig.viewBox.baseVal;
+  const x = vb.x + (ev.clientX - r.left) / r.width * vb.width, y = vb.y + (ev.clientY - r.top) / r.height * vb.height;
+  let a = Math.atan2(x, y) * 180 / Math.PI;
+  if (a < 0) a = x < 0 && y < 0 ? 180 : 0;
+  return Math.max(0, Math.min(180, a));
+}
+let dragging = false;
+fig.addEventListener('pointerdown', e => { dragging = true; fig.classList.add('drag'); fig.setPointerCapture(e.pointerId); target = toAngle(e); sl.value = target; });
+fig.addEventListener('pointermove', e => { if (dragging) { target = toAngle(e); sl.value = target; } });
+const end = () => { dragging = false; fig.classList.remove('drag'); };
+fig.addEventListener('pointerup', end); fig.addEventListener('pointercancel', end);
+sl.addEventListener('input', () => { target = +sl.value; });
+
+setCond('oa', false);
+loop();
+}
+</script>
+</body>
+</html>
