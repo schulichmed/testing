@@ -133,11 +133,22 @@ img.mk{object-fit:fill}
 .vs .hd.oa{color:#7dd3fc}.vs .hd.ra{color:#f9a8d4}
 .btn.oa{background:#0369a1}.btn.ra{background:#9d174d}
 @media(max-width:640px){.vs{font-size:14px}.vs>div{padding:6px 8px}}
+.gtog{margin-left:auto;background:none;border:1px solid var(--line);color:#c9d1d9;border-radius:999px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
+.gtog[aria-pressed=true]{border-color:#ffd23f;color:#ffd23f}
+#gc{position:fixed;left:0;top:0;z-index:50;pointer-events:none;transition:transform .45s cubic-bezier(.3,.7,.3,1),opacity .2s;opacity:0}
+#gc.on{opacity:1}
+#gc.snap{transition:opacity .2s}
+#gc .ptr{display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+#gc .tip{position:absolute;left:30px;top:26px;background:#ffd23f;color:#1a1400;font-weight:700;font-size:14.5px;line-height:1.25;padding:6px 10px;border-radius:9px;white-space:normal;width:max-content;max-width:min(300px,calc(100vw - 16px));box-shadow:0 4px 14px rgba(0,0,0,.5)}
+#gc.up .tip{top:auto;bottom:34px}
+.gd-t{outline:3px solid #ffd23f!important;outline-offset:3px;border-radius:10px}
+@media(prefers-reduced-motion:no-preference){#gc .bob{animation:bob 1.1s ease-in-out infinite}@keyframes bob{50%{transform:translate(-4px,-6px)}}.gd-t{animation:gpulse 1.4s ease-in-out infinite}@keyframes gpulse{50%{outline-color:rgba(255,210,63,.35)}}}
 .kbd{font-size:12px;color:var(--mute);border:1px solid #39414c;border-radius:4px;padding:0 5px}
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap"><a class="brand" href="#/">MSK X-ray trainer</a><span class="crumb" id="crumb"></span></div></div>
+<div class="top"><div class="wrap"><a class="brand" href="#/">MSK X-ray trainer</a><span class="crumb" id="crumb"></span><button class="gtog" id="gtog" aria-pressed="true" title="Show or hide the guide cursor">☝ Guide</button></div></div>
+<div id="gc" aria-hidden="true"><div class="bob"><svg class="ptr" width="30" height="34" viewBox="0 0 30 34"><path d="M3 2 L3 26 L9.5 20.5 L14 31 L19 29 L14.5 18.5 L23 18.5 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg><span class="tip"></span></div></div>
 <main id="app"></main>
 <footer><div class="wrap">
   <p><span class="src mod">Module</span> PoM 2 MSK lecture and chart films. <span class="src rp">Radiopaedia</span> Radiopaedia.org cases, CC BY-NC-SA 3.0, for study. <span class="src mn">MSK-Neuro</span> sections of the MSK-Neuro study page, embedded as they are; a tab flags any image of other or unknown origin.</p>
@@ -349,9 +360,66 @@ app.addEventListener('keydown',e=>{const b=e.target.closest?.('[data-hold]');if(
 app.addEventListener('keyup',e=>{const b=e.target.closest?.('[data-hold]');if(b)flip(false,b)});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 
+
+/* ---------- guide cursor: points at what to click next ---------- */
+const GD=store.get('gd',{seen:{},anims:{},off:false});const gsave=()=>store.set('gd',GD);
+let gFlipped=false,gCount=0,gSession='';
+function gNext(){const hs=location.hash||'#/';const [,rid,ck]=hs.split('/');const q=s=>app.querySelector(s);
+ if(!rid){
+  if(!GD.seen.read)return [q('[data-go="#/read"]'),'Start here: how to read any film'];
+  if(!GD.seen.sr)return [q('[data-go="#/sr"]'),'Do the Schulich Review ones first'];
+  if(!GD.seen.oavra)return [q('[data-go="#/oavra"]'),'Then OA vs RA'];
+  const nx=G.slice(1).find(r=>!GD.seen[r.id]);if(nx)return [q(`[data-go="#/${nx.id}"]`),'Next region'];
+  return [q('[data-go="#/mix"]'),'Test yourself on everything'];}
+ if(rid==='oavra'){
+  if(!O.cmkSeen)return [q('[data-cmk]'),'Show the marks on both films'];
+  if(!O.ans)return [q('#ovq .big2'),'OA or RA? Pick one'];
+  return [q('[data-ovnext]'),'Next film'];}
+ const tab=S.tab;
+ const animsLeft=S.r.anims?.filter(a=>!GD.anims[a.slug])||[];
+ if(tab==='watch'){const cur=store.get('anim-'+S.r.id,S.r.anims[0].slug);
+  if(!GD.anims[cur])return [q('.frame'),'Play this animation: click inside it'];
+  if(animsLeft.length)return [q(`[data-anim="${animsLeft[0].slug}"]`),'Next animation'];
+  if(q('[data-tab="spot"]'))return [q('[data-tab="spot"]'),'Now test yourself'];
+  if(q('[data-tab="see"]'))return [q('[data-tab="see"]'),'Now see it on films'];
+  return [$('gohome')||document.querySelector('.brand'),'Back to the regions'];}
+ if(tab==='notes'){if(animsLeft.length)return [q('[data-tab="watch"]'),'Watch the animations'];return [document.querySelector('.brand'),'Back to the regions'];}
+ if(tab==='see'){const f=V.c.films[V.i];const mk=(f.i[V.av]||f.i[0])[2];
+  const un=V.c.signs.findIndex((_,j)=>!V.found.has(j));
+  if(un>=0)return [q(`[data-sign="${un}"]`),'Find this sign on the film, then tap it'];
+  if(mk&&!V.mk)return [q('[data-mk]'),'Check: show where it is'];
+  if(!gFlipped&&q('[data-hold]'))return [q('[data-hold]'),'Press and hold: flip to normal'];
+  if(animsLeft.length)return [q('[data-tab="watch"]'),'Watch the animation'];
+  return [q('[data-tab="spot"]'),'Test yourself'];}
+ if(tab==='spot'){if(!Q.cur)return [q('[data-tab="see"]'),'See it first'];
+  if(Q.stage==='na')return [q('#panel .big2'),'Normal or abnormal?'];
+  if(Q.stage==='cond')return [q('#panel .opts'),'Which condition is it?'];
+  if(Q.stage==='signs'){if(!Q.signs?.tapped.size)return [q('#panel .signs'),'Tap every sign you can see'];return [q('[data-say]'),'Say it out loud, then check'];}
+  if(gCount>=8&&S.ck!=='all'&&!S.mix){const cs=S.r.conds;const i=cs.findIndex(c=>c.k===S.ck);const nx=cs[i+1];
+   if(nx)return [q(`[data-ck="${nx.k}"]`),'Next condition'];if(cs.length>1)return [q('[data-ck="all"]'),'Mix them all'];}
+  return [q('[data-next]'),'Next film'];}
+ return [null,''];}
+let gEl=null,gRaf=0;
+function gPlace(){gRaf=0;const c=$('gc');if(gEl)gEl.classList.remove('gd-t');if(GD.off){c.classList.remove('on');return}
+ let t,tip;try{[t,tip]=gNext()}catch(_){t=null}
+ if(!t||!t.getClientRects().length){c.classList.remove('on');gEl=null;return}
+ gEl=t;t.classList.add('gd-t');
+ const r=t.getBoundingClientRect(),W=innerWidth,H=innerHeight;let x=r.left+Math.min(r.width*.5,r.width-14);const vt=Math.max(r.top,62),vb=Math.min(r.bottom,H-30);let y,lab=tip;
+ if(vb-vt>=24)y=r.height>160?vt+Math.min(60,(vb-vt)/2):vt+(vb-vt)*.6;else if(r.bottom<=62){lab='↑ Scroll up: '+tip;y=70}else{lab='↓ Scroll down: '+tip;y=H-90}
+ x=Math.max(6,Math.min(W-36,x));const tp=c.querySelector('.tip');tp.textContent=lab;const tw=tp.offsetWidth;tp.style.left=Math.max(8-x,Math.min(30,W-8-x-tw))+'px';c.classList.toggle('up',y>H-120);
+ c.style.transform=`translate(${x}px,${y}px)`;c.classList.add('on')}
+const gUpd=()=>{if(gRaf)return;gRaf=requestAnimationFrame(gPlace);setTimeout(()=>{if(gRaf){cancelAnimationFrame(gRaf);gPlace()}},120)};
+new MutationObserver(gUpd).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','aria-selected']});
+let gST=0;addEventListener('scroll',()=>{const c=$('gc');c.classList.add('snap');clearTimeout(gST);gST=setTimeout(()=>c.classList.remove('snap'),150);gUpd()},{passive:true});addEventListener('resize',gUpd);
+addEventListener('hashchange',()=>{const [,rid,ck]=(location.hash||'#/').split('/');if(rid){GD.seen[rid]=1;gsave()}const s=rid+'/'+ck;if(s!==gSession){gSession=s;gCount=0}gFlipped=false;gUpd()});
+app.addEventListener('pointerdown',e=>{if(e.target.closest('[data-hold]')){gFlipped=true;setTimeout(gUpd,50)}});
+app.addEventListener('click',e=>{if(e.target.closest('[data-next]'))gCount++;if(e.target.closest('[data-cmk]')&&typeof O==='object')O.cmkSeen=true;if(e.target.closest('[data-step]'))gFlipped=false;setTimeout(gUpd,30)});
+addEventListener('blur',()=>setTimeout(()=>{const f=document.activeElement;if(f&&f.tagName==='IFRAME'&&S.tab==='watch'){GD.anims[store.get('anim-'+S.r.id,S.r.anims[0].slug)]=1;gsave();gUpd()}},0));
+app.addEventListener('click',e=>{const a=e.target.closest('a[href^="anim/"]');if(a){GD.anims[a.getAttribute('href').slice(5,-5)]=1;gsave()}},true);
+const gt=$('gtog');gt.setAttribute('aria-pressed',String(!GD.off));gt.addEventListener('click',()=>{GD.off=!GD.off;gsave();gt.setAttribute('aria-pressed',String(!GD.off));gUpd()});
 /* ---------- routing ---------- */
 let lastRid=null;function route(){const [,rid,ck,tab]=(location.hash||'#/').split('/');if(!rid)home();else if(rid==='oavra'){S={r:{id:'oavra'},tab:'oavra'};oavra()}else region(rid,ck,tab);if(rid!==lastRid)scrollTo(0,0);lastRid=rid}
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',route);route();{const [,rid,ck]=(location.hash||'#/').split('/');if(rid){GD.seen[rid]=1;gsave()}gSession=rid+'/'+ck;gUpd()}
 const seen=new Set();$('credits').innerHTML=G.flatMap(r=>[...r.normals,...r.conds.flatMap(c=>c.films)]).filter(f=>f.s==='rp'&&!seen.has(f.slug)&&seen.add(f.slug)).map(f=>`<li><a href="https://radiopaedia.org/cases/${esc(f.slug)}">${esc(f.l)}</a>: case courtesy of ${esc(f.by||'the contributor')}, Radiopaedia.org, rID ${esc(f.r)}</li>`).join('');
 }
 </script>
