@@ -116,6 +116,23 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
 dialog img{display:block;max-height:92vh;max-width:96vw}
 dialog form{position:absolute;top:6px;right:6px}
 dialog form button{min-width:44px;min-height:44px;border-radius:50%;border:0;background:#222;color:#fff;font-size:20px;cursor:pointer}
+.fw{position:relative;display:inline-block;max-width:100%;line-height:0}
+.fw>img{max-width:100%;max-height:min(58vh,480px);display:block}
+.mk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+img.mk{object-fit:fill}
+.mk .ring,.ring{position:absolute;width:56px;height:56px;border:3px solid #ffd23f;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px rgba(0,0,0,.5)}
+.legendmk{font-size:14px;color:#ffd23f}
+.src.sr{background:#facc15;color:#1a1400}
+.srbox{background:color-mix(in srgb,#facc15 12%,var(--card));border:1px solid color-mix(in srgb,#facc15 45%,transparent);border-radius:12px;padding:10px 14px;font-size:15.5px}
+.srbox b{color:#facc15}.srbox ul{margin:4px 0 0;padding-left:18px}
+.chip .star{color:#facc15}
+.tile.sr{border-color:color-mix(in srgb,#facc15 55%,var(--line))}
+.vs{display:grid;grid-template-columns:auto 1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15.5px}
+.vs>div{padding:8px 12px;border-top:1px solid var(--line)}.vs>.hd{border-top:0;font-weight:700;font-size:17px}
+.vs .k{color:#9aa4b2;font-weight:600}.vs .oa{background:color-mix(in srgb,#38bdf8 8%,transparent)}.vs .ra{background:color-mix(in srgb,#f472b6 8%,transparent)}
+.vs .hd.oa{color:#7dd3fc}.vs .hd.ra{color:#f9a8d4}
+.btn.oa{background:#0369a1}.btn.ra{background:#9d174d}
+@media(max-width:640px){.vs{font-size:14px}.vs>div{padding:6px 8px}}
 .kbd{font-size:12px;color:var(--mute);border:1px solid #39414c;border-radius:4px;padding:0 5px}
 </style>
 </head>
@@ -141,31 +158,35 @@ const R={};for(const r of G){R[r.id]=r;for(const c of r.conds)c.rid=r.id}
 const allConds=G.flatMap(r=>r.conds.map(c=>({...c,rid:r.id})));
 const condOf=k=>allConds.find(c=>c.k===k);
 
-const badge=f=>f.s==='rp'?`<a class="src rp" href="https://radiopaedia.org/cases/${esc(f.slug)}" target="_blank" rel="noopener">Radiopaedia rID ${esc(f.r)}</a>`:`<span class="src mod">Module</span>${f.lec?` <span class="n">${esc(f.lec)}</span>`:''}`;
+const badge=f=>f.s==='mn'?`<span class="src mn">MSK-Neuro</span> <span class="n">source not given</span>`:f.s==='rp'?`<a class="src rp" href="https://radiopaedia.org/cases/${esc(f.slug)}" target="_blank" rel="noopener">Radiopaedia rID ${esc(f.r)}</a>`:`<span class="src mod">Module</span>${f.lec?` <span class="n">${esc(f.lec)}</span>`:''}`;
 const want={scfe:'Normal child hip',perthes:'Normal child hip',salter:'Normal child elbow',torus:'Normal child elbow',greenstick:'Normal child elbow',supracond:'Normal child elbow',radhead:'Normal elbow',effusion:'Normal elbow',oaknee:'Normal knee',weber:'Normal ankle',lipo:'Normal knee',oahip:'Normal hip and pelvis'};
 function normalsFor(rid,k){const n=R[rid].normals;const w=want[k];const a=w?n.filter(f=>f.l===w):[];return [...a,...n.filter(f=>!a.includes(f))]}
 function pct(c){return Math.min(100,Math.round(100*(prog[c.k]||0)/Math.min(GOAL,c.films.length)))}
 
+const srBox=c=>c&&c.sr&&c.sr.length?`<div class="srbox"><b>★ Schulich Review</b><ul>${c.sr.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`:'';
+const testable=fs=>fs.filter(f=>f.t);
 /* ---------- home ---------- */
 const CL=[['describe','Describe a fracture'],['arthritis','Degenerative vs inflammatory'],['arthritis','Hip OA'],['children','SCFE'],['children','Peds hip'],['children','Salter-Harris'],['hip','Neck vs inter vs subtroch'],['wrist','Distal radius'],['shoulder','Shoulder dislocation'],['arthritis','Gout'],['knee-ankle','Ottawa'],['mix','15 films each vs normal']];
 function home(){
  $('crumb').textContent='';
  const done=store.get('cl',{});
  const tile=r=>{const fs=r.conds.flatMap(c=>c.films);const img=(fs.find(f=>f.s==='rp')||fs[0]||r.normals[0]);const p=r.conds.length?Math.round(r.conds.reduce((a,c)=>a+pct(c),0)/r.conds.length):null;
-  return `<button class="tile${r.id==='read'?' start':''}" data-go="#/${r.id}"><div class="pic" style="background-image:url('${img?esc(img.i[0][0]):''}')"></div><div class="bd"><h3>${esc(r.h)}</h3>
+  return `<button class="tile${r.id==='read'?' start':''}${r.sr?' sr':''}" data-go="#/${r.id}"><div class="pic" style="background-image:url('${img?esc(img.i[0][0]):''}')"></div><div class="bd"><h3>${esc(r.h)}</h3>${r.sr?`<span class="src sr" style="align-self:flex-start">★ ${r.sr} Schulich Review</span>`:''}
   <span class="sub">${r.conds.length?esc(r.conds.map(c=>c.n).slice(0,4).join(' · '))+(r.conds.length>4?' …':''):'The order to read every film, then the animations'}</span>${p!=null?`<div class="bar" title="${p}% trained"><i style="width:${p}%"></i></div>`:''}</div></button>`};
  app.innerHTML=`<div class="wrap"><div class="hero"><h1>Train your eye</h1><p>Know a normal film cold, spot what is off, and say it in the right words.</p>
  <div class="steps"><div class="step"><b>1</b><span><strong>See it</strong>Normal beside abnormal. Hold to flip between them.</span></div><div class="step"><b>2</b><span><strong>Spot it</strong>Normal or not? Which sign gives it away?</span></div><div class="step"><b>3</b><span><strong>Say it</strong>Describe it out loud, then check.</span></div></div>
- <div class="legend">Every film is tagged <span class="src mod">Module</span> or <span class="src rp">Radiopaedia</span>; animations are <span class="src mn">MSK-Neuro</span></div>
+ <div class="legend">Every film is tagged <span class="src mod">Module</span> or <span class="src rp">Radiopaedia</span>; animations are <span class="src mn">MSK-Neuro</span>; <span class="src sr">★</span> = flagged in the Schulich Review. Test films are clean: the marks appear after you answer.</div>
  <div class="ck" id="ck">${CL.map(([id,t],i)=>`<label><input type="checkbox" data-i="${i}" ${done[i]?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div></div>
- <div class="tiles">${G.map(tile).join('')}<button class="tile" data-go="#/mix"><div class="pic" style="background:linear-gradient(135deg,#2a0f0c,#0d1b16)"></div><div class="bd"><h3>Mixed: everything</h3><span class="sub">Any film from any region. The exam-day test.</span></div></button></div></div>`;
+ <div class="tiles">${tile(G[0])}${(()=>{const sc=allConds.filter(c=>c.sr.length);const p=Math.round(sc.reduce((a,c)=>a+pct(c),0)/sc.length);const img=sc[0].films.find(f=>f.s==='rp');return `<button class="tile sr" data-go="#/sr"><div class="pic" style="background-image:url('${esc(img.i[0][0])}')"></div><div class="bd"><h3>★ Schulich Review first</h3><span class="src sr" style="align-self:flex-start">${sc.length} conditions</span><span class="sub">The higher-yield ones from the review, all regions in one place.</span><div class="bar"><i style="width:${p}%"></i></div></div></button>`})()}${(()=>{const f=R.arthritis.conds.find(c=>c.k==='ra').films.find(f=>f.s==='rp');return `<button class="tile sr" data-go="#/oavra"><div class="pic" style="background-image:url('${esc(f.i[0][0])}')"></div><div class="bd"><h3>★ OA vs RA</h3><span class="src sr" style="align-self:flex-start">Starred in the review</span><span class="sub">The comparison table, side by side, then a one-tap quiz.</span></div></button>`})()}${G.slice(1).map(tile).join('')}<button class="tile" data-go="#/mix"><div class="pic" style="background:linear-gradient(135deg,#2a0f0c,#0d1b16)"></div><div class="bd"><h3>Mixed: everything</h3><span class="sub">Any film from any region. The exam-day test.</span></div></button></div></div>`;
  $('ck').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;done[i]=e.target.checked;store.set('cl',done)});
 }
 
 /* ---------- region ---------- */
 let S={};   // region state
 function region(rid,ck,tab){
- const mix=rid==='mix';const r=mix?{id:'mix',h:'Mixed: everything',rules:[],conds:allConds,normals:G.flatMap(g=>g.normals),anims:[],notes:[]}:R[rid];
+ const mix=rid==='mix'||rid==='sr';const srC=allConds.filter(c=>c.sr.length);
+ const r=rid==='mix'?{id:'mix',h:'Mixed: everything',rules:[],conds:allConds,normals:G.flatMap(g=>g.normals),anims:[],notes:[]}
+  :rid==='sr'?{id:'sr',h:'Schulich Review first',rules:[],conds:srC,normals:[...new Set(srC.map(c=>c.rid))].flatMap(id=>R[id].normals),anims:[],notes:[]}:R[rid];
  if(!r){home();return}
  const conds=r.conds;const cur=ck==='all'||!ck?(conds.length>1||mix?'all':conds[0]?.k):ck;
  const tabs=conds.length?(cur==='all'?['spot']:['see','spot']):[];if(r.anims.length)tabs.push('watch');if(r.notes.length)tabs.push('notes');
@@ -175,7 +196,9 @@ function region(rid,ck,tab){
  const T={see:'1 · See it',spot:'2 · Spot and say',watch:'Animations',notes:'Lecture notes'};
  app.innerHTML=`<div class="wrap"><div class="rhead"><h2>${esc(r.h)}</h2>
  ${r.rules.length?`<div class="rules">${r.rules.map(([b,t])=>`<div class="rule"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>`:''}
- ${conds.length&&!mix?`<div class="conds" role="tablist" aria-label="Conditions">${conds.length>1?`<button class="chip" data-ck="all" aria-pressed="${cur==='all'}">Mix all ${conds.length}</button>`:''}${conds.map(c=>`<button class="chip" data-ck="${c.k}" aria-pressed="${cur===c.k}">${esc(c.n)} <span class="pc">${prog[c.k]||0}/${Math.min(GOAL,c.films.length)}</span></button>`).join('')}</div>`:''}
+ ${conds.length&&rid!=='mix'?`<div class="conds" role="tablist" aria-label="Conditions">${conds.length>1?`<button class="chip" data-ck="all" aria-pressed="${cur==='all'}">Mix all ${conds.length}</button>`:''}${conds.map(c=>`<button class="chip" data-ck="${c.k}" aria-pressed="${cur===c.k}">${c.sr.length?'<span class="star" title="Schulich Review">★</span>':''}${esc(c.n)} <span class="pc">${prog[c.k]||0}/${Math.min(GOAL,c.films.length)}</span></button>`).join('')}</div>`:''}
+ ${rid==='sr'?'<p style="margin:0;color:#c9d1d9">Every condition the Schulich Review flags, from all regions. Do these first: they are the higher-yield ones.</p>':''}
+ ${rid==='arthritis'?'<p style="margin:0;font-size:15px"><a href="#/oavra" style="color:#ff8a7e;font-weight:600">★ OA vs RA: compare, then quiz →</a></p>':''}
  ${rid==='wrist'?'<p style="margin:0;font-size:15px">More distal radius and scaphoid films with a quiz: <a href="../distal-radius-xrays/" style="color:#ff8a7e;font-weight:600">Distal radius fractures on X-ray →</a></p>':''}
  <div class="tabs" role="tablist">${tabs.map(t=>`<button class="tab" role="tab" data-tab="${t}" aria-selected="${t===tab}">${T[t]}</button>`).join('')}</div></div>
  <div class="panel" id="panel"></div></div>`;
@@ -185,26 +208,30 @@ const go=(ck,tab)=>{location.hash=`#/${S.r.id}${ck?'/'+ck:''}${tab?'/'+tab:''}`}
 
 /* 1 · see it: normal vs abnormal, flip, find the signs */
 let V={};
-function see(){const c=condOf(S.ck);const nl=normalsFor(c.rid,c.k);V={c,nl,i:0,ni:0,av:0,nv:0,found:new Set(),ans:false};drawSee()}
-function filmHTML(f,v,over){return `<div class="film${over?' hasover':''}" data-zoom="${esc(f.i[v][0])}"><img src="${esc(f.i[v][0])}" alt="${esc(f.s==='rp'?f.l:'Lecture film')}">${over?`<div class="over"><img src="${esc(over.i[0][0])}" alt="Normal for comparison"></div>`:''}</div>`}
+function see(){const c=condOf(S.ck);const nl=normalsFor(c.rid,c.k);V={c,nl,i:0,ni:0,av:0,nv:0,found:new Set(),ans:false,mk:false};drawSee()}
+function markHTML(mk){if(!mk)return '';if(mk.img)return `<img class="mk" src="${esc(mk.img)}" alt="Marked version">`;if(mk.ring)return `<span class="mk"><i class="ring" style="left:${mk.ring[0]}%;top:${mk.ring[1]}%"></i></span>`;
+ const [w,h,arr]=mk.a;const s=Math.min(w,h),r=s*.045,L=s*.11,seen=new Set();
+ return `<svg class="mk" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#ffd23f"/></marker></defs>${arr.filter(([x,y])=>{const k=Math.round(x/(s*.02))+':'+Math.round(y/(s*.02));if(seen.has(k))return false;seen.add(k);return true}).map(([x,y,rot])=>{const t=(rot*Math.PI)/180;const tx=x+(L+r)*Math.cos(t),ty=y+(L+r)*Math.sin(t),ex=x+r*Math.cos(t),ey=y+r*Math.sin(t);return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="7" vector-effect="non-scaling-stroke"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#ffd23f" stroke-width="3" vector-effect="non-scaling-stroke"/><line x1="${tx}" y1="${ty}" x2="${ex}" y2="${ey}" stroke="#000" stroke-opacity=".55" stroke-width="7" vector-effect="non-scaling-stroke"/><line x1="${tx}" y1="${ty}" x2="${ex}" y2="${ey}" stroke="#ffd23f" stroke-width="3" vector-effect="non-scaling-stroke" marker-end="url(#ah)"/>`}).join('')}</svg>`}
+function markLegend(mk){if(!mk)return '';const l=mk.a?[...new Set(mk.a[2].map(a=>a[3].trim().replace(/[.,]$/,'')).filter(Boolean))]:[];return `<div class="legendmk">${l.length?'Marked: '+esc(l.join(' · ')):'Marked on the film'}</div>`}
+function filmHTML(f,v,over,marks){const x=f.i[v]||f.i[0];return `<div class="film${over?' hasover':''}" data-zoom="${esc(x[0])}"><span class="fw"><img src="${esc(x[0])}" alt="${esc(f.s==='rp'?f.l:'Lecture film')}">${marks?markHTML(x[2]):''}</span>${over?`<div class="over"><img src="${esc(over.i[0][0])}" alt="Normal for comparison"></div>`:''}</div>`}
 function viewChips(f,v,who){return f.i.length>1?`<div class="views">${f.i.map((x,j)=>`<button class="chip" data-v="${who}:${j}" aria-pressed="${j===v}">${esc(x[1]||'View '+(j+1))}</button>`).join('')}</div>`:''}
 function drawSee(){const {c,nl}=V,f=c.films[V.i],n=nl[V.ni];
- $('panel').innerHTML=`<div class="duo">
+ $('panel').innerHTML=`${srBox(c)?`<div style="margin-bottom:12px">${srBox(c)}</div>`:''}<div class="duo">
  ${n?`<div class="pane"><div class="lab"><strong class="ok">Normal</strong>${nl.length>1?`<span class="row"><button class="arrow" data-nstep="-1" aria-label="Previous normal">‹</button><button class="arrow" data-nstep="1" aria-label="Next normal">›</button></span>`:''}</div>${filmHTML(n,Math.min(V.nv,n.i.length-1))}${viewChips(n,V.nv,'n')}<div class="row">${badge(n)}</div></div>`:''}
  <div class="pane"><div class="lab"><strong class="bad">${esc(c.n)}</strong><span class="row"><button class="arrow" data-step="-1" aria-label="Previous example">‹</button><span class="n">${V.i+1} / ${c.films.length}</span><button class="arrow" data-step="1" aria-label="Next example">›</button></span></div>
- ${filmHTML(f,V.av,n)}${viewChips(f,V.av,'a')}<div class="row">${n?`<button class="btn ghost hold" data-hold>Hold: flip to normal</button>`:''}${badge(f)}</div></div></div>
+ ${filmHTML(f,V.av,n,V.mk)}${viewChips(f,V.av,'a')}<div class="row">${(f.i[V.av]||f.i[0])[2]?`<button class="btn" data-mk>${V.mk?'Hide the marks':'Show where it is'}</button>`:(f.t?'':'<span class="n">lecture drawing on this one</span>')}${n?`<button class="btn ghost hold" data-hold>Hold: flip to normal</button>`:''}${badge(f)}</div>${V.mk?markLegend((f.i[V.av]||f.i[0])[2]):''}</div></div>
  <div class="duo" style="margin-top:12px"><div class="box"><h3>Find each sign on the film, then tap it</h3><div class="signs">${c.signs.map((s,j)=>`<button class="sign" data-sign="${j}" aria-pressed="${V.found.has(j)}">${esc(s)}</button>`).join('')}</div></div>
  <div class="box"><h3>Say it</h3><div class="say">${esc(c.say)}</div><div class="row" style="margin-top:10px"><button class="btn ghost" data-ans>${V.ans?'Hide':'Check this film\'s report'}</button><button class="btn" data-tab="spot">Test me →</button></div>${V.ans?`<div class="ans" style="margin-top:10px">${esc(f.f)}</div>`:''}</div></div>`}
 
 /* 2 · spot and say: a film at a time */
 let Q={};
 function spot(){Q={score:store.get('sc-'+S.r.id+'-'+S.ck,{n:0,r:0}),last:[]};nextFilm()}
-function poolConds(){return S.ck==='all'?S.r.conds:[condOf(S.ck)]}
-function nextFilm(){const cs=poolConds();const isN=Math.random()<.3&&S.r.normals.length;
+function poolConds(){return (S.ck==='all'?S.r.conds:[condOf(S.ck)]).filter(c=>testable(c.films).length)}
+function nextFilm(){const cs=poolConds();if(!cs.length){$('panel').innerHTML='<div class="box">No clean films for this one yet: every lecture film here has the answer drawn on. Use See it instead.</div>';Q.cur=null;return}const nRids=S.ck!=='all'?[condOf(S.ck).rid]:S.mix?[...new Set(cs.map(c=>c.rid))]:[S.r.id];const okR=nRids.filter(id=>testable(R[id].normals).length);const isN=Math.random()<.3&&okR.length;
  let item;
- if(isN){const rid=S.mix?pick(G.filter(g=>g.normals.length)).id:S.r.id;const nf=S.ck!=='all'?normalsFor(rid,S.ck).slice(0,3):R[rid].normals;const fresh=nf.filter(f=>!Q.last.includes(f.i[0][0]));item={f:pick(fresh.length?fresh:nf),normal:true,rid}}
- else{let c,f,tries=0;do{c=pick(cs);f=pick(c.films);tries++}while(Q.last.includes(f.i[0][0])&&tries<20);item={f,c,rid:c.rid}}
- Q.last=[item.f.i[0][0],...Q.last].slice(0,10);Q.cur=item;Q.stage='na';Q.v=0;Q.signs=null;Q.condPick=null;Q.firstRight=true;drawSpot()}
+ if(isN){const rid=pick(okR);const nf=testable(S.ck!=='all'?normalsFor(rid,S.ck):R[rid].normals).slice(0,S.ck!=='all'?4:99);const fresh=nf.filter(f=>!Q.last.includes(f.i[0][0]));item={f:pick(fresh.length?fresh:nf),normal:true,rid}}
+ else{let c,f,tries=0;do{c=pick(cs);f=pick(testable(c.films));tries++}while(Q.last.includes(f.i[0][0])&&tries<20);item={f,c,rid:c.rid}}
+ Q.last=[item.f.i[0][0],...Q.last].slice(0,10);Q.cur=item;Q.stage='na';Q.v=Math.max(0,item.f.i.findIndex(x=>x[2]));Q.mk=true;Q.signs=null;Q.condPick=null;Q.firstRight=true;drawSpot()}
 function signChoices(c){const own=c.signs;const others=shuffle([...new Set(R[c.rid].conds.filter(x=>x.k!==c.k).flatMap(x=>x.signs))].filter(s=>!own.includes(s))).slice(0,2);return shuffle([...own.map(s=>[s,1]),...others.map(s=>[s,0])])}
 function drawSpot(){const q=Q.cur,f=q.f,sc=Q.score;const nl=normalsFor(q.rid,q.c?.k);const nrm=q.normal?null:nl[0];
  let side='';
@@ -221,7 +248,7 @@ function drawSpot(){const q=Q.cur,f=q.f,sc=Q.score;const nl=normalsFor(q.rid,q.c
     if(cs)side+=`<p style="margin:8px 0 0"><b>${Q.condPick===q.c.n?'Yes':'It is'}: ${esc(q.c.n)}</b>${Q.condPick&&Q.condPick!==q.c.n?` <span class="n">(you said ${esc(Q.condPick)})</span>`:''}</p>`;
     Q.signs=Q.signs||{list:signChoices(q.c),tapped:new Set()};
     side+=`<h3 style="margin:14px 0 8px">Tap every sign you can see</h3><div class="signs">${Q.signs.list.map(([s,ok],j)=>{const t=Q.signs.tapped.has(j);return `<button class="sign${t&&!ok?' bad':''}" data-tap="${j}" aria-pressed="${t&&ok?'true':'false'}">${esc(s)}${t?(ok?'':' <span class="n">(not here)</span>'):''}</button>`}).join('')}</div>`;
-    if(Q.stage==='say'){side+=`<h3 style="margin:16px 0 8px">Say it out loud, then compare</h3><div class="say">${esc(q.c.say)}</div><div class="ans" style="margin-top:8px"><b>This film:</b> ${esc(f.f)}</div>`}
+    if(Q.stage==='say'){side+=`<h3 style="margin:16px 0 8px">Say it out loud, then compare</h3><div class="say">${esc(q.c.say)}</div><div class="ans" style="margin-top:8px"><b>This film:</b> ${esc(f.f)}</div>${srBox(q.c)?`<div style="margin-top:8px">${srBox(q.c)}</div>`:''}`}
     else side+=`<div class="row" style="margin-top:12px"><button class="btn" data-say>I've said it: check →</button></div>`;
    }
   }
@@ -229,7 +256,7 @@ function drawSpot(){const q=Q.cur,f=q.f,sc=Q.score;const nl=normalsFor(q.rid,q.c
  }
  $('panel').innerHTML=`<div class="score"><span><b>${sc.r}</b> / ${sc.n} right</span>${S.ck!=='all'?`<span>${esc(condOf(S.ck).n)}: ${prog[S.ck]||0} of ${Math.min(GOAL,condOf(S.ck).films.length)} trained</span>`:''}</div>
  <div class="duo" style="margin-top:10px"><div class="pane"><div class="lab"><strong>${Q.stage==='na'?'What do you see?':q.normal?'<span class="ok" style="color:var(--ok)">Normal</span>':esc(q.c.n)}</strong>${Q.stage!=='na'?badge(f):''}</div>
- ${filmHTML(f,Q.v,Q.stage!=='na'&&nrm?nrm:null)}${viewChips(f,Q.v,'q')}${Q.stage!=='na'&&nrm?`<div class="row"><button class="btn ghost hold" data-hold>Hold: flip to normal</button></div>`:''}</div>
+ ${filmHTML(f,Q.v,Q.stage!=='na'&&nrm?nrm:null,Q.stage!=='na'&&Q.mk)}${viewChips(f,Q.v,'q')}${Q.stage!=='na'?`<div class="row">${f.i[Q.v][2]?`<button class="btn ghost" data-mk>${Q.mk?'Hide the marks':'Show the marks'}</button>`:'<span class="n">No marks on this film: check the report</span>'}${nrm?`<button class="btn ghost hold" data-hold>Hold: flip to normal</button>`:''}</div>${Q.mk?markLegend(f.i[Q.v][2]):''}`:''}</div>
  <div class="side">${side}</div></div>`;
 }
 function score(right){Q.score.n++;if(right)Q.score.r++;store.set('sc-'+S.r.id+'-'+S.ck,Q.score)}
@@ -242,6 +269,37 @@ function watch(){const as=S.r.anims;const cur=store.get('anim-'+S.r.id,as[0].slu
  const f=$('panel').querySelector('iframe');f.addEventListener('load',()=>{try{const d=f.contentDocument;const fit=()=>{f.style.height=Math.max(420,d.documentElement.scrollHeight)+'px'};fit();let q=0;new ResizeObserver(()=>{cancelAnimationFrame(q);q=requestAnimationFrame(fit)}).observe(d.body)}catch(_){}})}
 function notes(){$('panel').innerHTML=`<div class="notes">${S.r.notes.map(n=>`<h4>${esc(n.t)} <span class="src mod">Module</span></h4><ul>${n.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</div>`}
 
+
+/* ---------- OA vs RA ---------- */
+const OVR=[['Joint space','Narrowed unevenly (the loaded side)','Narrowed evenly, all the way across'],
+ ['Bone next to the joint','Denser (subchondral sclerosis)','Thinner (periarticular osteopenia)'],
+ ['New bone','Osteophytes at the edges','None'],
+ ['Holes','Subchondral cysts','Marginal erosions (bare areas at the edge)'],
+ ['Hands','DIP and PIP, base of thumb','MCP, PIP, wrist. DIP spared'],
+ ['Pattern','Asymmetric, big weight-bearing joints','Symmetric, both sides, small joints first'],
+ ['Soft tissue','Little swelling','Swelling around the joints; fingers drift ulnar'],
+ ['One line','Wear: bone builds (LOSS)','Inflammation: bone melts (soft and even)']];
+let O={};
+function oavraPool(){const a=R.arthritis.conds;const oa=a.filter(c=>c.k.startsWith('oa')).flatMap(c=>testable(c.films).map(f=>({f,x:'oa',c})));const ra=a.filter(c=>c.k==='ra').flatMap(c=>testable(c.films).map(f=>({f,x:'ra',c})));return {oa,ra}}
+function oavra(){$('crumb').textContent='/ OA vs RA';const P=oavraPool();O={P,score:store.get('sc-oavra',{n:0,r:0}),last:[],ci:{oa:0,ra:0},cmk:false};
+ app.innerHTML=`<div class="wrap"><div class="rhead"><h2>OA vs RA</h2>${srBox({sr:['Starred: know the OA vs RA pattern (degenerative vs inflammatory) very well.','Slide 116: DIP hit = OA or psoriatic; DIP spared = rheumatoid.']})}</div>
+ <div class="vs"><div class="hd"></div><div class="hd oa">OA (degenerative)</div><div class="hd ra">RA (inflammatory)</div>${OVR.map(([k,a,b])=>`<div class="k">${esc(k)}</div><div class="oa">${esc(a)}</div><div class="ra">${esc(b)}</div>`).join('')}</div>
+ <h3 style="margin:22px 0 10px">Side by side</h3><div id="ovcmp"></div>
+ <h3 style="margin:22px 0 10px">Quiz: OA or RA?</h3><div id="ovq"></div></div>`;
+ drawCmp();ovNext()}
+function drawCmp(){const P=O.P;const pane=(x,lab,cls)=>{const l=P[x];const it=l[O.ci[x]%l.length];const f=it.f;const v=Math.max(0,f.i.findIndex(z=>z[2]));
+ return `<div class="pane"><div class="lab"><strong style="color:${x==='oa'?'#7dd3fc':'#f9a8d4'}">${lab}</strong><span class="row"><span class="n">${esc(it.c.n)} · ${O.ci[x]%l.length+1}/${l.length}</span><button class="arrow" data-cstep="${x}" aria-label="Next ${lab} example">›</button></span></div>${filmHTML(f,v,null,O.cmk)}<div class="row">${badge(f)}</div>${O.cmk?markLegend(f.i[v][2]):''}<div class="ans" style="margin-top:8px">${esc(f.f)}</div></div>`};
+ $('ovcmp').innerHTML=`<div class="duo">${pane('oa','OA')}${pane('ra','RA')}</div><div class="row" style="margin-top:10px"><button class="btn ghost" data-cmk>${O.cmk?'Hide the marks':'Show the marks'}</button></div>`}
+function ovNext(){const all=[...O.P.oa,...O.P.ra];const want=Math.random()<.5?'oa':'ra';let l=O.P[want].filter(i=>!O.last.includes(i.f));if(!l.length)l=all;O.cur=pick(l);O.last=[O.cur.f,...O.last].slice(0,6);O.ans=null;O.mk=true;drawOv()}
+function drawOv(){const q=O.cur,f=q.f,v=Math.max(0,f.i.findIndex(z=>z[2])),s=O.score;const done=!!O.ans;
+ const right=done&&O.ans===q.x;
+ $('ovq').innerHTML=`<div class="duo"><div class="pane">${filmHTML(f,v,null,done&&O.mk)}${done?`<div class="row">${f.i[v][2]?`<button class="btn ghost" data-ovmk>${O.mk?'Hide the marks':'Show the marks'}</button>`:''}${badge(f)}</div>${O.mk?markLegend(f.i[v][2]):''}`:''}</div>
+ <div class="box">${done?`<div class="fb ${right?'ok':'bad'}">${right?'Right':'No'}: ${q.x==='oa'?'OA':'RA'} (${esc(q.c.n)})</div><div class="ans" style="margin-top:10px">${esc(f.f)}</div>
+  <p style="margin:10px 0 4px"><b>What gives it away:</b></p><ul style="margin:0;padding-left:18px">${OVR.slice(0,4).map(r=>`<li>${esc(r[0])}: ${esc(r[q.x==='oa'?1:2])}</li>`).join('')}</ul>
+  <div class="row" style="margin-top:12px"><button class="btn" data-ovnext>Next film → <span class="kbd">Enter</span></button></div>`
+ :`<h3 style="font-size:22px">OA or RA?</h3><p class="n" style="margin:4px 0 12px">Check the joint space, the bone beside it, and whether bone is built or lost. <span class="kbd">O</span> / <span class="kbd">R</span></p><div class="big2"><button class="btn oa" data-ov="oa">OA</button><button class="btn ra" data-ov="ra">RA</button></div>`}
+ <p class="n" style="margin-top:14px">Score ${s.r}/${s.n}</p></div></div>`}
+function ovAnswer(x){if(O.ans)return;O.ans=x;O.score.n++;if(x===O.cur.x)O.score.r++;store.set('sc-oavra',O.score);drawOv()}
 /* ---------- events ---------- */
 app.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-go]')){location.hash=b.dataset.go;return}
@@ -249,9 +307,17 @@ app.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-tab]')){go(S.ck,b.dataset.tab);return}
  if(b=t.closest('[data-anim]')){store.set('anim-'+S.r.id,b.dataset.anim);watch();return}
  if(b=t.closest('[data-hold]'))return;
+ if(location.hash.startsWith('#/oavra')){
+  if(b=t.closest('[data-ov]')){ovAnswer(b.dataset.ov);return}
+  if(t.closest('[data-ovnext]')){ovNext();return}
+  if(t.closest('[data-ovmk]')){O.mk=!O.mk;drawOv();return}
+  if(t.closest('[data-cmk]')){O.cmk=!O.cmk;drawCmp();return}
+  if(b=t.closest('[data-cstep]')){O.ci[b.dataset.cstep]++;drawCmp();return}
+ }
  if(b=t.closest('[data-zoom]')){$('dlgimg').src=b.dataset.zoom;try{$('dlg').showModal()}catch(_){$('dlg').setAttribute('open','')}return}
  if(S.tab==='see'){
-  if(b=t.closest('[data-step]')){const n=V.c.films.length;V.i=(V.i+ +b.dataset.step+n)%n;V.av=0;V.found.clear();V.ans=false;drawSee();return}
+  if(b=t.closest('[data-step]')){const n=V.c.films.length;V.i=(V.i+ +b.dataset.step+n)%n;V.av=0;V.found.clear();V.ans=false;V.mk=false;drawSee();return}
+  if(t.closest('[data-mk]')){V.mk=!V.mk;drawSee();return}
   if(b=t.closest('[data-nstep]')){const n=V.nl.length;V.ni=(V.ni+ +b.dataset.nstep+n)%n;V.nv=0;drawSee();return}
   if(b=t.closest('[data-v]')){const[w,j]=b.dataset.v.split(':');w==='n'?V.nv=+j:V.av=+j;drawSee();return}
   if(b=t.closest('[data-sign]')){const j=+b.dataset.sign;V.found.has(j)?V.found.delete(j):V.found.add(j);drawSee();return}
@@ -264,12 +330,14 @@ app.addEventListener('click',e=>{const t=e.target;let b;
   if(b=t.closest('[data-tap]')){Q.signs.tapped.add(+b.dataset.tap);drawSpot();return}
   if(t.closest('[data-say]')){Q.stage='say';finish();drawSpot();return}
   if(t.closest('[data-next]')){nextFilm();return}
+  if(t.closest('[data-mk]')){Q.mk=!Q.mk;drawSpot();return}
  }
 });
 function answerNA(x){if(Q.stage!=='na')return;Q.na=x;const right=(x==='n')===!!Q.cur.normal;if(!right)Q.firstRight=false;
  if(Q.cur.normal){score(right);Q.stage='done'}else Q.stage=S.ck==='all'?'cond':'signs';drawSpot()}
 function finish(){const q=Q.cur;const ok=Q.firstRight;score(ok);if(ok){prog[q.c.k]=(prog[q.c.k]||0)+1;store.set('prog',prog)}}
 document.addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea')||$('dlg').open)return;
+ if(location.hash.startsWith('#/oavra')&&O.cur){const k=e.key.toLowerCase();if(!O.ans&&(k==='o'||k==='r')){ovAnswer(k+'a');return}if(O.ans&&k==='enter'&&!e.target.closest('button')){ovNext();return}return}
  if(S.tab==='spot'&&location.hash.startsWith('#/')&&Q.cur){const k=e.key.toLowerCase();
   if(Q.stage==='na'&&(k==='n'||k==='a')){answerNA(k);return}
   if(k==='enter'&&(Q.stage==='say'||(Q.cur.normal&&Q.stage==='done'))&&!e.target.closest('button')){nextFilm();return}}
@@ -282,7 +350,7 @@ app.addEventListener('keyup',e=>{const b=e.target.closest?.('[data-hold]');if(b)
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 
 /* ---------- routing ---------- */
-let lastRid=null;function route(){const [,rid,ck,tab]=(location.hash||'#/').split('/');if(!rid)home();else region(rid,ck,tab);if(rid!==lastRid)scrollTo(0,0);lastRid=rid}
+let lastRid=null;function route(){const [,rid,ck,tab]=(location.hash||'#/').split('/');if(!rid)home();else if(rid==='oavra'){S={r:{id:'oavra'},tab:'oavra'};oavra()}else region(rid,ck,tab);if(rid!==lastRid)scrollTo(0,0);lastRid=rid}
 addEventListener('hashchange',route);route();
 const seen=new Set();$('credits').innerHTML=G.flatMap(r=>[...r.normals,...r.conds.flatMap(c=>c.films)]).filter(f=>f.s==='rp'&&!seen.has(f.slug)&&seen.add(f.slug)).map(f=>`<li><a href="https://radiopaedia.org/cases/${esc(f.slug)}">${esc(f.l)}</a>: case courtesy of ${esc(f.by||'the contributor')}, Radiopaedia.org, rID ${esc(f.r)}</li>`).join('');
 }
