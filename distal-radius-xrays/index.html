@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Distal radius X-rays</title>
-<meta name="claude:search" content="A study page of real wrist X-rays for distal radius fractures, built around three questions: is it crooked, is it short, is it smooth. A triad diagram, then PA and lateral films side by side with what to look for, the closed reduction steps, and a multiple-choice quiz that keeps score. Dark reading-room style gallery, like a radiology teaching file.">
+<meta name="claude:search" content="A study page of real wrist X-rays for distal radius fractures, built around three questions: is it crooked, is it short, is it smooth. A triad diagram, then PA and lateral films side by side with what to look for, the closed reduction steps, a scaphoid fracture section, and a multiple-choice quiz that keeps score. Dark reading-room style gallery, like a radiology teaching file.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ figcaption{padding:12px 14px 14px}
 figcaption b{display:block;font-family:Archivo,sans-serif;font-size:16px;margin-bottom:4px}
 figcaption span{display:block;color:var(--mute);font-size:15px}
 figcaption small{display:block;color:var(--mute);font-size:13px;margin-top:8px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s;padding:0;margin:0;list-style:none}
+.sca{margin-bottom:18px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s;padding:0;margin:0;list-style:none}
 .steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 16px 56px;position:relative}
 .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:600;display:grid;place-items:center}
 .say{margin-top:18px;background:#000;color:#fff;border-radius:12px;padding:18px 20px;font-size:18px}
@@ -80,9 +80,9 @@ dialog form button{min-width:44px;min-height:44px;border-radius:50%;border:0;bac
 <header>
   <div class="wrap">
     <h1>Distal radius fractures on X-ray</h1>
-    <p>After a fall on an outstretched hand, ask three questions of the film: is it crooked (lateral), short (PA), smooth (joint surface)? Start with the normal wrist, then compare each fracture to it. Tap any image to enlarge it.</p>
+    <p>After a fall on an outstretched hand, ask three questions of the film: is it crooked (lateral), short (PA), smooth (joint surface)? Then the scaphoid, the other FOOSH fracture. Start with the normal wrist, then compare each fracture to it. Tap any image to enlarge it.</p>
     <nav class="nav">
-      <a href="#triad">Triad</a><a href="#normal">Normal</a><a href="#crooked">1 Crooked?</a><a href="#short">2 Short?</a><a href="#step">3 Smooth?</a><a href="#cast">Undisplaced</a><a href="#describe">Three questions</a><a href="#quiz">Quiz</a>
+      <a href="#triad">Triad</a><a href="#normal">Normal</a><a href="#crooked">1 Crooked?</a><a href="#short">2 Short?</a><a href="#step">3 Smooth?</a><a href="#cast">Undisplaced</a><a href="#scaphoid">Scaphoid</a><a href="#describe">Three questions</a><a href="#quiz">Quiz</a>
     </nav>
   </div>
 </header>
@@ -126,7 +126,7 @@ dialog form button{min-width:44px;min-height:44px;border-radius:50%;border:0;bac
 
 <script>
 {
-const IMG={"barton-f.jpg": "img/barton-f.jpg", "colles36-l.jpg": "img/colles36-l.jpg", "colles44-f.jpg": "img/colles44-f.jpg", "colles44-l.jpg": "img/colles44-l.jpg", "diepunch-f.jpg": "img/diepunch-f.jpg", "diepunch-l.jpg": "img/diepunch-l.jpg", "drf18-f.jpg": "img/drf18-f.jpg", "drf18-l.jpg": "img/drf18-l.jpg", "drf30-f.jpg": "img/drf30-f.jpg", "drf30-l.jpg": "img/drf30-l.jpg", "fryk2-f.jpg": "img/fryk2-f.jpg", "fryk2-l.jpg": "img/fryk2-l.jpg", "fryk7-f.jpg": "img/fryk7-f.jpg", "normal-f.jpg": "img/normal-f.jpg", "normal-l.jpg": "img/normal-l.jpg"};
+const IMG={"barton-f.jpg": "img/barton-f.jpg", "colles36-l.jpg": "img/colles36-l.jpg", "colles44-f.jpg": "img/colles44-f.jpg", "colles44-l.jpg": "img/colles44-l.jpg", "diepunch-f.jpg": "img/diepunch-f.jpg", "diepunch-l.jpg": "img/diepunch-l.jpg", "drf18-f.jpg": "img/drf18-f.jpg", "drf18-l.jpg": "img/drf18-l.jpg", "drf30-f.jpg": "img/drf30-f.jpg", "drf30-l.jpg": "img/drf30-l.jpg", "fryk2-f.jpg": "img/fryk2-f.jpg", "fryk2-l.jpg": "img/fryk2-l.jpg", "fryk7-f.jpg": "img/fryk7-f.jpg", "normal-f.jpg": "img/normal-f.jpg", "normal-l.jpg": "img/normal-l.jpg", "sc57-pa.jpg": "img/sc57-pa.jpg", "sc57-ud.jpg": "img/sc57-ud.jpg", "scn-ct.jpg": "img/scn-ct.jpg", "scn-f.jpg": "img/scn-f.jpg", "sct-f.jpg": "img/sct-f.jpg", "sct-o.jpg": "img/sct-o.jpg", "scw-f.jpg": "img/scw-f.jpg", "scw-sv.jpg": "img/scw-sv.jpg"};
 const cases={
   normal:{t:"Normal wrist series",by:"Craig Hacking",rid:37931,url:"normal-wrist-series"},
   c44:{t:"Colles fracture",by:"Fernando Figueredo Savi",rid:223818,url:"colles-fracture-44"},
@@ -136,7 +136,11 @@ const cases={
   dp:{t:"Die-punch fracture",by:"Henry Knipe",rid:38847,url:"die-punch-fracture"},
   bart:{t:"Barton fracture",by:"Wasif Mohammed",rid:86104,url:"barton-fracture-4"},
   f2:{t:"Frykman II distal radius fracture",by:"Stefan Tigges",rid:189918,url:"frykman-ii-distal-radius-fracture"},
-  d30:{t:"Distal radial fracture",by:"Mohammad Osama Hussein Yonso",rid:181792,url:"distal-radial-fracture-30"}
+  d30:{t:"Distal radial fracture",by:"Mohammad Osama Hussein Yonso",rid:181792,url:"distal-radial-fracture-30"},
+  scw:{t:"Scaphoid waist fracture",by:"Bahman Rasuli",rid:215363,url:"scaphoid-waist-fracture-4"},
+  sc57:{t:"Scaphoid fracture",by:"Andrew Kirby",rid:207610,url:"scaphoid-fracture-57"},
+  sct:{t:"Scaphoid tubercle fracture",by:"Henry Knipe",rid:216853,url:"scaphoid-tubercle-fracture-1"},
+  scn:{t:"Scaphoid osteonecrosis",by:"Stefan Tigges",rid:245144,url:"scaphoid-osteonecrosis"}
 };
 const sections=[
   {id:"normal",tag:"Baseline",tc:"ok",h:"Normal wrist",p:"Learn this first. On the lateral, the joint surface of the radius tips toward the palm (palmar tilt, about 12°). On the PA, ulnar variance is neutral (radius and ulna end at about the same level) and the joint surface is smooth.",
@@ -160,14 +164,29 @@ const sections=[
          ["fryk2-l.jpg","f2","Compare: smooth, lateral","Same patient.","cmp"]]},
   {id:"cast",tag:"Undisplaced",tc:"ok",h:"Undisplaced: cast",p:"Not crooked, not short, smooth: nothing to reduce, so it is treated in a cast.",
    imgs:[["drf30-f.jpg","d30","PA, 40M, slipped and fell","No significant displacement."],
-         ["drf30-l.jpg","d30","Same patient, lateral","Alignment kept, so it was treated in a cast."]]}
+         ["drf30-l.jpg","d30","Same patient, lateral","Alignment kept, so it was treated in a cast."]]},
+  {id:"scaphoid",tag:"Scaphoid",h:"Scaphoid fracture: be suspicious",p:"The other FOOSH fracture, and the most common carpal bone fracture, in young people. Swelling and localized tenderness in the snuffbox. Blood enters the scaphoid distally and flows back (retrograde), so a missed fracture can end in nonunion and osteonecrosis.",
+   x:`<ol class="steps sca">
+<li><b>Snuffbox tender, X-ray normal?</b><br>Treat it as fractured: cast, then CT or MRI. The lecture's case: cast and repeat the X-ray in 10–14 days (the line shows as it heals), CT if still normal and suspicion remains.</li>
+<li><b>Undisplaced or distal pole</b><br>Cast until union.</li>
+<li><b>Displaced or proximal pole</b><br>Surgery (volar approach).</li>
+<li><b>If missed</b><br>Nonunion · osteonecrosis · late arthrosis.</li>
+</ol>`,
+   imgs:[["scw-sv.jpg","scw","Waist, undisplaced: scaphoid view, 20M","A thin fracture line across the middle (waist) of the scaphoid, with no displacement: cast until union."],
+         ["scw-f.jpg","scw","Same patient, PA","The line is much harder to see here: one reason for dedicated scaphoid views."],
+         ["sc57-ud.jpg","sc57","Waist: PA in ulnar deviation, 15M","Punched a wall, snuffbox tender. Ulnar deviation lays the scaphoid out and the waist fracture shows."],
+         ["sc57-pa.jpg","sc57","Same patient, plain PA","Almost invisible on this view. A normal-looking film does not rule it out."],
+         ["sct-o.jpg","sct","Distal pole (tubercle): oblique, 30M, FOOSH","Subtle cortical irregularity at the scaphoid tubercle, confirmed on CT. Distal pole, undisplaced: cast."],
+         ["sct-f.jpg","sct","Same patient, PA","Very subtle on the PA view."],
+         ["scn-f.jpg","scn","Missed proximal pole: PA, 30M, chronic pain","Old proximal fracture that never united; the proximal pole is dense (sclerotic): osteonecrosis."],
+         ["scn-ct.jpg","scn","Same patient, coronal CT","Corticated fracture line and a sclerotic proximal pole confirm nonunion and osteonecrosis."]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fig=([src,k,title,note,kind])=>{const c=cases[k];const cap=`${title}. ${note}`;return `<figure>
   <button data-src="${IMG[src]}" data-cap="${esc(cap)}" aria-label="Enlarge: ${esc(title)}"><img src="${IMG[src]}" alt="${esc(title)} X-ray"></button>
   <figcaption>${kind?'<i class="tag cmp" style="font-style:normal">Compare</i>':''}<b>${esc(title)}</b><span>${esc(note)}</span><small>Radiopaedia rID ${c.rid}</small></figcaption></figure>`};
 const main=document.getElementById('main');
-main.innerHTML=sections.map(s=>`<section id="${s.id}"><div class="lead"><span><span class="tag ${s.tc||''}">${s.tag}</span></span><h2>${s.h}</h2><p>${s.p}</p></div><div class="grid">${s.imgs.map(fig).join('')}</div></section>`).join('')+
+main.innerHTML=sections.map(s=>`<section id="${s.id}"><div class="lead"><span><span class="tag ${s.tc||''}">${s.tag}</span></span><h2>${s.h}</h2><p>${s.p}</p></div>${s.x||''}<div class="grid">${s.imgs.map(fig).join('')}</div></section>`).join('')+
 `<section id="describe"><div class="lead"><span><span class="tag">Exam routine</span></span><h2>Three questions, then treat</h2><p>Ask the same three questions of every distal radius film, then decide what to do.</p></div>
 <ol class="steps">
 <li><b>Is it crooked?</b><br>The articular angle on the lateral. Normal is about 12° of palmar tilt.</li>
@@ -197,6 +216,13 @@ const Q=[
  {txt:"Step over 1 mm",q:"What happens if the joint surface is left with a step over 1 mm?",o:["Ulnar impaction syndrome","Post-traumatic arthrosis, treated by fusion","Restricted forearm rotation"],a:1,w:"Not smooth → post-traumatic (radiocarpal) arthrosis with pain and stiffness, treated by fusion."},
  {txt:"Closed reduction",q:"What comes right after traction?",o:["Increase the deformity to unlock the fragments","Correct the deformity","3-point mould and cast"],a:0,w:"Analgesia → traction → increase the deformity (unlocks it) → correct → 3-point mould + cast."},
  {txt:"Closed reduction, analgesia",q:"What is a hematoma block?",o:["1% lidocaine into the fracture hematoma","A tourniquet on the upper arm","An IV opioid"],a:0,w:"1% lidocaine injected into the fracture hematoma. Regional anaesthesia or conscious sedation are the other options."},
+ {img:"scw-sv.jpg",q:"Scaphoid view, 20M: undisplaced fracture through the waist. Treatment?",o:["Cast until union","Surgery"],a:0,w:"Undisplaced (or distal pole) → cast until union."},
+ {img:"sc57-pa.jpg",q:"15M punched a wall, snuffbox tender. This PA looks almost normal, but a waist fracture showed on another view. Why does missing it matter?",o:["Retrograde blood supply → nonunion and osteonecrosis","Ulnar impaction syndrome","It doesn't: it always heals"],a:0,w:"Blood enters distally and flows back, so a missed fracture can end in nonunion and osteonecrosis."},
+ {img:"sct-o.jpg",q:"Oblique film after a FOOSH: undisplaced fracture of the distal pole (tubercle). Treatment?",o:["Cast","Surgery"],a:0,w:"Distal pole or undisplaced → cast."},
+ {img:"scn-f.jpg",q:"30M, chronic wrist pain. Old proximal pole fracture; the proximal pole is dense. What has happened?",o:["Nonunion and osteonecrosis","Normal healing","Ulnar impaction"],a:0,w:"The proximal pole loses its retrograde blood supply: nonunion and osteonecrosis (sclerotic, dense bone)."},
+ {txt:"FOOSH · snuffbox swelling and tenderness · X-ray normal",q:"Next step?",o:["Treat as fractured: cast, then CT or MRI","Reassure, no follow-up","Surgery now"],a:0,w:"Be suspicious: treat it as fractured and image with CT or MRI (or repeat the X-ray in 10–14 days)."},
+ {txt:"Displaced proximal-pole scaphoid fracture",q:"Treatment?",o:["Surgery","Cast until union"],a:0,w:"Displaced or proximal pole → surgery (volar approach)."},
+ {txt:"Scaphoid blood supply",q:"Why is the proximal pole at risk?",o:["Blood enters distally and flows back (retrograde)","Blood enters proximally","It has no blood supply"],a:0,w:"Retrograde flow: a fracture cuts the proximal pole off → nonunion, osteonecrosis."},
  {txt:"After closed reduction, still crooked or not smooth",q:"What next?",o:["Surgical reduction: ORIF or external fixation","Accept it at any age","Recast tighter"],a:0,w:"Inadequate reduction → surgery (ORIF or external fixation). Treatment is forgiving at the extremes of age, and well moulded does not mean tight."}
 ];
 const $=id=>document.getElementById(id);
