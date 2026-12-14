@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distal radius X-rays</title>
+<meta name="claude:search" content="A study page of real wrist X-rays for recognizing distal radius fractures on an exam. It opens with a diagram of the three-part radiographic triad, then walks from a normal wrist through dorsal tilt, radial shortening and intra-articular step, showing PA and lateral films side by side with what to look for under each. Dark reading-room style gallery with tap-to-enlarge images, like a radiology teaching file or flashcard set, ending with a multiple-choice quiz on the films.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f6,#0a0c0f);--ink:light-dark(#111418,#eef1f4);--mute:light-dark(#4d5560,#9aa4b0);--card:light-dark(#ffffff,#14181d);--line:light-dark(#dde1e5,#252b33);--acc:#ff4d3d;--ok:#2fbf8f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3.4vw,34px);font-weight:800}
+h3{font-size:18px;font-weight:600}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:#000;color:#eef1f4;padding:36px 0 28px}
+header p{color:#b7c0ca;max-width:62ch;margin:12px 0 0}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.nav a{border:1px solid #333b45;border-radius:999px;padding:9px 16px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{border-color:var(--acc);outline:none}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.lead{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:22px;max-width:75ch}
+.lead p{margin:0;color:var(--mute)}
+.tag{display:inline-block;background:var(--acc);color:#fff;font-weight:600;border-radius:6px;padding:2px 10px;font-size:14px;margin-bottom:10px}
+.tag.ok{background:var(--ok)}
+.tag.cmp{background:#5b6b7d}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+figure button{all:unset;cursor:zoom-in;background:#000;display:flex;justify-content:center;align-items:center;height:360px}
+figure button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+figure img{max-width:100%;max-height:360px;display:block}
+figcaption{padding:12px 14px 14px}
+figcaption b{display:block;font-family:Archivo,sans-serif;font-size:16px;margin-bottom:4px}
+figcaption span{display:block;color:var(--mute);font-size:15px}
+figcaption small{display:block;color:var(--mute);font-size:13px;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 16px 56px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:600;display:grid;place-items:center}
+.say{margin-top:18px;background:#000;color:#fff;border-radius:12px;padding:18px 20px;font-size:18px}
+.say em{color:#ff8a7e;font-style:normal;font-weight:600}
+.dia{all:unset;cursor:zoom-in;display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto}
+.dia img{display:block;width:100%;min-width:640px;height:auto}
+.dia:focus-visible{outline:3px solid var(--acc)}
+.tri{margin-top:14px}.tri p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.tri b{display:block;font-family:Archivo,sans-serif;margin-bottom:4px}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+@media(max-width:760px){.quiz{grid-template-columns:minmax(0,1fr)}}
+.qimg{background:#000;border-radius:10px;display:flex;align-items:center;justify-content:center;min-height:260px;padding:8px}
+.qimg img{max-width:100%;max-height:440px;display:block}
+.qimg p{color:#cfd6de;font-size:20px;text-align:center;padding:20px;margin:0}
+.qmeta{margin:0 0 6px;color:var(--mute);font-size:14px}
+.qbody h3{font-size:21px;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;text-align:start;min-height:48px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled),.opt:focus-visible{border-color:var(--acc);outline:none}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.opt.wrong{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.opt:disabled{cursor:default}
+.why{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.qnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+footer{padding:28px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer li{margin-bottom:4px}
+dialog{border:0;padding:0;background:#000;max-width:96vw;max-height:94vh;border-radius:10px}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{display:block;max-width:96vw;max-height:86vh}
+dialog p{color:#ddd;margin:0;padding:10px 14px;font-size:15px}
+dialog form{position:absolute;top:6px;right:6px}
+dialog form button{min-width:44px;min-height:44px;border-radius:50%;border:0;background:#222;color:#fff;font-size:20px;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){figure button img{transition:transform .2s}figure button:hover img{transform:scale(1.03)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Distal radius fractures on X-ray</h1>
+    <p>Check every film for three things: is it crooked (dorsal tilt on the lateral), short (radius below the ulna on the PA), or stepped (a fracture line into the joint)? Start with the normal wrist, then compare each fracture to it. Tap any image to enlarge it.</p>
+    <nav class="nav">
+      <a href="#triad">Triad</a><a href="#normal">Normal</a><a href="#crooked">1 Crooked</a><a href="#short">2 Short</a><a href="#step">3 Step</a><a href="#cast">Non-displaced</a><a href="#describe">How to describe</a><a href="#quiz">Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<section class="wrap" id="triad">
+  <div class="lead"><span><span class="tag">Start here</span></span><h2>The radiographic triad</h2><p>Each of the three features causes a predictable complication if it isn't corrected. Keep this picture in mind, then find each feature on the real films below.</p></div>
+  <button class="dia" data-src="img/triad.jpg" data-cap="Distal radius radiographic triad: dorsal tilt, radial shortening, intra-articular step." aria-label="Enlarge the triad diagram"><img src="img/triad.jpg" alt="Diagram of the distal radius triad: dorsal tilt on the lateral, radial shortening and a step in the joint on the PA, with their complications"></button>
+  <div class="grid tri">
+    <p><b>1 · Crooked</b>Dorsal tilt on the lateral (normal is about 12° volar). Leads to malunion and restricted forearm rotation.</p>
+    <p><b>2 · Short</b>Radial shortening on the PA (positive ulnar variance). Leads to ulnar impaction syndrome.</p>
+    <p><b>3 · Step</b>An intra-articular step of more than 1–2 mm. Leads to post-traumatic radiocarpal OA.</p>
+  </div>
+</section>
+
+<main class="wrap" id="main"></main>
+
+<section id="quiz">
+  <div class="wrap">
+    <div class="lead"><span><span class="tag">Test yourself</span></span><h2>Quiz</h2><p>Look at the film, pick an answer, then read why. Questions come in a new random order each round.</p></div>
+    <div class="quiz">
+      <div class="qimg" id="qimg"></div>
+      <div class="qbody">
+        <p class="qmeta" id="qmeta"></p>
+        <h3 id="qtext"></h3>
+        <div class="opts" id="qopts"></div>
+        <p class="why" id="qwhy" hidden></p>
+        <div class="qnav"><button id="qnext" class="btn" hidden>Next question</button><button id="qagain" class="btn ghost" hidden>Start a new round</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>All images are from Radiopaedia.org and used under its Creative Commons non-commercial (CC BY-NC-SA) licence for personal study. Notes are summarised from each case's findings.</p>
+    <ul id="credits"></ul>
+  </div>
+</footer>
+
+<dialog id="dlg"><form method="dialog"><button aria-label="Close">×</button></form><img id="dimg" alt=""><p id="dcap"></p></dialog>
+
+<script>
+{
+const IMG={"barton-f.jpg": "img/barton-f.jpg", "colles36-l.jpg": "img/colles36-l.jpg", "colles44-f.jpg": "img/colles44-f.jpg", "colles44-l.jpg": "img/colles44-l.jpg", "diepunch-f.jpg": "img/diepunch-f.jpg", "diepunch-l.jpg": "img/diepunch-l.jpg", "drf18-f.jpg": "img/drf18-f.jpg", "drf18-l.jpg": "img/drf18-l.jpg", "drf30-f.jpg": "img/drf30-f.jpg", "drf30-l.jpg": "img/drf30-l.jpg", "fryk2-f.jpg": "img/fryk2-f.jpg", "fryk2-l.jpg": "img/fryk2-l.jpg", "fryk7-f.jpg": "img/fryk7-f.jpg", "normal-f.jpg": "img/normal-f.jpg", "normal-l.jpg": "img/normal-l.jpg", "smith-l.jpg": "img/smith-l.jpg"};
+const cases={
+  normal:{t:"Normal wrist series",by:"Craig Hacking",rid:37931,url:"normal-wrist-series"},
+  c44:{t:"Colles fracture",by:"Fernando Figueredo Savi",rid:223818,url:"colles-fracture-44"},
+  c36:{t:"Colles fracture",by:"Mostafa Elfeky",rid:189074,url:"colles-fracture-36"},
+  smith:{t:"Smith fracture",by:"Tornike Mshvildadze",rid:210726,url:"smith-fracture-12"},
+  d18:{t:"Distal radius fracture",by:"Andrew Murphy",rid:190125,url:"distal-radius-fracture-18"},
+  f7:{t:"Frykman VII distal radial fracture",by:"Stefan Tigges",rid:189919,url:"frykman-vii-distal-radial-fracture"},
+  dp:{t:"Die-punch fracture",by:"Henry Knipe",rid:38847,url:"die-punch-fracture"},
+  bart:{t:"Barton fracture",by:"Wasif Mohammed",rid:86104,url:"barton-fracture-4"},
+  f2:{t:"Frykman II distal radius fracture",by:"Stefan Tigges",rid:189918,url:"frykman-ii-distal-radius-fracture"},
+  d30:{t:"Distal radial fracture",by:"Mohammad Osama Hussein Yonso",rid:181792,url:"distal-radial-fracture-30"}
+};
+const sections=[
+  {id:"normal",tag:"Baseline",tc:"ok",h:"Normal wrist",p:"Learn this first. On the lateral, the joint surface of the radius tips slightly toward the palm (volar tilt, normally about 10–25°). On the PA, the radius and ulna end at about the same level and the joint line is smooth.",
+   imgs:[["normal-f.jpg","normal","PA (front)","Radius and ulna end at about the same level. Smooth, unbroken joint line under the carpal bones."],
+         ["normal-l.jpg","normal","Lateral (side)","Radius joint surface tips slightly toward the palm. This is the angle that is lost in a Colles fracture."]]},
+  {id:"crooked",tag:"1 · Crooked",h:"Dorsal tilt (look at the lateral)",p:"The distal fragment tips toward the back of the hand, giving the \"dinner fork\" shape. Left uncorrected, it heals crooked (malunion) and limits forearm rotation.",
+   imgs:[["colles44-l.jpg","c44","Colles, 40F, fall on outstretched hand","Lateral: severe dorsal angulation of the distal fragment (dinner fork deformity). An ulnar styloid fracture is also present."],
+         ["colles44-f.jpg","c44","Same patient, PA","The fracture is harder to judge on this view: always check both films."],
+         ["colles36-l.jpg","c36","Colles, 60F","Lateral: the classic older woman with osteoporosis. The distal radius is angled dorsally, with an ulnar styloid fracture."],
+         ["smith-l.jpg","smith","Contrast: Smith fracture","The opposite of a Colles: the distal fragment is displaced toward the palm. A \"reverse Colles\", usually from a fall onto a flexed wrist.","cmp"]]},
+  {id:"short",tag:"2 · Short",h:"Radial shortening (look at the PA)",p:"The radius collapses and loses height, so the ulna now sits higher than the radius (positive ulnar variance). The ulna can then jam into the carpus (ulnar impaction). Normal radial height is about 8–14 mm.",
+   imgs:[["drf18-f.jpg","d18","PA, 40F, fall from height","Loss of radial height and radial angle: compare how far the radius reaches with the normal PA."],
+         ["drf18-l.jpg","d18","Same patient, lateral","Increased dorsal angulation as well, so this film is both crooked and short. That makes the fracture unstable."],
+         ["normal-f.jpg","normal","Compare: normal PA","Radius and ulna end at about the same level.","cmp"]]},
+  {id:"step",tag:"3 · Step",h:"Intra-articular step (look at the PA)",p:"The fracture line runs into the joint surface. A step-off of more than about 1–2 mm wears the cartilage and leads to post-traumatic arthritis.",
+   imgs:[["fryk7-f.jpg","f7","Frykman VII, 30M","The fracture extends into both the radiocarpal joint and the distal radioulnar joint."],
+         ["diepunch-f.jpg","dp","Die-punch fracture, 60M, fall from 2 m","The lunate fossa of the radius is pushed down into the joint (axial load): a true step-off."],
+         ["diepunch-l.jpg","dp","Same patient, lateral","Check the joint surface on both views."],
+         ["barton-f.jpg","bart","Barton fracture, 25M","Essentially a Colles fracture that extends into the articular surface."],
+         ["fryk2-f.jpg","f2","Contrast: Frykman II, PA","A transverse fracture that stays out of the joint (extra-articular), with an ulnar styloid fracture.","cmp"],
+         ["fryk2-l.jpg","f2","Contrast: Frykman II, lateral","Extra-articular: compare with the cases above.","cmp"]]},
+  {id:"cast",tag:"Non-displaced",tc:"ok",h:"Non-displaced: cast only",p:"Fragments still lined up, so treatment is conservative with immobilization in a cast. Compare with the displaced Colles films.",
+   imgs:[["drf30-f.jpg","d30","PA, 40M, slipped and fell","No significant displacement of the fracture fragments."],
+         ["drf30-l.jpg","d30","Same patient, lateral","Alignment is kept, so it was treated in a cast."]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fig=([src,k,title,note,kind])=>{const c=cases[k];const cap=`${title}. ${note}`;return `<figure>
+  <button data-src="${IMG[src]}" data-cap="${esc(cap)}" aria-label="Enlarge: ${esc(title)}"><img src="${IMG[src]}" alt="${esc(title)} X-ray"></button>
+  <figcaption>${kind?'<i class="tag cmp" style="font-style:normal">Compare</i>':''}<b>${esc(title)}</b><span>${esc(note)}</span><small>${esc(c.t)} · rID ${c.rid}</small></figcaption></figure>`};
+const main=document.getElementById('main');
+main.innerHTML=sections.map(s=>`<section id="${s.id}"><div class="lead"><span><span class="tag ${s.tc||''}">${s.tag}</span></span><h2>${s.h}</h2><p>${s.p}</p></div><div class="grid">${s.imgs.map(fig).join('')}</div></section>`).join('')+
+`<section id="describe"><div class="lead"><span><span class="tag">Exam routine</span></span><h2>How to describe a wrist fracture</h2><p>Go through the same order every time, then say it in one sentence.</p></div>
+<ol class="steps">
+<li><b>Lateral: which way does it tip?</b><br>Toward the back of the hand = dorsal (Colles). Toward the palm = volar (Smith).</li>
+<li><b>PA: is it short?</b><br>The ulna sitting higher than the radius means lost radial height.</li>
+<li><b>PA: is there a step in the joint?</b><br>A fracture line into the joint = intra-articular. More than about 1–2 mm of step-off matters.</li>
+<li><b>Displaced or not; pattern</b><br>Displaced vs non-displaced; transverse, spiral or comminuted; ulnar styloid involved?</li>
+</ol>
+<p class="say">"A distal radius fracture that is <em>intra-articular</em>, <em>shortened</em> and <em>dorsally angulated</em>, displaced, with an ulnar styloid fracture." First treatment: closed reduction + immobilization.</p></section>`;
+document.getElementById('credits').innerHTML=Object.values(cases).map(c=>`<li>${esc(c.t)}: case courtesy of ${esc(c.by)}, <a href="https://radiopaedia.org/cases/${c.url}">Radiopaedia.org</a>, rID ${c.rid}</li>`).join('');
+const dlg=document.getElementById('dlg'),di=document.getElementById('dimg'),dc=document.getElementById('dcap');
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(!b)return;di.src=b.dataset.src;di.alt=b.dataset.cap;dc.textContent=b.dataset.cap;try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+const Q=[
+ {img:"colles44-l.jpg",q:"Lateral film after a fall on an outstretched hand. Which way is the distal fragment angled?",o:["Dorsally (toward the back of the hand)","Volarly (toward the palm)","Not angled"],a:0,w:"Dorsal angulation, the \"dinner fork\" deformity: a Colles fracture."},
+ {img:"smith-l.jpg",q:"Lateral film. The distal fragment is displaced toward the palm. What is this?",o:["Colles fracture","Smith fracture","Barton fracture","Die-punch fracture"],a:1,w:"Volar displacement = Smith, the \"reverse Colles\", usually from a fall onto a flexed wrist."},
+ {img:"normal-l.jpg",q:"Lateral wrist film. Normal or fractured?",o:["Normal","Dorsally angulated fracture","Volarly displaced fracture"],a:0,w:"Normal: the radius joint surface tips slightly toward the palm (volar tilt about 10–25°)."},
+ {img:"normal-f.jpg",q:"PA film. How do the radius and ulna line up at the wrist?",o:["Ulna well above the radius","About the same level","Radius well below a step in the joint"],a:1,w:"Normal wrist: radius and ulna end at about the same level, with a smooth joint line."},
+ {img:"drf18-f.jpg",q:"PA film after a fall from height. Compared with normal, what has happened to the radius?",o:["It has lost height (shortened)","It is longer than the ulna","Nothing: this is normal"],a:0,w:"Loss of radial height and angle. The radius is short, so the ulna sits relatively high (positive ulnar variance)."},
+ {img:"drf18-l.jpg",q:"Same patient, lateral film. Which feature of the triad is also present?",o:["Dorsal tilt","Volar tilt","None"],a:0,w:"Increased dorsal angulation too, so this fracture is both crooked and short, which makes it unstable."},
+ {img:"fryk7-f.jpg",q:"PA film. Does the fracture extend into a joint?",o:["No, extra-articular","Yes, into the radiocarpal and distal radioulnar joints"],a:1,w:"Frykman VII: transverse fracture extending into both the radiocarpal joint and the DRUJ."},
+ {img:"fryk2-f.jpg",q:"PA film. Does the radius fracture extend into a joint?",o:["Yes, intra-articular","No, extra-articular"],a:1,w:"Frykman II: transverse fracture without intra-articular extension, plus an ulnar styloid fracture."},
+ {img:"diepunch-f.jpg",q:"PA film after a fall from 2 m. The lunate fossa of the radius is pushed down into the joint. What is this called?",o:["Die-punch fracture","Smith fracture","Buckle fracture"],a:0,w:"A die-punch fracture is an impacted intra-articular fracture of the lunate fossa from axial loading: a true step-off."},
+ {img:"barton-f.jpg",q:"Barton fracture: which description fits?",o:["A Colles fracture that extends into the articular surface","An isolated ulnar styloid fracture","A non-displaced buckle fracture"],a:0,w:"Barton is essentially a Colles fracture that extends to involve the articular surface."},
+ {img:"drf30-f.jpg",q:"PA film: the fragments show no significant displacement. Usual treatment?",o:["Cast immobilization","Urgent open fixation","No treatment"],a:0,w:"Non-displaced: conservative treatment with immobilization in a cast."},
+ {img:"colles36-l.jpg",q:"Lateral film of a classic Colles fracture. Who is the typical patient?",o:["Older woman with osteoporosis, fall on an outstretched hand","Young man punching a wall","Child falling onto a flexed wrist"],a:0,w:"Colles is the most common distal radial fracture in adults, especially women with osteoporosis."},
+ {txt:"Dorsal tilt left uncorrected",q:"What complication does it cause?",o:["Malunion with restricted forearm rotation","Ulnar impaction syndrome","Post-traumatic radiocarpal OA"],a:0,w:"Crooked → malunion → restricted forearm rotation (it alters the DRUJ)."},
+ {txt:"Radial shortening left uncorrected",q:"What complication does it cause?",o:["Malunion with restricted rotation","Ulnar impaction syndrome","Carpal tunnel syndrome"],a:1,w:"Short → positive ulnar variance → the ulna jams into the carpus (ulnar impaction)."},
+ {txt:"Intra-articular step of more than 1–2 mm",q:"What complication does it cause?",o:["Post-traumatic radiocarpal OA","Ulnar impaction syndrome","Avascular necrosis of the lunate"],a:0,w:"Step → cartilage wears → pain and stiffness → OA, sometimes wrist fusion."},
+ {txt:"Intra-articular · shortened · tilted dorsally",q:"First treatment?",o:["Closed reduction + immobilization","Physiotherapy only","Steroid injection"],a:0,w:"Closed reduction and immobilization first; surgery if it can't be reduced or held."}
+];
+const $=id=>document.getElementById(id);
+let order=[],i=0,score=0;
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+function start(){order=shuffle(Q.map((_,k)=>k));i=0;score=0;show()}
+function show(){
+ const q=Q[order[i]];
+ $('qmeta').textContent=`Question ${i+1} of ${Q.length} · Score ${score}`;
+ $('qimg').innerHTML=q.img?`<img src="${IMG[q.img]}" alt="Wrist X-ray for this question">`:`<p>${esc(q.txt)}</p>`;
+ $('qtext').textContent=q.q;
+ const opts=shuffle(q.o.map((t,k)=>({t,k})));
+ $('qopts').innerHTML=opts.map(x=>`<button class="opt" data-k="${x.k}">${esc(x.t)}</button>`).join('');
+ $('qwhy').hidden=true;$('qnext').hidden=true;$('qagain').hidden=true;
+}
+$('qopts').addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(!b||b.disabled)return;
+ const q=Q[order[i]],k=+b.dataset.k,ok=k===q.a;
+ if(ok)score++;
+ for(const o of $('qopts').children){o.disabled=true;if(+o.dataset.k===q.a)o.classList.add('right')}
+ if(!ok)b.classList.add('wrong');
+ $('qwhy').textContent=(ok?'Correct. ':'Not quite. ')+q.w;$('qwhy').hidden=false;
+ $('qmeta').textContent=`Question ${i+1} of ${Q.length} · Score ${score}`;
+ if(i<Q.length-1)$('qnext').hidden=false;else{$('qagain').hidden=false;$('qwhy').textContent+=` Round done: ${score} / ${Q.length}.`}
+ ($('qnext').hidden?$('qagain'):$('qnext')).focus();
+});
+$('qnext').addEventListener('click',()=>{i++;show()});
+$('qagain').addEventListener('click',start);
+start();
+}
+</script>
+</body>
+</html>
