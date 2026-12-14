@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reading a plain film</title>
+<link rel="stylesheet" href="./common.css">
+</head>
+<body class="xfrag">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><linearGradient id="g-bone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf8f1"/><stop offset="1" stop-color="#ece5d6"/></linearGradient><linearGradient id="g-disc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbfa"/><stop offset="1" stop-color="#d9ecea"/></linearGradient><linearGradient id="g-soft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8fb"/><stop offset="1" stop-color="#e7eaf0"/></linearGradient><linearGradient id="g-cord" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3ead0"/><stop offset=".5" stop-color="#fbf5e3"/><stop offset="1" stop-color="#eee3c4"/></linearGradient><symbol id="i-xray" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 6.5v11M8.5 9h7M8 12h8M8.5 15h7"/></symbol><symbol id="i-mri" viewBox="0 0 24 24"><circle cx="12" cy="10" r="7.5"/><circle cx="12" cy="10" r="3"/><path d="M2.5 20.5h19M6.5 20.5V17M17.5 20.5V17"/></symbol><symbol id="i-ct" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="5"/></symbol><symbol id="i-blood" viewBox="0 0 24 24"><path d="M12 3.5c3.4 4.3 5.6 7.1 5.6 10.1a5.6 5.6 0 0 1-11.2 0c0-3 2.2-5.8 5.6-10.1z"/></symbol><symbol id="i-needle" viewBox="0 0 24 24"><path d="M17 3l4 4M19 5l-3 3M12.5 5.5l6 6M14 7l-8.5 8.5V19h3.5L17.5 10.5M6 18l-3 3M9.5 11.5l1.8 1.8"/></symbol><symbol id="i-pill" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/></symbol><symbol id="i-knife" viewBox="0 0 24 24"><path d="M3.5 20.5l6-6M9.5 14.5l2.3 2.3c4.2-2 7.5-6.5 8.7-13.3-6.8 1.2-11.3 4.5-13.3 8.7z"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.300" r="1.900"/><path d="M12.5 8.5l-2.3 5 3.3 2.5V21M10.2 13.5L7.5 20.5M12.5 8.5L9 10.5v3M13 9l2.2 2.8h3.3"/></symbol><symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-6.5V15"/><circle cx="7.200" cy="11.300" r="1.800"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.5 2"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol><symbol id="i-nerve" viewBox="0 0 24 24"><path d="M13.5 3L6 13.5h5L9.5 21 18 10h-5z"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.800"/></symbol><symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 4.5h16v11.5H10.5L6 20v-4H4z"/></symbol><symbol id="i-team" viewBox="0 0 24 24"><circle cx="8.500" cy="8" r="3"/><circle cx="16.800" cy="9" r="2.400"/><path d="M2.5 19c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M15 14c3.3-.6 5.8 1.2 6.5 4.5"/></symbol><symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M6 6l12 12"/></symbol><symbol id="i-micro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"/></symbol><symbol id="i-bone" viewBox="0 0 24 24"><path d="M8.2 15.8l7.6-7.6a2.5 2.5 0 1 1 3.2-3.2 2.5 2.5 0 1 1-.2 4.4l-7.6 7.6a2.5 2.5 0 1 1-3.2 3.2 2.5 2.5 0 1 1 .2-4.4z"/></symbol><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol></defs></svg>
+<article class="sheet" id="xread" data-cat="mech" data-region="Radiology" style="--rc:#2b3445" data-obj-mode="multi" data-obj-ids="o4-2-1 o1-2-6 o2-1-1 o3-1-2" data-hy="7" data-hyt="hy">
+  <header><h1><span class="kind c">Clinical</span><small class="cat-pill">Mechanics</small>Reading a plain film</h1><div class="objective">Objective: a systematic read of any musculoskeletal X-ray (spine, upper and lower limb modules)</div><span class="hy-hc" data-sec="xread"><button type="button" class="hy-hn" data-n="7" aria-label="7 high-yield points here: go to the next (H)" data-tipui data-tip="<b>High yield</b> · points the Schulich Review or a quiz covers. Tap to jump to the next one (H)."></button><button type="button" class="hy-hx" aria-label="Open every folded supporting block in this section" data-tipui data-tip="<b>Open all</b> · unfold every supporting block in this section"></button></span><a class="tobj" href="#ou4" data-sec="xread" aria-label="Jump to the objectives this section answers" data-tipui data-tip="<b>Objectives</b> · jump to the course objectives this section answers"></a></header>
+  <div class="legend4"><span><mark class="mbx">the tell</mark></span><span><b class="val">a number</b></span><span><mark class="mbx ix">the sign to find</mark></span><span><mark class="mbx tx">the first action</mark></span><span><i class="qt"></i>asked in a question</span><span><b>?</b> on a film = tap to reveal</span></div>
+  <h2 class="big">Do-Not-Miss Radiographic Lines &amp; Secondary Signs · 1-Glance Table</h2>
+  <div class="cstrips" style="--cs:1.15fr .9fr 1.35fr 1.6fr" data-hyb="2" data-hyid="xread-0" data-hysr="19,25,32,62,73" data-hyq="W9Q1,W9Q8,auth-mod-115">
+    <div class="cs head"><div>Line / Sign</div><div>View</div><div>Normal Cutoff / Rule</div><div>Abnormal = Do-Not-Miss Diagnosis</div></div>
+    <div class="cs"><div class="nm" data-obj-block="o1-2-6"><b><span class="ctx-t" data-ctx="ctx-vaxline">C-spine 4 lines</span></b></div><div class="c" data-obj-block="o1-2-6">Lateral C-spine</div><div class="c" data-obj-block="o1-2-6 o2-1-1">Smooth anterior/posterior vertebral, spinolaminar &amp; spinous curves</div><div class="c tell" data-obj-block="o1-2-6"><b>Step-off / break</b> = fracture, subluxation, or unstable spine</div></div>
+    <div class="cs"><div class="nm" data-obj-block="o1-2-6"><b>Atlantodens interval (ADI)</b></div><div class="c" data-obj-block="o1-2-6">Lateral C-spine</div><div class="c" data-obj-block="o1-2-6"><b><b class="val mem">&lt;3 mm</b></b> adult · <b><b class="val mem">&lt;5 mm</b></b> child</div><div class="c tell"><b>Widened</b> = C1–C2 atlantoaxial instability (transverse lig. tear / RA)</div></div>
+    <div class="cs"><div class="nm" data-obj-block="o1-2-6"><b>Prevertebral soft tissue</b></div><div class="c" data-obj-block="o1-2-6">Lateral C-spine</div><div class="c" data-obj-block="o1-2-6"><b><b class="val mem">&lt;7 mm</b></b> at C2 · <b><b class="val mem">&lt;22 mm</b></b> at C6</div><div class="c tell" data-obj-block="o1-2-6"><b>Widened</b> = retropharyngeal abscess, haematoma, or occult C-spine trauma</div></div>
+    <div class="cs"><div class="nm" data-obj-block="o2-1-1"><b>Anterior humeral line</b></div><div class="c" data-obj-block="o2-1-1">Lateral elbow</div><div class="c" data-obj-block="o2-1-1">Intersects <b>middle third</b> of capitellum</div><div class="c tell" data-obj-block="o1-2-6 o2-1-1"><b>Passes anteriorly</b> = supracondylar fx (child) · radial head/neck (adult)</div></div>
+    <div class="cs"><div class="nm"><b>Radiocapitellar line</b></div><div class="c" data-obj-block="o2-1-1"><b>Every</b> elbow view</div><div class="c" data-obj-block="o2-1-1">Radial shaft axis bisects capitellum</div><div class="c tell" data-obj-block="o2-1-1"><b>Misses capitellum</b> = radial head dislocation (check ulna → Monteggia)</div></div>
+    <div class="cs"><div class="nm" data-obj-block="o2-1-1"><b><span class="ctx-t" data-ctx="ctx-post-fatpad">Posterior fat pad</span></b></div><div class="c" data-obj-block="o2-1-1">Lateral elbow</div><div class="c" data-obj-block="o1-2-6 o2-1-1"><b>Never</b> visible normally (small anterior pad is normal)</div><div class="c tell" data-obj-block="o1-2-6"><b>Visible ("sail sign")</b> = effusion → occult fx (child: supracondylar · adult: radial head)</div></div>
+    <div class="cs"><div class="nm" data-obj-block="o2-1-1"><b>Gilula arcs (3)</b></div><div class="c" data-obj-block="o2-1-1">AP wrist</div><div class="c" data-obj-block="o2-1-1">3 smooth arcs across proximal &amp; distal carpal rows</div><div class="c tell" data-obj-block="o4-2-1 o1-2-6 o2-1-1"><b>Step-off / break</b> = carpal fracture, perilunate/lunate dislocation, instability</div></div>
+    <div class="cs"><div class="nm"><b><span class="ctx-t" data-ctx="ctx-shenton">Shenton's line</span></b></div><div class="c" data-obj-block="o3-1-2">AP pelvis / hip</div><div class="c">Smooth arc: inferior femoral neck → superior obturator foramen</div><div class="c tell" data-obj-block="o1-2-6"><b>Step / break</b> = femoral neck fracture, hip dislocation, DDH, or SCFE</div></div>
+    <div class="cs"><div class="nm"><b><span class="ctx-t" data-ctx="ctx-lipohaem">Lipohaemarthrosis</span></b></div><div class="c" data-obj-block="o3-1-2">Cross-table lat knee</div><div class="c">No fat-fluid level in suprapatellar recess</div><div class="c tell" data-obj-block="o4-2-1"><b>Horizontal fat-fluid level</b> = marrow fat in joint → occult intra-articular fx (tibial plateau)</div></div>
+  </div>
+  <h2 class="big">Read every film in the same order<small>anatomic position · trace every cortex · then the whole image</small></h2>
+  <div class="pick xwalk" id="xrd" data-ms="2800" style="--fw:420px;--ph:236px" data-hyb="2" data-hyid="xread-1" data-hysr="30,43,115" data-hyq="W10Q4,auth-mod-115" data-obj-block="o4-2-1 o1-2-6">
+    <div class="opts"><span class="lab">Limb film</span><button type="button" data-k="m"><b>1</b>Maturity</button><button type="button" data-k="b"><b>2</b>Bone</button><button type="button" data-k="a"><b>3</b>Alignment</button><button type="button" data-k="j"><b>4</b>Joints</button><button type="button" data-k="s"><b>5</b>Soft tissue</button><button type="button" data-act="play">▶ Play</button></div>
+    <div class="xfilm fix">
+      <img src="./assets/49494b382c95.webp" data-on="m" data-img="x_partsa" alt="Distal tibia and fibula of a child with diaphysis, metaphysis, physis and epiphysis coloured" decoding="async">
+      <img src="./assets/b9257e702ccb.webp" data-on="b" data-img="x_corta" alt="Shoulder film with cortex, medulla, epiphysis, metaphysis and diaphysis of the humerus coloured" decoding="async">
+      <img src="./assets/a8e034b39f68.webp" data-on="a" data-img="x_edis" alt="Lateral elbow: the forearm bones sit behind the humerus, dislocated" decoding="async">
+      <img src="./assets/73f046c653b5.webp" data-on="j" data-img="x_oaa" alt="AP knee with osteoarthritis: joint space narrowing, subchondral sclerosis and osteophytes marked" decoding="async">
+      <img src="./assets/71382a7e0092.webp" data-on="s" data-img="x_lipma" alt="Lateral elbow with a large low-density soft tissue mass outlined, bones normal" decoding="async">
+    </div>
+    <div>
+    <div class="panes">
+      <div data-k="m"><h4><small>1 · first</small>Maturity</h4>
+        <div class="chiprow"><span class="chip tell">physis visible = immature</span><span class="chip">fused = mature</span><span class="chip lo tip" data-tip="Maturity changes the likely injury: child elbow vs adult elbow">why first</span></div>
+        <table class="kv" style="margin-top:10px">
+          <tr><td><i class="xsw" style="background:#c8e23a"></i>Diaphysis</td><td>shaft</td></tr>
+          <tr><td><i class="xsw" style="background:#a3283c"></i>Metaphysis</td><td>the flare</td></tr>
+          <tr><td><i class="xsw" style="background:#15171c"></i>Physis</td><td>growth plate: dark line until it fuses</td></tr>
+          <tr><td><i class="xsw" style="background:#3b55d6"></i>Epiphysis</td><td>the end</td></tr>
+          <tr><td><i class="xsw" style="background:transparent"></i>Apophysis</td><td>non-articular bump where a tendon pulls: <span class="tip" data-tip="Calcaneal tuberosity is the module's example">example</span> <span class="lo">(not on this film)</span></td></tr>
+        </table></div>
+      <div data-k="b"><h4><small>2</small>Bone</h4>
+        <div class="chiprow"><span class="chip">cortex</span><span class="chip">medulla</span></div>
+        <div class="chiprow"><span class="chip tell">break</span><span class="chip tell">lucent line</span><span class="chip tell">density</span></div>
+        <p class="xcap" style="font-size:14px;color:var(--ink)">Then: is this generalised disease that weakens bone? ↓ TIMS-C</p></div>
+      <div data-k="a"><h4><small>3</small>Alignment</h4>
+        <div class="chiprow"><span class="chip tell">fracture</span><span class="chip tell">subluxation</span><span class="chip tell">dislocation</span></div>
+        <div class="chiprow"><span class="chip ix tip" data-tip="Four lines on the lateral c-spine, two lines at the elbow, Gilula arcs at the wrist, Shenton's line at the hip: each is drawn in its own section">named lines per joint</span></div>
+        <p class="xcap">Film: elbow dislocation.</p></div>
+      <div data-k="j"><h4><small>4</small>Joints</h4>
+        <div class="chiprow"><span class="chip">narrowing</span><span class="chip">inflammation</span><span class="chip">degeneration</span></div>
+        <div class="xdx"><small>Osteoarthritis, any joint: look for all three</small><mark class="mbx ix">narrowing + subchondral sclerosis + marginal osteophytes</mark></div></div>
+      <div data-k="s"><h4><small>5 · last</small>Soft tissue</h4>
+        <div class="chiprow"><span class="chip">swelling</span><span class="chip">effusion</span><span class="chip">fat pads</span><span class="chip tell">masses</span></div>
+        <div class="xdx"><small>Why it is a step</small>The cause can lie outside the bone</div>
+        <p class="xcap lo">Film: elbow lipoma. Low-density soft tissue mass, normal bones; MRI (slide: CT or MRI).</p></div>
+    </div>
+      <div class="hy" style="margin-top:14px"><div class="k">Cortex looks intact</div><div class="v">Hunt the <span>secondary sign</span></div><div class="why"><span class="q-fact"><i class="qt" data-qf="1"></i>An intra-articular fracture can hide: <b>joint effusion</b> and <b>fat-fluid level</b></span> (elbow posterior fat pad, knee lipohaemarthrosis).</div></div>
+    </div>
+  </div>
+  <h2 class="big" data-obj-block="o1-2-6">Spine film: ABCS<small>the same looks, alignment first</small></h2>
+  <div class="xabcs" data-hyb="0" data-hyrel="xspine-1" data-hyl="Spine film: ABCS">
+    <div><b class="l">A</b><b class="n">Alignment</b><span class="tip" data-tip="Cervical lordosis, thoracic kyphosis, lumbar lordosis">three curves</span> · each segment on the next</div>
+    <div><b class="l">B</b><b class="n">Bones</b>cortex · <mark class="mbx">vertebral body height</mark> · pedicles · transverse processes</div>
+    <div><b class="l">C</b><b class="n">Cartilage, joints</b>disc spaces · facet joints<br><span class="tip" data-tip="The disc itself is invisible unless calcified: you read the space">why spaces</span></div>
+    <div><b class="l">S</b><b class="n">Soft tissue</b>prevertebral · paraspinal<br><span class="lo">then the whole image · compare old films</span></div>
+  </div>
+  <div class="split" style="--l:1.2fr;--rr:1fr;margin-top:30px">
+    <div data-hyb="0" data-hyrel="xread-1" data-hyl="TIMS-C, not pathology">
+      <h2 style="margin-top:0">Bone disease · TIMS-C</h2>
+      <div class="xtims">
+        <div><b class="l">T</b>Trauma · tumour</div>
+        <div><b class="l">I</b>Infection · <span class="tip" data-tip="Rheumatoid arthritis, ankylosing spondylitis">inflammatory</span> · idiopathic</div>
+        <div><b class="l">M</b>Metabolic · malignancy</div>
+        <div><b class="l">S</b><span class="tip" data-tip="Leukaemia, lymphoma">Systemic</span> · senile <span class="lo">(osteoarthritis)</span></div>
+        <div><b class="l">C</b>Congenital<br><span class="lo">mostly the immature skeleton</span></div>
+      </div>
+      <h2 style="margin-top:22px">Hardware &amp; variants</h2>
+      <div class="chiprow"><span class="chip lo">hardware</span><span class="chip">see the 5 fracture look-alikes below ↓</span></div>
+    </div>
+    <div class="xg" style="--n:2;--ar:1/1;margin-top:0">
+      <figure class="xf sm" data-flip style="--fx:88%" data-hyb="1" data-hyid="xread-3" data-hyq="auth-mod-115"><div class="xfb"><img src="./assets/4c9d01021ebb.webp" data-img="x_ffl" alt="Lateral elbow, no fracture line visible" decoding="async"><img src="./assets/12aefe951de9.jpg" class="xa" data-img="x_ffla" alt="" decoding="async"></div>
+        <figcaption><span class="xq">Lateral elbow · no line seen</span><span class="xr"><b>Haemarthrosis</b><mark class="mbx ix">secondary sign</mark> of an intra-articular fracture (posterior fat pad)<small>red = blood in the joint · green = the fat pads</small></span></figcaption></figure>
+      <figure class="xf sm" data-flip style="--fy:75%" data-hyb="0" data-hyrel="xread-1" data-hyl="Enthesophyte vs osteophyte"><div class="xfb"><img src="./assets/20c1771f7994.webp" data-img="x_spur" alt="Lateral ankle and heel" decoding="async"><img src="./assets/25087c208f24.webp" class="xa" data-img="x_spura" alt="" decoding="async"></div>
+        <figcaption><span class="xq">Lateral heel · two spurs</span><span class="xr"><b>Enthesophyte, not osteophyte</b>tendon or ligament attachment: Achilles insertion, plantar spur<small>osteophyte = at a joint margin</small></span></figcaption></figure>
+    </div>
+  </div>
+  <div class="xvar-strip" data-hyb="0" data-hyrel="xread-1" data-hyl="Normal variants: don't call it a fracture">
+    <div class="xvar-hd"><b>Don’t call it a fracture</b><span>5 classic normal variants across the course films</span></div>
+    <div class="xvar-grid">
+      <div><b>Cervical rib</b><small>AP C-spine · C7</small><span>C7 transverse process <b class="val">&gt;2–2.5 cm</b> · <a href="#xspine" class="ctx-jmp">film</a></span></div>
+      <div><b>Limbus vertebra</b><small>Lateral L-spine · adolescent</small><span>smooth well-corticated triangle at anterosuperior corner (ring apophysis) · <a href="#xaxial" class="ctx-jmp">film</a></span></div>
+      <div><b>Schmorl’s node</b><small>Lateral T/L-spine</small><span>focal endplate indentation from vertical disc herniation · <a href="#xaxial" class="ctx-jmp">film</a></span></div>
+      <div><b>Os acromiale</b><small>Axillary shoulder</small><span>unfused acromial ossification centre, smooth margins · <a href="#xupper" class="ctx-jmp">film</a></span></div>
+      <div><b>Bipartite patella</b><small>AP knee · superolateral</small><span>smoothly corticated superolateral fragment, even post-trauma · <a href="#xlimb" class="ctx-jmp">film</a></span></div>
+    </div>
+  </div>
+</article>
+<script type="text/plain" id="mi-x_corta">./assets/b9257e702ccb.webp</script><script type="text/plain" id="mi-x_edis">./assets/a8e034b39f68.webp</script><script type="text/plain" id="mi-x_ffl">./assets/4c9d01021ebb.webp</script><script type="text/plain" id="mi-x_ffla">./assets/12aefe951de9.jpg</script><script type="text/plain" id="mi-x_lipma">./assets/71382a7e0092.webp</script><script type="text/plain" id="mi-x_oaa">./assets/73f046c653b5.webp</script><script type="text/plain" id="mi-x_partsa">./assets/49494b382c95.webp</script><script type="text/plain" id="mi-x_spur">./assets/20c1771f7994.webp</script><script type="text/plain" id="mi-x_spura">./assets/25087c208f24.webp</script>
+<script src="./assets/msk-bundle.js" defer></script>
+<script src="./xfrag.js" defer></script>
+</body>
+</html>

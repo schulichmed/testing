@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MSK bellringer visual heuristics (incl. radiology signs)</title>
+<link rel="stylesheet" href="./common.css">
+</head>
+<body class="xfrag">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><linearGradient id="g-bone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf8f1"/><stop offset="1" stop-color="#ece5d6"/></linearGradient><linearGradient id="g-disc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbfa"/><stop offset="1" stop-color="#d9ecea"/></linearGradient><linearGradient id="g-soft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8fb"/><stop offset="1" stop-color="#e7eaf0"/></linearGradient><linearGradient id="g-cord" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3ead0"/><stop offset=".5" stop-color="#fbf5e3"/><stop offset="1" stop-color="#eee3c4"/></linearGradient><symbol id="i-xray" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 6.5v11M8.5 9h7M8 12h8M8.5 15h7"/></symbol><symbol id="i-mri" viewBox="0 0 24 24"><circle cx="12" cy="10" r="7.5"/><circle cx="12" cy="10" r="3"/><path d="M2.5 20.5h19M6.5 20.5V17M17.5 20.5V17"/></symbol><symbol id="i-ct" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="5"/></symbol><symbol id="i-blood" viewBox="0 0 24 24"><path d="M12 3.5c3.4 4.3 5.6 7.1 5.6 10.1a5.6 5.6 0 0 1-11.2 0c0-3 2.2-5.8 5.6-10.1z"/></symbol><symbol id="i-needle" viewBox="0 0 24 24"><path d="M17 3l4 4M19 5l-3 3M12.5 5.5l6 6M14 7l-8.5 8.5V19h3.5L17.5 10.5M6 18l-3 3M9.5 11.5l1.8 1.8"/></symbol><symbol id="i-pill" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/></symbol><symbol id="i-knife" viewBox="0 0 24 24"><path d="M3.5 20.5l6-6M9.5 14.5l2.3 2.3c4.2-2 7.5-6.5 8.7-13.3-6.8 1.2-11.3 4.5-13.3 8.7z"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.300" r="1.900"/><path d="M12.5 8.5l-2.3 5 3.3 2.5V21M10.2 13.5L7.5 20.5M12.5 8.5L9 10.5v3M13 9l2.2 2.8h3.3"/></symbol><symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-6.5V15"/><circle cx="7.200" cy="11.300" r="1.800"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.5 2"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol><symbol id="i-nerve" viewBox="0 0 24 24"><path d="M13.5 3L6 13.5h5L9.5 21 18 10h-5z"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.800"/></symbol><symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 4.5h16v11.5H10.5L6 20v-4H4z"/></symbol><symbol id="i-team" viewBox="0 0 24 24"><circle cx="8.500" cy="8" r="3"/><circle cx="16.800" cy="9" r="2.400"/><path d="M2.5 19c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M15 14c3.3-.6 5.8 1.2 6.5 4.5"/></symbol><symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M6 6l12 12"/></symbol><symbol id="i-micro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"/></symbol><symbol id="i-bone" viewBox="0 0 24 24"><path d="M8.2 15.8l7.6-7.6a2.5 2.5 0 1 1 3.2-3.2 2.5 2.5 0 1 1-.2 4.4l-7.6 7.6a2.5 2.5 0 1 1-3.2 3.2 2.5 2.5 0 1 1 .2-4.4z"/></symbol><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol></defs></svg>
+<article class="sheet" id="smbell1" data-cat="ref" data-region="Summary" style="--rc:#4f46e5">
+  <header><h1><span class="kind s">Summary</span><small class="cat-pill">Reference</small>MSK bellringer visual heuristics</h1><div class="objective">"If you see X → think Y" — 32 rapid-recognition cadaver, radiology, crystal &amp; clinical plates (click any photo to zoom · zero extra MB)</div></header>
+  <div data-cover class="shw">
+    <div class="barrow shbar">
+      <div class="shseg" id="smb1grp" role="group" aria-label="Bellringer category">
+        <span class="lab">Modality</span>
+        <button type="button" data-g="all" class="on">All <i>32</i></button>
+        <button type="button" data-g="cad-ul">Cadaver: Spine &amp; UL <i>8</i></button>
+        <button type="button" data-g="cad-ll">Cadaver: Lower Limb <i>7</i></button>
+        <button type="button" data-g="rad">Radiology Signs <i>10</i></button>
+        <button type="button" data-g="rheum">Rheum, Crystals &amp; Skin <i>7</i></button>
+      </div>
+      <button type="button" data-act="cover">Test me: hide "think Y"</button>
+    </div>
+
+    <div class="bh-grid" id="smb1grid">
+      
+      <div class="bh-card" data-grp="cad-ul">
+        <div class="bh-pic"><img src="./assets/2fceca1494ba.webp" class="bh-main" data-img="cad_sp_atlas_axis" alt="Atlas C1 and Axis C2 dens articulation" loading="lazy" decoding="async"><span class="bh-cat">Spine · Cadaver</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> A ring vertebra with NO body pivoting around a vertical tooth-like peg (dens)</div>
+          <div class="bh-think cv"><b>→ Atlas (C1) &amp; Axis (C2) Dens</b><span><b class="val">50%</b> of cervical rotation · transverse ligament holds dens against anterior arch</span></div>
+          <div class="bh-trap">⚠️ Trap: RA atlantoaxial subluxation tears transverse lig → check C-spine before intubation!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="cad-ul">
+        <div class="bh-pic"><img src="./assets/255439ca14a7.webp" class="bh-main" data-img="cad_sp_cauda" alt="Conus medullaris and cauda equina in opened lumbar canal" loading="lazy" decoding="async"><span class="bh-cat">Spine · Cadaver</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Tapered spinal cord tip ending at L1/L2 with a horse-tail bundle of vertical roots below</div>
+          <div class="bh-think cv"><b>→ Conus Medullaris &amp; Cauda Equina</b><span>Lumbar puncture safely at L3/4 or L4/5 · compression = saddle numbness + retention (LMN emergency!)</span></div>
+          <div class="bh-trap">⚠️ Trap: Conus = mixed UMN/LMN symmetric early bowel/bladder; Cauda = asymmetric radicular LMN!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="cad-ul">
+        <div class="bh-pic"><img src="./assets/2f91d122211b.webp" class="bh-main" data-img="cad_ulp_plexus" alt="Right brachial plexus anterior view showing M shape" loading="lazy" decoding="async"><span class="bh-cat">UL · Cadaver</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> A terminal "M" hugging the axillary artery (lateral, central, medial legs)</div>
+          <div class="bh-think cv"><b>→ Brachial Plexus "M" (M-M-U)</b><span>Lateral→Medial: Musculocutaneous · Median (2 roots straddling artery) · Ulnar · Posterior cord lies behind artery</span></div>
+          <div class="bh-trap">⚠️ Trap: Upper trunk (C5–6) = Erb's waiter's tip; Lower trunk (C8–T1) = Klumpke claw hand!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="cad-ul">
+        <div class="bh-pic"><img src="./assets/11e1631018a9.webp" class="bh-main" data-img="cad_ulp_quadspace" alt="Posterior shoulder deep layer showing quadrangular space" loading="lazy" decoding="async"><span class="bh-cat">UL · Cadaver</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> A square window bounded by teres minor, teres major, triceps long head &amp; humeral surgical neck</div>
+          <div class="bh-think cv"><b>→ Quadrangular Space (Axillary n. + PCHA)</b><span>Innervates deltoid + teres minor + regimental badge skin · injured in anterior shoulder dislocation / surgical neck fx</span></div>
+          <div class="bh-trap">⚠️ Trap: Triangular space = circumflex scapular a. only (NO nerve); Triangular interval = radial n.!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="cad-ul">
+        <div class="bh-pic"><img src="./assets/93d6a2157be2.webp" class="bh-main" data-img="cad_ulp_radgroove" alt="Posterior arm deep layer showing radial nerve in radial groove" loading="lazy" decoding="async"><span class="bh-cat">UL · Cadaver</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> A thick nerve + artery hugging the posterior mid-shaft of the humerus under lateral triceps</div>
+          <div class="bh-think cv"><b>→ Radial Nerve &amp; Profunda Brachii (Spiral Groove)</b><span>Mid-shaft humeral fx → wrist drop + dorsal 1st web numbness · triceps SPARED (branches arose proximally!)</span></div>
+          <div class="bh-trap">⚠️ Trap: Axilla crutch palsy loses triceps too; PIN at radial neck = finger drop with wrist ext spared!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="cad-ul">
+        <div class="bh-pic"><img src="./assets/e6ffdb86133a.webp" class="bh-main" data-img="cad_uld_tunnel_xsec" alt="Right wrist transverse section through carpal tunnel" loading="lazy" decoding="async"><span class="bh-cat">UL · Cadaver</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Axial wrist slice with 9 tendons + 1 superficial nerve packed under a thick fibrous roof</div>
+          <div class="bh-think cv"><b>→ Carpal Tunnel (Median n. + 4 FDS + 4 FDP + FPL)</b><span>Compression → digits 1–3.5 palmar numbness + weak APB (thenar atrophy) · palmar cutaneous branch SPARED!</span></div>
+          <div class="bh-trap">⚠️ Trap: Ulnar nerve &amp; artery + FCR + palmaris longus sit OUTSIDE the carpal tunnel!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="cad-ul">
+        <div class="bh-pic"><img src="./assets/042c560d269f.webp" class="bh-main" data-img="cad_uld_guyon" alt="Palmar hand showing Guyon canal beside pisiform" loading="lazy" decoding="async"><span class="bh-cat">UL · Cadaver</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> A nerve + artery running SUPERFICIAL to the flexor retinaculum between pisiform &amp; hook of hamate</div>
+          <div class="bh-think cv"><b>→ Guyon's Canal (Ulnar n. &amp; Ulnar a.)</b><span>Cyclist/hook-of-hamate palsy → intrinsic weakness (Froment, interossei) + volar digits 4–5; dorsal ulnar skin SPARED!</span></div>
+          <div class="bh-trap">⚠️ Trap: Dorsal ulnar cutaneous branch leaves BEFORE wrist → numb dorsum = cubital tunnel (elbow), NOT Guyon!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="cad-ul">
+        <div class="bh-pic"><img src="./assets/15e278c922e1.webp" class="bh-main" data-img="cad_uld_snuffbox_deep" alt="Deep anatomical snuffbox with radial artery on floor" loading="lazy" decoding="async"><span class="bh-cat">UL · Cadaver</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> An artery crossing a triangular hollow between EPL (med) and EPB/APL (lat) toward 1st dorsal interosseous</div>
+          <div class="bh-think cv"><b>→ Anatomical Snuffbox (Radial a. · Scaphoid Floor)</b><span>Roof = superficial radial n. + cephalic v. · Floor = scaphoid + trapezium · tenderness = scaphoid fx until proven otherwise!</span></div>
+          <div class="bh-trap">⚠️ Trap: De Quervain affects 1st dorsal compartment (APL + EPB) — radial border of snuffbox, NOT EPL!</div>
+        </div>
+      </div>
+
+      
+      <div class="bh-card" data-grp="cad-ll">
+        <div class="bh-pic"><img src="./assets/2215b8871f6a.webp" class="bh-main" data-img="cad_llp_ftri" alt="Right femoral triangle showing NAVEL lateral to medial" loading="lazy" decoding="async"><span class="bh-cat">LL · Cadaver</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Anterior groin triangle bounded by inguinal lig, sartorius &amp; adductor longus</div>
+          <div class="bh-think cv"><b>→ Femoral Triangle (NAVEL: Lateral → Medial)</b><span>Femoral Nerve (OUTSIDE sheath!) · Artery · Vein · Empty canal · Lymphatics → quads + patellar reflex + saphenous skin</span></div>
+          <div class="bh-trap">⚠️ Trap: Femoral nerve is NOT inside the femoral sheath (only Artery, Vein &amp; femoral canal are)!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="cad-ll">
+        <div class="bh-pic"><img src="./assets/28381a7608d8.webp" class="bh-main" data-img="cad_llp_glut_deep" alt="Deep gluteal dissection showing piriformis and sciatic nerve" loading="lazy" decoding="async"><span class="bh-cat">LL · Cadaver</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> A pear-shaped horizontal muscle splitting the greater sciatic foramen with a giant nerve emerging below it</div>
+          <div class="bh-think cv"><b>→ Piriformis Gate (Sup Gluteal ABOVE · Sciatic BELOW)</b><span>Superior gluteal n. (above) → glut med/min (Trendelenburg!) · Below: sciatic, inferior gluteal, pudendal</span></div>
+          <div class="bh-trap">⚠️ Trap: Give IM injections in UPPER OUTER quadrant to avoid sciatic nerve (inferior medial)!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="cad-ll">
+        <div class="bh-pic"><img src="./assets/fa7f47794756.webp" class="bh-main" data-img="cad_lld_knee_acl" alt="Sagittal knee section showing ACL and PCL" loading="lazy" decoding="async"><span class="bh-cat">LL · Cadaver</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Two crossing intra-articular (extrasynovial) bands inside the intercondylar notch</div>
+          <div class="bh-think cv"><b>→ ACL (Ant-Inf → Post-Sup) &amp; PCL</b><span>ACL checks anterior tibial translation (Lachman gold std · immediate hemarthrosis) · PCL checks posterior sag (dashboard)</span></div>
+          <div class="bh-trap">⚠️ Trap: ACL attaches to LATERAL femoral condyle ("LAMP": Lat condyle ACL, Med condyle PCL)!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="cad-ll">
+        <div class="bh-pic"><img src="./assets/378c84277983.webp" class="bh-main" data-img="cad_lld_knee_plateau" alt="Superior tibial plateau showing C-shaped medial and O-shaped lateral menisci" loading="lazy" decoding="async"><span class="bh-cat">LL · Cadaver</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Top-down tibial plateau with a wide C-shaped ring vs a tight O-shaped ring</div>
+          <div class="bh-think cv"><b>→ Medial Meniscus (C, fixed to MCL) vs Lateral (O, mobile)</b><span>Medial tears more often (fixed to deep MCL → "unhappy triad" ACL+MCL+meniscus) · McMurray/Thessaly + delayed effusion</span></div>
+          <div class="bh-trap">⚠️ Trap: Only the outer 1/3 ("red zone") of the meniscus is vascularized and heals well!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="cad-ll">
+        <div class="bh-pic"><img src="./assets/3da79a9d4bc8.webp" class="bh-main" data-img="cad_lld_leg_xsec" alt="Axial section of right leg showing four compartments" loading="lazy" decoding="async"><span class="bh-cat">LL · Cadaver</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Axial leg slice divided by tibia, fibula, interosseous membrane &amp; intermuscular septa into 4 boxes</div>
+          <div class="bh-think cv"><b>→ 4 Leg Compartments (Ant · Lat · Sup Post · Deep Post)</b><span>Ant = deep fibular n. (DF + 1st web) · Lat = sup fibular n. (eversion) · Post = tibial n. (PF + inversion)</span></div>
+          <div class="bh-trap">⚠️ Trap: Anterior compartment is #1 site of acute compartment syndrome (tibial shaft fx → ΔP &lt;30)!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="cad-ll">
+        <div class="bh-pic"><img src="./assets/1f097c324f50.webp" class="bh-main" data-img="cad_lld_ankle_xsec" alt="Cross-section above malleoli showing tarsal tunnel contents" loading="lazy" decoding="async"><span class="bh-cat">LL · Cadaver</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Structures lined up directly behind the medial malleolus under the flexor retinaculum</div>
+          <div class="bh-think cv"><b>→ Tarsal Tunnel ("Tom, Dick, And Not Harry")</b><span>Ant→Post: <b>T</b>ibialis post · F<b>D</b>L · Post tibial <b>A</b>rtery · Tibial <b>N</b>erve · F<b>H</b>L → tibial n. compression = burning sole</span></div>
+          <div class="bh-trap">⚠️ Trap: Tibialis posterior failure ("too many toes") causes acquired adult flatfoot!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="cad-ll">
+        <div class="bh-pic"><img src="./assets/df37d60468d4.webp" class="bh-main" data-img="cad_lld_ankle_lat_lig" alt="Lateral foot showing ATFL, CFL and PTFL ligaments" loading="lazy" decoding="async"><span class="bh-cat">LL · Cadaver</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Three fan-like lateral bands radiating off the distal fibula (anterior, inferior, posterior)</div>
+          <div class="bh-think cv"><b>→ Lateral Ankle Ligaments (ATFL · CFL · PTFL)</b><span>Inversion + plantarflexion sprain tears <b>ATFL #1</b> (anterior drawer) → then <b>CFL</b> (talar tilt)</span></div>
+          <div class="bh-trap">⚠️ Trap: Medial deltoid ligament is super strong — eversion injury often avulses medial malleolus instead!</div>
+        </div>
+      </div>
+
+      
+      <div class="bh-card bh-has-alt" data-grp="rad" data-l1="3 Lines" data-l2="Perched">
+        <div class="bh-pic"><img src="./assets/5109ec69443a.webp" class="bh-main" data-img="x_clines" alt="Lateral cervical spine alignment lines" loading="lazy" decoding="async" data-plate-bg="color"><img src="./assets/ced1bf4db37a.webp" class="bh-alt" data-img="x_perch" alt="Lateral cervical spine showing perched facets C5 on C6" loading="lazy" decoding="async"><span class="bh-cat">Radiology · C-Spine</span><button type="button" class="bh-tog" aria-pressed="false">3 Lines ↔ Perched</button><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Step-off in the 3 smooth C-spine contours or loss of parallel facet overlap ("bowtie" / C5 forward on C6)</div>
+          <div class="bh-think cv"><b>→ C-Spine Instability / Perched Facets</b><span>Trace Anterior vertebral · Posterior vertebral · Spinolaminar lines down to C7–T1 → rigid collar + urgent CT/spine!</span></div>
+          <div class="bh-trap">⚠️ Trap: Never clear a lateral C-spine film that stops at C6 — shoulders hide C7–T1 injuries!</div>
+        </div>
+      </div>
+
+      <div class="bh-card bh-has-alt" data-grp="rad" data-l1="Clean" data-l2="Annotated">
+        <div class="bh-pic"><img src="./assets/ea0505ca503b.webp" class="bh-main" data-img="x_dens" alt="Lateral upper cervical spine showing dens fracture" loading="lazy" decoding="async"><img src="./assets/85f8f293b355.webp" class="bh-alt" data-img="x_densa" alt="Annotated dens fracture" loading="lazy" decoding="async"><span class="bh-cat">Radiology · C2</span><button type="button" class="bh-tog" aria-pressed="false">Clean ↔ Annotated</button><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> A lucency across the base of the odontoid peg on lateral or open-mouth odontoid view</div>
+          <div class="bh-think cv"><b>→ Type II Dens (Odontoid) Fracture</b><span>Classic in elderly low-energy falls &amp; high-energy MVC · watershed blood supply = HIGH non-union &amp; unstable!</span></div>
+          <div class="bh-trap">⚠️ Trap: Mach effect (shadow of C1 arch or incisors) can mimic a dens fx → confirm on CT C-spine!</div>
+        </div>
+      </div>
+
+      <div class="bh-card bh-has-alt" data-grp="rad" data-l1="Jefferson (C1)" data-l2="Hangman (C2)">
+        <div class="bh-pic"><img src="./assets/ee4ff34743dc.webp" class="bh-main" data-img="x_mjeff" alt="Jefferson burst fracture of C1 ring" loading="lazy" decoding="async"><img src="./assets/acfd0c265f00.webp" class="bh-alt" data-img="x_mhang" alt="Hangman bilateral C2 pars fracture" loading="lazy" decoding="async"><span class="bh-cat">Radiology · C1/C2</span><button type="button" class="bh-tog" aria-pressed="false">Jefferson ↔ Hangman</button><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Axial load shattering the C1 ring outward OR hyperextension cracking bilateral C2 pars</div>
+          <div class="bh-think cv"><b>→ Jefferson (C1 Burst) vs Hangman (C2 Pars)</b><span>Jefferson = diving/axial load (lateral mass overhang on open-mouth) · Hangman = hyperextension/MVC (bilat C2 pars)</span></div>
+          <div class="bh-trap">⚠️ Trap: Often neurologically INTACT initially (canal widens outward) — still unstable, immobilize!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="rad">
+        <div class="bh-pic"><img src="./assets/8b4c5a6062d6.webp" class="bh-main" data-img="x_collar" alt="Oblique lumbar film with Scotty dog collar sign" loading="lazy" decoding="async"><span class="bh-cat">Radiology · Lumbar</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> A dark "collar" across the neck of the Scotty dog on an oblique lumbar X-ray</div>
+          <div class="bh-think cv"><b>→ Spondylolysis (Pars Interarticularis Stress Fx)</b><span>Teen gymnast / football lineman with extension-worse low back pain · bilateral pars break → forward slip (spondylolisthesis)</span></div>
+          <div class="bh-trap">⚠️ Trap: Spondylolysis = pars defect WITHOUT slip; Spondylolisthesis = vertebral body slips anteriorly!</div>
+        </div>
+      </div>
+
+      <div class="bh-card bh-has-alt" data-grp="rad" data-l1="Sail Sign (Abn)" data-l2="Normal Elbow">
+        <div class="bh-pic"><img src="./assets/575d8eb98143.webp" class="bh-main" data-img="x_fpa" alt="Lateral elbow with elevated anterior and posterior fat pads" loading="lazy" decoding="async"><img src="./assets/46d2a550fba3.jpg" class="bh-alt" data-img="x_fpn" alt="Normal lateral elbow without posterior fat pad" loading="lazy" decoding="async"><span class="bh-cat">Radiology · Elbow</span><button type="button" class="bh-tog" aria-pressed="false">Sail Sign ↔ Normal</button><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> A dark triangular lucency behind the distal humerus (+ billowing anterior "sail sign")</div>
+          <div class="bh-think cv"><b>→ Joint Effusion = Occult Elbow Fracture!</b><span>Treat as occult <b>radial head fx</b> (adult) or <b>supracondylar fx</b> (child) even if cortex looks normal → splint &amp; f/u</span></div>
+          <div class="bh-trap">⚠️ Trap: A small anterior fat pad can be normal; ANY visible posterior fat pad is ALWAYS abnormal!</div>
+        </div>
+      </div>
+
+      <div class="bh-card bh-has-alt" data-grp="rad" data-l1="Clean" data-l2="Annotated">
+        <div class="bh-pic"><img src="./assets/fabe1d0535fc.webp" class="bh-main" data-img="x_ahl" alt="Lateral pediatric elbow for anterior humeral line" loading="lazy" decoding="async"><img src="./assets/4229399e0886.webp" class="bh-alt" data-img="x_ahla" alt="Annotated anterior humeral line missing capitellum" loading="lazy" decoding="async"><span class="bh-cat">Radiology · Peds Elbow</span><button type="button" class="bh-tog" aria-pressed="false">Clean ↔ Annotated</button><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> A line down the anterior humeral cortex passing ANTERIOR to the middle third of the capitellum</div>
+          <div class="bh-think cv"><b>→ Displaced Supracondylar Humerus Fracture</b><span>Most common pediatric elbow fx · check <b>brachial artery</b> + <b>AIN</b> ("OK" sign) + median/radial/ulnar nerves!</span></div>
+          <div class="bh-trap">⚠️ Trap: Also check radiocapitellar line (radius shaft MUST point straight at capitellum on every view → Monteggia)!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="rad">
+        <div class="bh-pic"><img src="./assets/9f6bc7bfdefc.webp" class="bh-main" data-img="x_shdis" alt="Scapular Y view of shoulder dislocation" loading="lazy" decoding="async"><span class="bh-cat">Radiology · Shoulder</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Humeral head sitting OFF the center of the scapular "Y" (anterior under coracoid or posterior under acromion)</div>
+          <div class="bh-think cv"><b>→ Shoulder Dislocation (<b class="val">95%</b> Anterior · <b class="val">5%</b> Posterior)</b><span>Check <b>axillary nerve</b> BEFORE &amp; AFTER reduction · Anterior = abducted/ER · Posterior = seizure/shock ("lightbulb sign")</span></div>
+          <div class="bh-trap">⚠️ Trap: Standard AP view misses posterior dislocation — ALWAYS get an axillary or scapular Y-view!</div>
+        </div>
+      </div>
+
+      <div class="bh-card bh-has-alt" data-grp="rad" data-l1="Clean" data-l2="Annotated">
+        <div class="bh-pic"><img src="./assets/eca6c3f22175.webp" class="bh-main" data-img="x_shent" alt="AP pelvis radiograph" loading="lazy" decoding="async"><img src="./assets/f4daaded017a.webp" class="bh-alt" data-img="x_shenta" alt="Annotated Shenton line on AP pelvis" loading="lazy" decoding="async"><span class="bh-cat">Radiology · Hip</span><button type="button" class="bh-tog" aria-pressed="false">Clean ↔ Annotated</button><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> A break in the smooth curved arc from the medial femoral neck into the superior obturator foramen</div>
+          <div class="bh-think cv"><b>→ Broken Shenton's Line (Hip Fx · Dislocation · DDH)</b><span>Elderly fall → short, externally rotated, abducted leg = hip fracture (Garden III–IV = high AVN → arthroplasty)</span></div>
+          <div class="bh-trap">⚠️ Trap: Normal AP hip XR in an elderly patient who still can't walk → get MRI/CT for occult femoral neck fx!</div>
+        </div>
+      </div>
+
+      <div class="bh-card bh-has-alt" data-grp="rad" data-l1="Clean" data-l2="Annotated">
+        <div class="bh-pic"><img src="./assets/9b0548bd5179.webp" class="bh-main" data-img="x_lipo" alt="Cross-table lateral knee radiograph" loading="lazy" decoding="async"><img src="./assets/d547dd9d9f7e.webp" class="bh-alt" data-img="x_lipoa" alt="Annotated lipohaemarthrosis fat-fluid level" loading="lazy" decoding="async"><span class="bh-cat">Radiology · Knee</span><button type="button" class="bh-tog" aria-pressed="false">Clean ↔ Annotated</button><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> A razor-sharp horizontal dark-over-bright (fat-over-blood) layer in the suprapatellar pouch</div>
+          <div class="bh-think cv"><b>→ Lipohaemarthrosis = Occult Intra-Articular Fracture!</b><span>Marrow fat escaped into the knee joint → think <b>tibial plateau fracture</b> → order <b>CT knee</b> &amp; check compartment/peroneal n.</span></div>
+          <div class="bh-trap">⚠️ Trap: Only visible on a horizontal-beam CROSS-TABLE lateral (not a standard side-lying lateral)!</div>
+        </div>
+      </div>
+
+      <div class="bh-card bh-has-alt" data-grp="rad" data-l1="Klein's Line XR" data-l2="Obligatory ER">
+        <div class="bh-pic"><img src="./assets/3dae65c86fe3.webp" class="bh-main" data-img="p_scfe" alt="SCFE hip radiograph showing epiphysis slipping off femoral neck" loading="lazy" decoding="async"><img src="./assets/bef3d3200b47.webp" class="bh-alt" data-img="p_scfex" alt="Obligatory external rotation on passive hip flexion in SCFE" loading="lazy" decoding="async"><span class="bh-cat">Radiology · Peds Hip</span><button type="button" class="bh-tog" aria-pressed="false">XR ↔ Exam Sign</button><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> "Ice cream slipping off the cone" (Klein's line misses lateral epiphysis) or hip rolls into ER when flexed</div>
+          <div class="bh-think cv"><b>→ SCFE (Slipped Capital Femoral Epiphysis · 8–15 y)</b><span>Obese adolescent with limp/referred knee pain → <b>STRICT NWB immediately + urgent in situ screw pinning!</b></span></div>
+          <div class="bh-trap">⚠️ Trap: NEVER force reduction or allow walking (precipitates AVN) · <b class="val">20–40%</b> bilateral, always check frog-leg lateral!</div>
+        </div>
+      </div>
+
+      
+      <div class="bh-card" data-grp="rheum">
+        <div class="bh-pic"><img src="./assets/91535c53e5d7.webp" class="bh-main" data-img="r1_msu" alt="Needle-shaped negatively birefringent MSU crystals" loading="lazy" decoding="async"><span class="bh-cat">Rheum · Crystal</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Sharp, slender <b>needle-shaped</b> crystals piercing neutrophils, turning yellow parallel to polarizer</div>
+          <div class="bh-think cv"><b>→ Gout (Monosodium Urate · Negatively Birefringent)</b><span>Podagra (1st MTP) · treat flare w/ IA/PO steroid, NSAID, or colchicine · allopurinol once settled (HLA-B*5801)</span></div>
+          <div class="bh-trap">⚠️ Trap: Serum uric acid can be NORMAL during an acute flare — arthrocentesis is the gold standard!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="rheum">
+        <div class="bh-pic"><img src="./assets/66623929477e.webp" class="bh-main" data-img="r1_cpp" alt="Rhomboid positively birefringent CPPD crystal inside neutrophil" loading="lazy" decoding="async"><span class="bh-cat">Rheum · Crystal</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Boxy, stubby <b>rhomboid</b> intracellular crystal turning blue parallel to polarizer</div>
+          <div class="bh-think cv"><b>→ Pseudogout (CPPD · Weakly Positively Birefringent)</b><span>Elderly acute knee/wrist + X-ray <b>chondrocalcinosis</b> · screen hyperPTH, haemochromatosis, hypomagnesaemia</span></div>
+          <div class="bh-trap">⚠️ Trap: Never inject IA steroid until Gram stain &amp; culture exclude septic arthritis!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="rheum">
+        <div class="bh-pic"><img src="./assets/5fc5ae3caedc.webp" class="bh-main" data-img="r2_bamboo" alt="Bamboo spine radiograph in ankylosing spondylitis" loading="lazy" decoding="async"><span class="bh-cat">Rheum · Spine XR</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Vertical bridging syndesmophytes + squared vertebrae fusing the spine into a rigid stalk</div>
+          <div class="bh-think cv"><b>→ Ankylosing Spondylitis ("Bamboo Spine")</b><span>&lt;40 y inflammatory back pain better w/ exercise · ↓Schober · anterior uveitis · 1st-line: Physio + NSAID → TNFi / IL-17i</span></div>
+          <div class="bh-trap">⚠️ Trap: Rigid bamboo spine fractures easily ("chalk-stick fx") from minor falls · csDMARDs do NOT work for axial spine!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="rheum">
+        <div class="bh-pic"><img src="./assets/b5b83156bdd5.webp" class="bh-main" data-img="r2_pencil" alt="Pencil-in-cup DIP deformity in psoriatic arthritis" loading="lazy" decoding="async"><span class="bh-cat">Rheum · Hand/Foot XR</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Tapered whittled phalanx sitting inside a widened cupped DIP base (+ periostitis)</div>
+          <div class="bh-think cv"><b>→ Psoriatic Arthritis ("Pencil-in-Cup" DIP Erosion)</b><span>Asymmetric DIPs + dactylitis ("sausage digit") + nail pits · RF negative (<b class="val">&lt;10%</b>) · Rx: MTX → TNFi / IL-17i / IL-12-23i</span></div>
+          <div class="bh-trap">⚠️ Trap: NEVER give hydroxychloroquine in PsA (flares psoriasis skin!) · RA SPARES the DIPs!</div>
+        </div>
+      </div>
+
+      <div class="bh-card bh-has-alt" data-grp="rheum" data-l1="Gottron" data-l2="Heliotrope">
+        <div class="bh-pic"><img src="./assets/7c4d1174444d.webp" class="bh-main" data-img="r3_gottron" alt="Gottron papules over MCP and PIP knuckles" loading="lazy" decoding="async"><img src="./assets/962e93ca1f79.webp" class="bh-alt" data-img="r3_helio" alt="Heliotrope violaceous eyelids and V-neck rash" loading="lazy" decoding="async"><span class="bh-cat">Rheum · Skin</span><button type="button" class="bh-tog" aria-pressed="false">Gottron ↔ Heliotrope</button><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Raised violaceous papules OVER the MCP/PIP knuckles OR purple eyelids + V-neck shawl rash</div>
+          <div class="bh-think cv"><b>→ Dermatomyositis (Gottron Papules &amp; Heliotrope Rash)</b><span>Symmetric proximal muscle weakness + ↑CK + Jo-1 (ILD) → high-dose steroids + <b>age-appropriate malignancy screen!</b></span></div>
+          <div class="bh-trap">⚠️ Trap: SLE rash sits BETWEEN the knuckles (sparing joints); Gottron sits DIRECTLY ON the knuckles!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="rheum">
+        <div class="bh-pic"><img src="./assets/5a5d86c683e4.webp" class="bh-main" data-img="r3_malar" alt="Malar butterfly rash over cheeks sparing nasolabial folds" loading="lazy" decoding="async"><span class="bh-cat">Rheum · Skin</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Erythematous butterfly rash across nasal bridge &amp; cheeks that strictly SPARES the nasolabial folds</div>
+          <div class="bh-think cv"><b>→ Systemic Lupus Erythematosus (Malar Rash)</b><span>ANA+ → anti-dsDNA, anti-Sm, ↓C3/C4 · check urinalysis (nephritis!) · <b>Hydroxychloroquine for EVERY SLE patient!</b></span></div>
+          <div class="bh-trap">⚠️ Trap: Rosacea &amp; seborrheic dermatitis INVOLVE the nasolabial folds — SLE spares them!</div>
+        </div>
+      </div>
+
+      <div class="bh-card" data-grp="rheum">
+        <div class="bh-pic"><img src="./assets/7198f6b3f798.webp" class="bh-main" data-img="r4_bull" alt="Fundus showing bull's eye maculopathy from hydroxychloroquine" loading="lazy" decoding="async"><span class="bh-cat">Rheum · Drug Harm</span><span class="bh-zm" aria-hidden="true">⤢</span></div>
+        <div class="bh-body">
+          <div class="bh-see"><b>If you see…</b> Concentric depigmented target ring surrounding the macula on funduscopy</div>
+          <div class="bh-think cv"><b>→ Bull's-Eye Maculopathy (Hydroxychloroquine Toxicity)</b><span>Rare (~1/5,000) irreversible retinal harm · NO routine blood tests needed for HCQ — <b>baseline + yearly ophthalmology eye exam!</b></span></div>
+          <div class="bh-trap">⚠️ Trap: Dose by IDEAL body weight (≤5–6.5 mg/kg/d) to prevent retinal accumulation!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="shsrc">All 41 image keys reused directly from embedded <code>mi-*</code> plates (0 KB added). Tap any plate to inspect full-size.</p>
+</article>
+<script type="text/plain" id="mi-cad_lld_ankle_lat_lig">./assets/df37d60468d4.webp</script><script type="text/plain" id="mi-cad_lld_ankle_xsec">./assets/1f097c324f50.webp</script><script type="text/plain" id="mi-cad_lld_knee_acl">./assets/fa7f47794756.webp</script><script type="text/plain" id="mi-cad_lld_knee_plateau">./assets/378c84277983.webp</script><script type="text/plain" id="mi-cad_lld_leg_xsec">./assets/3da79a9d4bc8.webp</script><script type="text/plain" id="mi-cad_llp_ftri">./assets/2215b8871f6a.webp</script><script type="text/plain" id="mi-cad_llp_glut_deep">./assets/28381a7608d8.webp</script><script type="text/plain" id="mi-cad_sp_atlas_axis">./assets/2fceca1494ba.webp</script><script type="text/plain" id="mi-cad_sp_cauda">./assets/255439ca14a7.webp</script><script type="text/plain" id="mi-cad_uld_guyon">./assets/042c560d269f.webp</script><script type="text/plain" id="mi-cad_uld_snuffbox_deep">./assets/15e278c922e1.webp</script><script type="text/plain" id="mi-cad_uld_tunnel_xsec">./assets/e6ffdb86133a.webp</script><script type="text/plain" id="mi-cad_ulp_plexus">./assets/2f91d122211b.webp</script><script type="text/plain" id="mi-cad_ulp_quadspace">./assets/11e1631018a9.webp</script><script type="text/plain" id="mi-cad_ulp_radgroove">./assets/93d6a2157be2.webp</script><script type="text/plain" id="mi-p_scfe">./assets/3dae65c86fe3.webp</script><script type="text/plain" id="mi-p_scfex">./assets/bef3d3200b47.webp</script><script type="text/plain" id="mi-r1_cpp">./assets/66623929477e.webp</script><script type="text/plain" id="mi-r1_msu">./assets/91535c53e5d7.webp</script><script type="text/plain" id="mi-r2_bamboo">./assets/5fc5ae3caedc.webp</script><script type="text/plain" id="mi-r2_pencil">./assets/b5b83156bdd5.webp</script><script type="text/plain" id="mi-r3_gottron">./assets/7c4d1174444d.webp</script><script type="text/plain" id="mi-r3_helio">./assets/962e93ca1f79.webp</script><script type="text/plain" id="mi-r3_malar">./assets/5a5d86c683e4.webp</script><script type="text/plain" id="mi-r4_bull">./assets/7198f6b3f798.webp</script><script type="text/plain" id="mi-x_ahl">./assets/fabe1d0535fc.webp</script><script type="text/plain" id="mi-x_ahla">./assets/4229399e0886.webp</script><script type="text/plain" id="mi-x_clines">./assets/5109ec69443a.webp</script><script type="text/plain" id="mi-x_collar">./assets/8b4c5a6062d6.webp</script><script type="text/plain" id="mi-x_dens">./assets/ea0505ca503b.webp</script><script type="text/plain" id="mi-x_densa">./assets/85f8f293b355.webp</script><script type="text/plain" id="mi-x_fpa">./assets/575d8eb98143.webp</script><script type="text/plain" id="mi-x_fpn">./assets/46d2a550fba3.jpg</script><script type="text/plain" id="mi-x_lipo">./assets/9b0548bd5179.webp</script><script type="text/plain" id="mi-x_lipoa">./assets/d547dd9d9f7e.webp</script><script type="text/plain" id="mi-x_mhang">./assets/acfd0c265f00.webp</script><script type="text/plain" id="mi-x_mjeff">./assets/ee4ff34743dc.webp</script><script type="text/plain" id="mi-x_perch">./assets/ced1bf4db37a.webp</script><script type="text/plain" id="mi-x_shdis">./assets/9f6bc7bfdefc.webp</script><script type="text/plain" id="mi-x_shent">./assets/eca6c3f22175.webp</script><script type="text/plain" id="mi-x_shenta">./assets/f4daaded017a.webp</script>
+<script src="./assets/msk-bundle.js" defer></script>
+<script src="./xfrag.js" defer></script>
+</body>
+</html>

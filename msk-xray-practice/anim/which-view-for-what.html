@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Which view for what</title>
+<link rel="stylesheet" href="./common.css">
+</head>
+<body class="xfrag">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><linearGradient id="g-bone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf8f1"/><stop offset="1" stop-color="#ece5d6"/></linearGradient><linearGradient id="g-disc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbfa"/><stop offset="1" stop-color="#d9ecea"/></linearGradient><linearGradient id="g-soft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8fb"/><stop offset="1" stop-color="#e7eaf0"/></linearGradient><linearGradient id="g-cord" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3ead0"/><stop offset=".5" stop-color="#fbf5e3"/><stop offset="1" stop-color="#eee3c4"/></linearGradient><symbol id="i-xray" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 6.5v11M8.5 9h7M8 12h8M8.5 15h7"/></symbol><symbol id="i-mri" viewBox="0 0 24 24"><circle cx="12" cy="10" r="7.5"/><circle cx="12" cy="10" r="3"/><path d="M2.5 20.5h19M6.5 20.5V17M17.5 20.5V17"/></symbol><symbol id="i-ct" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="5"/></symbol><symbol id="i-blood" viewBox="0 0 24 24"><path d="M12 3.5c3.4 4.3 5.6 7.1 5.6 10.1a5.6 5.6 0 0 1-11.2 0c0-3 2.2-5.8 5.6-10.1z"/></symbol><symbol id="i-needle" viewBox="0 0 24 24"><path d="M17 3l4 4M19 5l-3 3M12.5 5.5l6 6M14 7l-8.5 8.5V19h3.5L17.5 10.5M6 18l-3 3M9.5 11.5l1.8 1.8"/></symbol><symbol id="i-pill" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/></symbol><symbol id="i-knife" viewBox="0 0 24 24"><path d="M3.5 20.5l6-6M9.5 14.5l2.3 2.3c4.2-2 7.5-6.5 8.7-13.3-6.8 1.2-11.3 4.5-13.3 8.7z"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.300" r="1.900"/><path d="M12.5 8.5l-2.3 5 3.3 2.5V21M10.2 13.5L7.5 20.5M12.5 8.5L9 10.5v3M13 9l2.2 2.8h3.3"/></symbol><symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-6.5V15"/><circle cx="7.200" cy="11.300" r="1.800"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.5 2"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol><symbol id="i-nerve" viewBox="0 0 24 24"><path d="M13.5 3L6 13.5h5L9.5 21 18 10h-5z"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.800"/></symbol><symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 4.5h16v11.5H10.5L6 20v-4H4z"/></symbol><symbol id="i-team" viewBox="0 0 24 24"><circle cx="8.500" cy="8" r="3"/><circle cx="16.800" cy="9" r="2.400"/><path d="M2.5 19c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M15 14c3.3-.6 5.8 1.2 6.5 4.5"/></symbol><symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M6 6l12 12"/></symbol><symbol id="i-micro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"/></symbol><symbol id="i-bone" viewBox="0 0 24 24"><path d="M8.2 15.8l7.6-7.6a2.5 2.5 0 1 1 3.2-3.2 2.5 2.5 0 1 1-.2 4.4l-7.6 7.6a2.5 2.5 0 1 1-3.2 3.2 2.5 2.5 0 1 1 .2-4.4z"/></symbol><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol></defs></svg>
+<article class="sheet hy-sup" id="xtab" data-cat="ref" data-region="Radiology" style="--rc:#2b3445" data-obj-mode="single" data-obj-ids="o4-2-2" data-hy="0" data-hyt="support">
+  <header><h1><span class="kind c">Clinical</span><small class="cat-pill">Reference</small>Which view for what</h1><div class="objective">Objective: line up the standard views of each region and what each is best for</div><a class="tobj" href="#ou4" data-sec="xtab" aria-label="Jump to the objectives this section answers" data-tipui data-tip="<b>Objectives</b> · jump to the course objectives this section answers"></a></header>
+  <div class="hy-bar"><span class="hy-bg" aria-hidden="true"></span><span class="hy-btt"><b>Which view</b><small>Region × view recap; each view&#x27;s point is tagged in its own section</small></span><span class="hy-tos" aria-label="Ties to"><a class="hy-to" href="#xfrac" data-hyid="xfrac-1"><i aria-hidden="true"></i>Step 3 · the pattern<small>Describe a fracture</small></a><a class="hy-to" href="#xaxial" data-hyid="xaxial-1"><i aria-hidden="true"></i>Cervical, after trauma<small>Spine findings</small></a></span><button type="button" class="hy-bo" aria-label="Open this supporting section">Open<i aria-hidden="true"></i></button></div>
+  <div class="hy-brib"><span class="hy-bg" aria-hidden="true"></span><span>supporting</span><button type="button" class="hy-bc">Fold</button></div>
+  <div data-cover data-hyb="0" data-hyrel="xfrac-1" data-hyl="Region × view">
+  <div class="barrow"><h2 style="margin:0">Region × view · tap a column to isolate it</h2><button type="button" data-act="cover">Test me: hide the answers</button></div>
+  <div class="tw"><table class="mx xv">
+    <thead><tr><th></th><th>AP</th><th>Lateral</th><th>Oblique</th><th>Special</th></tr></thead>
+    <tbody>
+      <tr><th>C-spine</th><td>spinous processes in line · facets · cervical rib</td><td><mark>most information</mark>: 4 lines · ADI · prevertebral soft tissue · airway</td><td>R + L: neural foramina <span class="to">· not in trauma</span></td><td><b>Open-mouth</b>: C1–C2 alignment, dens<br><span class="lo"><b>Flexion-extension</b>: suspected instability only</span></td></tr>
+      <tr><th>T-spine</th><td>count by ribs · alignment</td><td>kyphosis · body height · endplates</td><td class="none">–</td><td><b>Swimmer's</b>: <mark>upper thoracic spine</mark></td></tr>
+      <tr><th>L-spine</th><td>count from the 12th rib · pedicles</td><td>curves · <span class="ctx-t" data-ctx="ctx-spondylolisthesis">slip</span> · body height</td><td><mark class="ix"><span class="ctx-t" data-ctx="ctx-spondylolysis">Scotty dog</span></mark>: pars defect</td><td><b>Sacral AP</b>: sacrum, SIJs (beam lower)</td></tr>
+      <tr><th>Shoulder</th><td>anatomical and surgical neck · proximal humerus fractures</td><td class="none">–</td><td class="none">–</td><td><b>Y</b>: <mark class="ix">head on glenoid</mark>, dislocation direction<br><b>Axillary</b>: AC joint, os acromiale, front-back orientation<br><span class="to"><b>Grashey</b>: standard series, not detailed</span></td></tr>
+      <tr><th>Elbow</th><td>capitellum vs trochlea</td><td><mark class="ix"><span class="ctx-t" data-ctx="ctx-post-fatpad">fat pads</span></mark> · anterior humeral line · alignment</td><td class="none">–</td><td class="none">–</td></tr>
+      <tr><th>Wrist</th><td>carpal bones · <mark class="ix">Gilula arcs</mark> · fractures</td><td>Lister's tubercle · dorsal-palmar position</td><td class="none">–</td><td><b>Scaphoid views</b>: ulnar deviation, clenched fist</td></tr>
+      <tr><th>Hip</th><td><b>AP hip</b>: head, neck, trochanters, acetabular lines<br><b>AP pelvis</b>: both hips, pelvic and obturator rings, <mark class="ix"><span class="ctx-t" data-ctx="ctx-shenton">Shenton's line</span></mark></td><td><b>Cross-table</b>: neck in profile, columns</td><td class="none">–</td><td><b>Frog-leg</b>: child, femoral head epiphysis</td></tr>
+      <tr><th>Knee</th><td>± weight-bearing: compartments · plateaus · lateral alignment <b class="val">within 5 mm</b></td><td>patella · Blumensaat's line · <mark class="ix">effusion, <span class="ctx-t" data-ctx="ctx-lipohaem">fat-fluid level</span></mark></td><td>subtle fracture line</td><td><b>Skyline</b>: patellofemoral joint</td></tr>
+      <tr><th>Ankle</th><td>AP and mortise: <mark>mortise</mark> · joint space · distal tibiofibular joint</td><td>talus · calcaneus · subtalar joint · Achilles · Kager's fat pad</td><td class="none">–</td><td><b>Weight-bearing</b>: mortise under stress</td></tr>
+    </tbody>
+  </table></div>
+  </div>
+  <h2 class="big">When the plain film is not enough</h2>
+  <div data-cover data-cvk="xtab-ctmri">
+  <div class="barrow cvb" style="max-width:760px"><span></span><button type="button" data-act="cover">Test me: hide the answers</button></div>
+  <table class="mx" style="max-width:760px" data-hyb="0" data-hyrel="xaxial-1" data-hyl="CT or MRI">
+    <thead><tr><th></th><th>CT</th><th>MRI</th></tr></thead>
+    <tbody>
+      <tr><th>C-spine trauma, collar on</th><td><i class="dot ix"></i></td><td></td></tr>
+      <tr><th>Facet dislocation</th><td></td><td><i class="dot red"></i></td></tr>
+      <tr><th>Ligament injury</th><td></td><td><i class="dot ix"></i></td></tr>
+      <tr><th>Sacroiliitis: marrow oedema</th><td></td><td><i class="dot ix"></i></td></tr>
+      <tr><th>Aneurysmal bone cyst</th><td></td><td><i class="dot ix"></i></td></tr>
+      <tr><th>Soft tissue mass: lipoma <small>slide: CT or MRI</small></th><td><i class="dot half ix"></i></td><td><i class="dot ix"></i></td></tr>
+    </tbody>
+  </table>
+  </div>
+</article>
+
+<script src="./assets/msk-bundle.js" defer></script>
+<script src="./xfrag.js" defer></script>
+</body>
+</html>
