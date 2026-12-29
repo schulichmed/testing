@@ -48,8 +48,16 @@ input[type=range]{flex:1 1 120px;height:44px;margin:0;accent-color:var(--pur)}
 #case{background:var(--panel);border-radius:6px;padding:14px 16px;margin-top:14px}
 #case h3{margin:0;font-size:16px}#case p{margin:4px 0 0;font-size:15px}
 #how{margin:4px 0 12px;font-size:16px;line-height:1.45;max-width:52ch}
+#mode{grid-column:1/-1;width:100%;max-width:340px;margin:0}
+[data-mode=action] .tabs{grid-template-columns:repeat(8,minmax(0,1fr))}
+[data-mode=action] #secs{flex-wrap:wrap}[data-mode=action] #secs button{flex:1 1 30%}
+#alt{margin:0 0 12px;padding-left:10px;border-left:3px solid var(--pur);font-size:15px;color:var(--soft)}
+#case .pt{margin-top:8px}#case .pt span{color:var(--soft)}#case .pt th{width:42%;color:var(--ink)}
+@media(max-width:900px){[data-mode=action] .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){[data-mode=action] .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}[data-mode=action] .tabs button:last-child{grid-column:auto}}
 </style></head><body><main>
 <h1 class="sr">Muscles in motion</h1>
+<div class="seg" id="mode" role="group" aria-label="Group muscles"></div>
 <div class="tabs" id="groups" role="group" aria-label="Region"></div>
 <div>
 <div id="stage"><svg id="svg" viewBox="0 0 520 440" role="img"></svg></div>
@@ -59,7 +67,7 @@ input[type=range]{flex:1 1 120px;height:44px;margin:0;accent-color:var(--pur)}
 <div>
 <div class="seg" id="secs" role="group" aria-label="Compartment"></div>
 <div class="list" id="list" role="group" aria-label="Muscle"></div>
-<div id="say"><div aria-live="polite"><h2 id="why"></h2><p id="how"></p></div><ul id="key"></ul><table class="pt"><tbody id="facts"></tbody></table><div id="case"></div></div>
+<div id="say"><div aria-live="polite"><h2 id="why"></h2><p id="how"></p><p id="alt" hidden></p></div><ul id="key"></ul><table class="pt"><tbody id="facts"></tbody></table><div id="case"></div></div>
 </div>
 </main>
 <script>
@@ -444,6 +452,51 @@ const S={
 ['Sole','Lateral plantar nerve (from the tibial nerve)','',['Quadratus']]]};
 for(const g in S){const all=D[g],out=[];for(const s of S[g])for(const n of s[3]){for(const it of all)if(it[0].startsWith(n)&&!out.includes(it)){it.sec=s;out.push(it)}}if(out.length!=all.length)console.error('unsorted muscle in '+g);D[g]=out}
 const C=['#a8262d','#b8661a','#2f7d72','#b0457a','#54752a','#7b4e2b'];
+// ---- the same entries grouped by movement: [action, cue, members]; * = the animation shows another of that muscle's jobs
+const BY={"Shoulder blade and spine":[["Shoulder blade up","Think of a shrug.","Trapezius,Levator scapulae"],
+["Shoulder blade back","Think of squeezing your shoulder blades together.","Rhomboid,Trapezius*"],
+["Shoulder blade forward","Think of reaching forward to punch.","Serratus,Pectoralis minor"],
+["Shoulder blade down","The opposite of a shrug.","Pectoralis minor,Trapezius*"],
+["Back extension","Think of leaning back to see the stars.","Erector"]],
+"Shoulder":[["Flexion","Think of swinging your arm forward to bowl.","Coracobrachialis,Deltoid*,Pectoralis major*"],
+["Extension","Think of pulling your arm back, or reaching to scratch your lower back.","Latissimus*,Teres major*,Deltoid*"],
+["Abduction","Think of lifting your arm out into a “T”. Supraspinatus starts it, then deltoid takes over.","Supraspinatus,Deltoid"],
+["Adduction","Think of pulling your arm down to your side, or hugging.","Latissimus,Teres major,Pectoralis major,Coracobrachialis*"],
+["Internal rotation","Think of the belly press. Subscapularis is the only rotator cuff muscle here.","Subscapularis,Pectoralis major*,Latissimus*,Teres major*"],
+["External rotation","Think of hitchhiking.","Infraspinatus"]],
+"Elbow and forearm":[["Elbow flexion","Think of bringing food or a drink to your mouth. Brachioradialis is the odd one out, because it is in the posterior compartment.","Biceps brachii,Brachialis,Brachioradialis"],
+["Elbow extension","Think of pushing a door open.","Triceps"],
+["Supination","Think of driving in a screw. The palm turns up, as if to hold soup.","Biceps brachii: the,Supinator"],
+["Pronation","Think of pouring from a jug. The palm turns down.","Pronator"]],
+"Wrist and fingers":[["Wrist flexion","Think of dribbling a basketball.","Flexor carpi,Flexor digitorum superficialis*"],
+["Wrist extension","Think of revving a motorbike.","Extensor carpi"],
+["Finger flexion","Think of gripping. Profundus bends the tips, superficialis the middle joints, and the lumbricals the knuckles.","Flexor digitorum superficialis,Flexor digitorum profundus,Lumbricals,Flexor digiti minimi"],
+["Finger extension","Think of letting go of an apple.","Extensor digitorum,Lumbricals"],
+["Fingers apart","Think of stretching a rubber band. Dorsal ABduct.","Dorsal,Abductor digiti minimi"],
+["Fingers together","Think of holding paper between your fingers. Palmar ADduct.","Palmar"]],
+"Thumb":[["Flexion","Think of texting. Longus bends the tip, brevis the knuckle.","Flexor pollicis longus,Flexor pollicis brevis"],
+["Extension","Think of a thumbs up.","Extensor pollicis"],
+["Abduction","Think of opening your hand to grab a bottle.","Abductor pollicis"],
+["Adduction","Think of pinching a key.","Adductor pollicis"],
+["Opposition","Think of cupping water, with the thumb and little finger sides coming together.","Opponens pollicis,Opponens digiti minimi"]],
+"Hip":[["Flexion","Think of climbing stairs, or the follow-through of a kick.","Iliopsoas,Rectus,Sartorius,Tensor*,Pectineus*"],
+["Extension","Think of the wind-up of a kick. For adductor magnus, only its hamstring part does this.","Gluteus maximus,Hamstrings,Adductor longus*"],
+["Abduction","Think of stepping sideways out of a car.","Gluteus medius,Tensor,Sartorius"],
+["Adduction","Think of squeezing a horse as you ride.","Adductor longus,Pectineus,Gracilis"],
+["External rotation","Think of turning your feet out in ballet.","Deep,Gluteus maximus*,Sartorius"],
+["Internal rotation","Think of turning your toes in.","Tensor*,Gluteus medius*"]],
+"Knee":[["Extension","Think of the snap of a kick. Rectus femoris is the only one that also flexes the hip.","Vastus,Rectus"],
+["Flexion","Think of kicking your heel to your butt.","Hamstrings,Short head,Sartorius,Gracilis*,Gastrocnemius*,Popliteus"]],
+"Ankle and foot":[["Dorsiflexion","Think of walking on your heels.","Tibialis anterior,Extensor hallucis*,Extensor digitorum longus*"],
+["Plantarflexion","Think of ballet, or standing in high heels. Gastrocnemius and soleus do most of the work.","Gastrocnemius,Soleus,Plantaris,Flexor hallucis,Tibialis posterior*,Flexor digitorum longus*,Fibularis*"],
+["Inversion","Think of turning your soles to face each other. Both tibialis muscles do it.","Tibialis posterior,Tibialis anterior*"],
+["Eversion","Think of tipping your sole outward on a rock.","Fibularis"],
+["Toe extension","Think of lifting your toes over a toy brick.","Extensor hallucis,Extensor digitorum longus"],
+["Toe flexion","Think of gripping sand with your toes.","Flexor hallucis,Flexor digitorum longus,Quadratus"]]};
+const ALL=Object.values(D).flat(),D2={},S2={};
+for(const g in BY){S2[g]=BY[g];D2[g]=BY[g].flatMap(s=>s[2].split(',').map(n=>{const alt=n.endsWith('*'),k=alt?n.slice(0,-1):n,o=ALL.find(x=>x[0]==k)||ALL.find(x=>x[0].startsWith(k));if(!o)console.error('unknown muscle '+n);const c=o.slice();c.home=o.sec;c.sec=s;c.alt=alt;return c}))}
+{const seen=new Set(Object.values(D2).flat().map(x=>x[0]));for(const x of ALL)if(!seen.has(x[0]))console.error('no action group for '+x[0])}
+const VIEWS={compartment:{D,S},action:{D:D2,S:S2}};let mode='compartment',cur=VIEWS.compartment;
 let grp=Object.keys(D)[0],ix=0,T=0,ph=0,last=0,ref=[],playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pt=(fr,s)=>{const[a,x,y]=s.split(' ');return fr[a](+x,+y)};
 const each=(it,fn)=>it[8].forEach(([,bs],c)=>bs.forEach((b,j)=>fn(b,c,j)));
@@ -464,7 +517,7 @@ function render(it,t,refs,trail){
  const pk=PK.find(k=>it[0].startsWith(k)),[u,v]=pk?P[pk](t,fr,p,flip):['',''];
  return{h:`<g${flip?' transform="translate(520 0) scale(-1 1)"':''}>${paint(u+g+v)}${trail||''}${m}${dots}</g>`,lens,mid:mid.map(a=>flip?[520-a[0],a[1]]:a),vb:p.vb||(it[1]=='back'?(x=>p.front?`${520-x} -26 ${x-76} 580`:`78 -26 ${x-78} 580`)(backR(it)):{arm:'60 -32 500 520',trunk:'70 -115 400 560',kick:'0 0 520 450',hip:'0 0 520 460',hand:'70 66 380 374',wrist:'0 60 480 330',turn:'80 0 360 510',heel:'0 0 440 440'}[it[1]])}}
 const backR=it=>it.xr=it.xr||({Rho:690,Inf:680}[it[0].slice(0,3)]||Math.max(440,...[0,.25,.5,.75,1].map(t=>V.back(it[7](t)).fr.t(0,0)[0]+62)))
-const item=()=>D[grp][ix];
+const item=()=>cur.D[grp][ix];
 let trail='',LB=[];
 const wrap2=n=>{const o=[''];for(const w of n.split(' '))(o[o.length-1]+w).length>19&&o[o.length-1]?o.push(w+' '):o[o.length-1]+=w+' ';return o.map(x=>x.trim())};
 const small=()=>innerWidth<=560;
@@ -489,17 +542,20 @@ const btn=(txt,on,fn)=>{const b=document.createElement('button');b.type='button'
 function pick(i){ix=i;const it=item(),f=it[7](0),s=it.sec,foc=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#list,#secs');ph=0;T=0;ref=render(it,.5).lens;trail=trailOf(it);layout();
  const view=VN[it[1]]||(it[1]=='hand'?(f.front?'Palm of the right hand':'Back of the right hand'):(f.front?'Front view, right side of the body':'Back view, right side of the body'));
  $('svg').setAttribute('aria-label',`${view}. ${it[0]}: ${it[2]}`);$('hint').textContent=`${view} · schematic. Drag sideways on the figure to move it.`;
- $('secs').replaceChildren(...S[grp].map(x=>btn(x[0],x==s,()=>pick(D[grp].findIndex(y=>y.sec==x)))));$('secs').hidden=false;
- $('list').replaceChildren(...D[grp].map((x,j)=>[x,j]).filter(x=>x[0].sec==s).map(([x,j])=>btn(short(x[0]),j==i,()=>pick(j))));
+ $('secs').replaceChildren(...cur.S[grp].map(x=>btn(x[0],x==s,()=>pick(cur.D[grp].findIndex(y=>y.sec==x)))));$('secs').hidden=false;
+ $('list').replaceChildren(...cur.D[grp].map((x,j)=>[x,j]).filter(x=>x[0].sec==s).map(([x,j])=>btn(short(x[0]),j==i,()=>pick(j))));
  if(foc){const b=$(foc.id).querySelector('[aria-pressed=true]');b&&b.focus({preventScroll:true})}
  {const a=ACT[Object.keys(ACT).filter(k=>it[0].startsWith(k)).sort((x,y)=>y.length-x.length)[0]];$('why').textContent=a[0];$('how').textContent=a[1]}
  $('key').innerHTML=it[8].map((x,c)=>`<li style="color:${C[c]}"><i><b style="background:${C[c]}"></b></i>${x[0]}</li>`).join('');
  $('facts').innerHTML=[['Action',it[3]],['Nerve',it[5]],['Attachments',it[4]],['Remember',it[6]]].map(x=>`<tr><th scope="row">${x[0]}</th><td>${x[1]}</td></tr>`).join('');
- $('case').hidden=!s[1];$('case').innerHTML=s[1]?`<h3>${s[0]} group nerve: ${s[1]}</h3>${s[2]?`<p>${s[2]}</p>`:''}`:'';
+ if(mode=='action'){$('case').hidden=false;$('case').innerHTML=`<h3>${['Shoulder','Thumb','Hip','Knee'].includes(grp)?grp+' '+s[0].toLowerCase():s[0]}</h3><p>${s[1]}</p><table class="pt"><tbody>${cur.D[grp].filter(x=>x.sec==s).map(x=>`<tr><th scope="row">${short(x[0]).replace(/: .*/,'')}</th><td>${x.home[0]}<br><span>${x[5].startsWith('Not needed')?'Nerve not needed for PoM 2':x[5]}</span></td></tr>`).join('')}</tbody></table>`;$('alt').hidden=!it.alt;$('alt').textContent='This muscle does more than one job. The animation shows a different one.'}
+ else{$('alt').hidden=true;$('case').hidden=!s[1];$('case').innerHTML=s[1]?`<h3>${s[0]} group nerve: ${s[1]}</h3>${s[2]?`<p>${s[2]}</p>`:''}`:''}
  draw()}
 function group(k,i=0){grp=k;[...$('groups').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==k));pick(i)}
-for(const k in D){const b=document.createElement('button');b.textContent=k;b.onclick=()=>group(k);$('groups').append(b)}
-function go(d){const n=ix+d,K=Object.keys(D),g=K.indexOf(grp);if(n>=0&&n<D[grp].length)return pick(n);const k=K[(g+d+K.length)%K.length];group(k,d>0?0:D[k].length-1)}
+function setMode(m){const name=item()[0];mode=m;cur=VIEWS[m];$('mode').replaceChildren(...[['compartment','By compartment'],['action','By action']].map(([v,x])=>btn(x,v==m,()=>{if(v!=mode){setMode(v);$('mode').querySelector('[aria-pressed=true]').focus()}})));
+ $('groups').replaceChildren(...Object.keys(cur.D).map(k=>btn(k,false,()=>group(k))));$('groups').setAttribute('aria-label',m=='action'?'Joint':'Region');$('secs').setAttribute('aria-label',m=='action'?'Movement':'Compartment');document.body.dataset.mode=m;
+ let to=null;for(const k in cur.D)cur.D[k].forEach((x,i)=>{if(x[0]==name&&(!to||(to.alt&&!x.alt)))to={k,i,alt:x.alt}});group(to.k,to.i)}
+function go(d){const n=ix+d,K=Object.keys(cur.D),g=K.indexOf(grp);if(n>=0&&n<cur.D[grp].length)return pick(n);const k=K[(g+d+K.length)%K.length];group(k,d>0?0:cur.D[k].length-1)}
 $('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
 const lab=()=>$('play').textContent=playing?'Pause':'Play';
 $('play').onclick=()=>{playing=!playing;if(playing)ph=Math.acos(1-2*T);lab()};
@@ -511,5 +567,5 @@ stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,t:T};playing=false;la
 stage.addEventListener('pointermove',e=>{if(!drag)return;T=cl(drag.t+(e.clientX-drag.x)/stage.clientWidth*1.6);draw()});
 for(const k of['pointerup','pointercancel'])stage.addEventListener(k,()=>drag=null);
 addEventListener('resize',()=>{layout();draw()});
-group(grp);lab();requestAnimationFrame(tick);
+setMode('compartment');lab();requestAnimationFrame(tick);
 </script></body></html>
