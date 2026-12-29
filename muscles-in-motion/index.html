@@ -47,6 +47,7 @@ input[type=range]{flex:1 1 120px;height:44px;margin:0;accent-color:var(--pur)}
 .pt tr:first-child>*{border-top:0}
 #case{background:var(--panel);border-radius:6px;padding:14px 16px;margin-top:14px}
 #case h3{margin:0;font-size:16px}#case p{margin:4px 0 0;font-size:15px}
+#how{margin:4px 0 12px;font-size:16px;line-height:1.45;max-width:52ch}
 </style></head><body><main>
 <h1 class="sr">Muscles in motion</h1>
 <div class="tabs" id="groups" role="group" aria-label="Region"></div>
@@ -58,7 +59,7 @@ input[type=range]{flex:1 1 120px;height:44px;margin:0;accent-color:var(--pur)}
 <div>
 <div class="seg" id="secs" role="group" aria-label="Compartment"></div>
 <div class="list" id="list" role="group" aria-label="Muscle"></div>
-<div id="say"><div aria-live="polite"><h2 id="why"></h2></div><ul id="key"></ul><table class="pt"><tbody id="facts"></tbody></table><div id="case"></div></div>
+<div id="say"><div aria-live="polite"><h2 id="why"></h2><p id="how"></p></div><ul id="key"></ul><table class="pt"><tbody id="facts"></tbody></table><div id="case"></div></div>
 </div>
 </main>
 <script>
@@ -199,7 +200,7 @@ const D={
 ['Trapezius','back','Shrugging your shoulders','Upper fibres raise the shoulder blade, middle fibres pull it back, lower fibres pull it down','Skull and spine down to T12 → clavicle, acromion and spine of scapula','Accessory nerve (cranial nerve eleven)','The shrug shows the upper fibres working',t=>({sy:6-28*t}),[['Upper fibres',[['n 10 -62','s 38 -40',9,-6]]],['Middle fibres',[['w 264 158','s 14 -30',8]]],['Lower fibres',[['w 264 280','s -20 -20',9,4]]]]],
 ['Levator scapulae','back','Holding a phone between your ear and shoulder','Raises the shoulder blade and side-bends the neck','C1 to C4 → superior angle of scapula','Not needed for PoM 2 (greyed out on the slides)','The name says it: it elevates the scapula',t=>({sy:4-22*t,hd:-22*t}),[['Levator scapulae',[['n 8 -42','s -26 -38',6]]]]],
 ['Rhomboid major and minor','back','Pulling the cord to start a lawnmower','Pull the shoulder blade back and rotate it downward','C7 to T5 → medial border of scapula','Not needed for PoM 2 (greyed out on the slides)','Minor sits above major',t=>({sx:18-32*t,grip:1}),[['Rhomboid minor',[['w 264 146','s -28 -22',5]]],['Rhomboid major',[['w 264 162','s -27 0',7],['w 264 184','s -22 24',7]]]]],
-['Latissimus dorsi','back','The pull in front crawl, or scratching your lower back','Extends, adducts and internally rotates the shoulder','Lower spine and iliac crest → intertubercular groove of humerus','Not needed for PoM 2 (greyed out on the slides)','Shown here as the arm being pulled down to your side',pull,[['Latissimus dorsi',[['w 266 235','h -4 26',9,-6],['w 266 290','h -4 29',11,-9],['w 296 352','h -4 32',11,-10]]]]],
+['Latissimus dorsi','back','The pull in front crawl, or scratching your lower back','Extends, adducts and internally rotates the shoulder','Lower spine and iliac crest → intertubercular groove of humerus','Not needed for PoM 2 (greyed out on the slides)','Scratching your lower back uses it too: extension, adduction and internal rotation',pull,[['Latissimus dorsi',[['w 266 235','h -4 26',9,-6],['w 266 290','h -4 29',11,-9],['w 296 352','h -4 32',11,-10]]]]],
 ['Teres major','back','Same as latissimus dorsi: pulling the arm down','Extends, adducts and internally rotates the shoulder','Inferior angle of scapula → intertubercular groove of humerus','Not needed for PoM 2 (greyed out on the slides)','Known as "lat\'s little helper"',pull,[['Teres major',[['s -12 46','h -4 34',8]]]]],
 ['Deltoid','back','Lifting your arms into a "T"','Middle fibres abduct, anterior fibres flex, posterior fibres extend','Clavicle, acromion and spine of scapula → deltoid tuberosity','Axillary nerve','Takes over from supraspinatus after about the first 15 degrees. The anterior fibres are hidden in this back view',t=>({ab:12+78*t,sr:22*t,grip:1}),[['Middle fibres',[['s 44 -40','h 7 74',9,8]]],['Posterior fibres',[['s 10 -30','h 4 74',8,3]]]]],
 ['Supraspinatus','back','Starting to swing a shopping bag away from your side','Starts abduction','Supraspinous fossa → greater tubercle','Not needed for PoM 2 (greyed out on the slides)','Rotator cuff. It runs over the top of the joint',t=>({ab:2+28*t,grip:1}),[['Supraspinatus',[['s -22 -33','h 9 -7',7,6]]]]],
@@ -350,6 +351,70 @@ const P={
 'Flexor hallucis':(t,f)=>['',t>.45?G(f.u(0,8)[0]-20,f.u(0,8)[1]+16,0,[[-30,6,13],[-48,0,9],[-12,10,10],[-62,8,6]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]*(.5+t*.6)}" fill="var(--rib)" opacity=".7"/>`).join('')):''],
 'Flexor digitorum longus':()=>['',sand],'Quadratus plantae':()=>['',G(0,-26,0,sand)]
 };
+// the activity in the animation, and what the body does in it
+const ACT={"Trapezius": ["Shrugging", "You lift your shoulders toward your ears, as if to say “I don’t know”."],
+"Levator scapulae": ["Holding a phone with your shoulder", "Your shoulder lifts and your neck tilts to pin the phone against your ear."],
+"Rhomboid": ["Starting a lawnmower", "You yank the cord, and your shoulder blade slides back toward your spine."],
+"Latissimus dorsi": ["Swimming (front crawl)", "Your raised arm pulls down through the water to your side."],
+"Erector spinae": ["Stargazing", "You start upright, then arch your back and neck to look up at the stars."],
+"Teres major": ["Swimming (front crawl)", "The same arm pull as latissimus dorsi: your raised arm comes down to your side."],
+"Deltoid": ["Lifting a dumbbell out to the side", "Your straight arm rises from your side to shoulder height, making half of a “T”."],
+"Supraspinatus": ["Swinging a shopping bag away from your side", "Your arm starts at your side and moves the first few degrees outward."],
+"Infraspinatus": ["Hitchhiking", "Your elbow stays at your side while your forearm swings outward, thumb up."],
+"Subscapularis": ["Pressing on a full belly", "Your forearm swings inward and your palm presses into your belly. This is the belly press test."],
+"Serratus anterior": ["Throwing a punch", "Your fist drives forward, and your shoulder blade slides forward around your ribs."],
+"Pectoralis major": ["Hugging a teddy bear", "Your open arm sweeps in across your chest."],
+"Pectoralis minor": ["Slouching under a heavy backpack", "The straps drag your shoulders forward and down."],
+"Biceps brachii": ["Eating soup", "Your elbow bends to bring the spoon from the bowl to your mouth, and your palm turns up."],
+"Biceps brachii: the": ["Using a screwdriver", "Your forearm twists from palm down to palm up to drive in the screw."],
+"Brachialis": ["Lifting a tray", "Your elbow bends to raise the tray while your palm stays down."],
+"Coracobrachialis": ["Bowling", "Your arm swings forward from the shoulder to release the ball."],
+"Triceps": ["Pushing a door open", "Your bent elbow straightens and pushes the door away."],
+"Brachioradialis": ["Drinking from a mug", "Your elbow bends to lift the mug, with your thumb on top."],
+"Pronator teres": ["Pouring from a jug", "Your forearm twists until the palm faces down, tipping the jug."],
+"Supinator": ["Turning a screwdriver slowly", "Your forearm twists from palm down to palm up, without much force."],
+"Flexor carpi": ["Dribbling a basketball", "Your wrist snaps down to push the ball to the floor."],
+"Flexor digitorum superficialis": ["Carrying a grocery bag", "Your fingers bend at the middle joints to hook the handles."],
+"Flexor digitorum profundus": ["Gripping a climbing hold", "Your fingers curl right to the tips to hang on to the rock."],
+"Extensor carpi": ["Revving a motorbike", "Your closed hand rolls back at the wrist to twist the throttle."],
+"Extensor digitorum": ["Dropping an apple", "Your curled fingers straighten and let the apple go."],
+"Flexor pollicis longus": ["Texting", "The tip of your thumb bends to tap the screen."],
+"Flexor pollicis brevis": ["Showing the number four", "Your thumb folds across your palm, leaving four fingers up."],
+"Extensor pollicis": ["Giving a thumbs up", "Your thumb straightens and lifts away from your hand."],
+"Abductor pollicis": ["Opening your hand to grab a bottle", "Your thumb moves away from your palm to make room for the bottle."],
+"Adductor pollicis": ["Holding a key", "Your thumb squeezes in against the side of your index finger to pinch the key."],
+"Opponens pollicis": ["Picking up a grape", "Your thumb swings across your palm to meet your little finger."],
+"Opponens digiti minimi": ["Cupping water in your hand", "The little finger side of your palm rolls in to make a bowl."],
+"Abductor digiti minimi": ["Sipping tea with your pinky out", "Your little finger moves away from the others."],
+"Flexor digiti minimi": ["Pressing the Shift key", "Your little finger bends at the knuckle to press down."],
+"Lumbricals": ["Making a talking hand puppet", "Your knuckles bend while your fingers stay straight, closing the puppet’s mouth."],
+"Dorsal interossei": ["Stretching a rubber band", "Your fingers spread apart."],
+"Palmar interossei": ["Holding paper between your fingers", "Your fingers squeeze together to grip the sheet."],
+"Iliopsoas": ["Climbing stairs", "Your thigh lifts to bring your foot up to the next step."],
+"Rectus femoris": ["Kicking a soccer ball: follow-through", "Your hip bends and your knee straightens as your leg swings through the ball."],
+"Vastus": ["Kicking a soccer ball: final snap", "Your thigh stays still while your knee snaps straight."],
+"Sartorius": ["Checking the sole of your shoe", "Your hip bends and turns out, and your knee bends, to bring the sole into view."],
+"Adductor longus": ["Riding a horse", "Your thighs squeeze in against the horse’s sides."],
+"Pectineus": ["Crossing your thighs", "One thigh moves in and across toward the other."],
+"Gracilis": ["Squeezing a ball between your knees", "Your knees press toward each other."],
+"Hamstrings": ["Kicking a soccer ball: wind-up", "Your thigh swings back and your knee bends before the kick."],
+"Short head": ["Kicking your heel to your butt", "Your thigh stays still while your knee bends."],
+"Gluteus maximus": ["Kicking a soccer ball: start of the wind-up", "Your whole thigh swings back at the hip."],
+"Gluteus medius": ["Standing on one leg like a flamingo", "The hip you stand on works to keep your pelvis level."],
+"Tensor fasciae": ["Stepping sideways out of a car", "Your leg swings out to the side."],
+"Deep lateral": ["Turning your feet out in ballet", "Your thigh rotates outward at the hip, so your foot points to the side."],
+"Tibialis anterior": ["Walking on your heels through a puddle", "The front of your foot lifts up to stay dry."],
+"Extensor hallucis": ["Lifting your big toe", "Your big toe lifts by itself, with a ladybug on it."],
+"Extensor digitorum longus": ["Lifting your toes over a toy brick", "Your four smaller toes lift up to clear the brick."],
+"Fibularis": ["Balancing on uneven ground", "Your sole tips outward over the rock."],
+"Gastrocnemius": ["Rising onto your toes in ballet", "Your heel lifts while your knee stays straight. High heels hold your ankle in the same position."],
+"Soleus": ["Lifting your heels while sitting", "Your heel lifts while your knee stays bent."],
+"Plantaris": ["Reaching for the cookie jar on tiptoe", "Your heel lifts so you can reach the shelf. This muscle only helps a little."],
+"Popliteus": ["Unlocking your knee to start walking", "Your locked, straight knee loosens and begins to bend."],
+"Tibialis posterior": ["Turning your soles to face each other", "Both soles tip inward."],
+"Flexor hallucis longus": ["Pushing off with your big toe", "Your heel lifts and your big toe curls down to push you forward."],
+"Flexor digitorum longus": ["Gripping sand with your toes", "Your four smaller toes curl down into the sand."],
+"Quadratus plantae": ["Gripping sand with your toes", "It helps your four smaller toes curl by pulling on the long toe tendon."]};
 const PK=Object.keys(P);
 // ---- compartments: [title, group nerve, exceptions, name prefixes]
 const S={
@@ -427,7 +492,7 @@ function pick(i){ix=i;const it=item(),f=it[7](0),s=it.sec,foc=document.activeEle
  $('secs').replaceChildren(...S[grp].map(x=>btn(x[0],x==s,()=>pick(D[grp].findIndex(y=>y.sec==x)))));$('secs').hidden=false;
  $('list').replaceChildren(...D[grp].map((x,j)=>[x,j]).filter(x=>x[0].sec==s).map(([x,j])=>btn(short(x[0]),j==i,()=>pick(j))));
  if(foc){const b=$(foc.id).querySelector('[aria-pressed=true]');b&&b.focus({preventScroll:true})}
- $('why').textContent=it[2];
+ {const a=ACT[Object.keys(ACT).filter(k=>it[0].startsWith(k)).sort((x,y)=>y.length-x.length)[0]];$('why').textContent=a[0];$('how').textContent=a[1]}
  $('key').innerHTML=it[8].map((x,c)=>`<li style="color:${C[c]}"><i><b style="background:${C[c]}"></b></i>${x[0]}</li>`).join('');
  $('facts').innerHTML=[['Action',it[3]],['Nerve',it[5]],['Attachments',it[4]],['Remember',it[6]]].map(x=>`<tr><th scope="row">${x[0]}</th><td>${x[1]}</td></tr>`).join('');
  $('case').hidden=!s[1];$('case').innerHTML=s[1]?`<h3>${s[0]} group nerve: ${s[1]}</h3>${s[2]?`<p>${s[2]}</p>`:''}`:'';
