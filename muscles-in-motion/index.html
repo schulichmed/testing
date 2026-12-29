@@ -204,7 +204,9 @@ const door2=t=>({...door(t),prop:'door'}),kwind=t=>({h:25-45*t,k:10+70*t}),rotOu
 // name | view | everyday | action | from-to | nerve | remember | pose | parts [name, bands]; band: a, b, half-width, offset, tendon points
 const D={
 'Back and shoulder':[
-['Trapezius','back','Shrugging your shoulders','Elevates, depresses and retracts the scapula. Rotates the glenoid cavity superiorly','Skull and spine down to T12 → clavicle, acromion and spine of scapula','Accessory nerve (cranial nerve eleven)','The shrug shows the upper fibres working',t=>({sy:6-28*t}),[['Upper fibres',[['n 10 -62','s 38 -40',9,-6]]],['Middle fibres',[['w 264 158','s 14 -30',8]]],['Lower fibres',[['w 264 280','s -20 -20',9,4]]]]],
+['Trapezius: upper fibres','back','Shrugging your shoulders','Elevate the scapula. With the lower fibres, rotate the glenoid cavity superiorly','Skull and neck → clavicle','Spinal accessory nerve (cranial nerve eleven)','Up, back, down: upper fibres lift, middle fibres pull back, lower fibres pull down. The faint bands are the other two parts',t=>({sy:6-28*t}),[['Upper fibres',[['n 10 -62','s 38 -40',9,-6]]]]],
+['Trapezius: middle fibres','back','Squeezing a pencil between your shoulder blades','Retract the scapula','Lower neck and upper back → acromion and spine of scapula','Spinal accessory nerve (cranial nerve eleven)','They run straight across, so they pull straight back. The rhomboids help from underneath',t=>({sx:16-32*t}),[['Middle fibres',[['w 264 150','s 22 -34',7],['w 264 170','s 4 -28',7]]]]],
+['Trapezius: lower fibres','back','Pushing down a coffee plunger','Depress the scapula. With the upper fibres, rotate the glenoid cavity superiorly','Mid back, down to T12 → spine of scapula','Spinal accessory nerve (cranial nerve eleven)','They run up to the shoulder blade from below, so they pull it down. Keep your elbow straight and the push comes from your shoulder',t=>({sy:-20+38*t,ab:4,grip:1,vb:'70 -26 420 660'}),[['Lower fibres',[['w 264 280','s -20 -20',9,4],['w 264 240','s -16 -24',7,3]]]]],
 ['Levator scapulae','back','Holding a phone between your ear and shoulder','Elevates the scapula and rotates it to depress the glenoid cavity','C1 to C4 → superior angle of scapula','Not needed for PoM 2 (greyed out on the slides)','The name says it: it elevates the scapula',t=>({sy:4-22*t,hd:-22*t}),[['Levator scapulae',[['n 8 -42','s -26 -38',6]]]]],
 ['Rhomboid major and minor','back','Pulling the cord to start a lawnmower','Retract the scapula, rotate it to depress the glenoid cavity, and fix it to the thoracic wall','C7 to T5 → medial border of scapula','Dorsal scapular nerve (from the brachial plexus lecture)','Minor sits above major',t=>({sx:18-32*t,grip:1}),[['Rhomboid minor',[['w 264 146','s -28 -22',5]]],['Rhomboid major',[['w 264 162','s -27 0',7],['w 264 184','s -22 24',7]]]]],
 ['Latissimus dorsi','back','The pull in front crawl, or scratching your lower back','Extends, adducts and medially rotates the humerus','Lower spine and iliac crest → intertubercular groove of humerus','Thoracodorsal nerve (from the brachial plexus lecture)','Scratching your lower back uses it too: extension, adduction and internal rotation',pull,[['Latissimus dorsi',[['w 266 235','h -4 26',9,-6],['w 266 290','h -4 29',11,-9],['w 296 352','h -4 32',11,-10]]]]],
@@ -297,10 +299,13 @@ const jar=`<rect x="330" y="96" width="190" height="10" fill="#9a734b"/>`+G(425,
 const sand=`<path d="M200 412Q270 384 340 392Q410 396 450 412V440H200Z" fill="#e8cf93"/>`+Array.from({length:40},(_,i)=>`<circle cx="${215+(i*47)%225}" cy="${410+(i*13)%26}" r="1.5" fill="#b8975a"/>`).join('');
 const star=(x,y,r)=>`<path transform="translate(${x} ${y})" d="M0 ${-r}L${r*.25} ${-r*.25}L${r} 0L${r*.25} ${r*.25}L0 ${r}L${-r*.25} ${r*.25}L${-r} 0L${-r*.25} ${-r*.25}Z" fill="#f2b01e"/>`;
 const rot=(a,b,t)=>a+(b-a)*t;
+const trapGhost=(f,skip)=>[['n',10,-62,'s',38,-40],['w',264,158,'s',14,-30],['w',264,280,'s',-20,-20]].map(([a,x,y,b,u,v],i)=>i==skip?'':`<path d="M${q(f[a](x,y))}L${q(f[b](u,v))}" stroke="#a8262d" stroke-width="15" stroke-linecap="round" opacity=".17"/>`).join('');
 const P={
 'Splenius':t=>['',G(385,-62,-12,sh('M-44 0Q-40 -9 -20 -9H26Q44 -8 46 0Q44 7 26 8H-26Q-42 8 -44 0Z','#fff')+sh('M-32 -8L-44 -28H-32L-16 -9Z','#7d8b6a')+sh('M-4 3L-22 26H-10L14 3Z','#7d8b6a'))],
 'Transversospinalis':t=>['',G(150,120,0,sh('M-28 44V-8Q-26 -40 0 -40Q26 -40 28 -8V44L18 34L9 44L0 34L-9 44L-18 34Z','#fff')+`<circle cx="-7" cy="-12" r="4.5"/><circle cx="11" cy="-12" r="4.5"/><ellipse cx="2" cy="4" rx="5" ry="7"/>`+(t>.7?tx(0,-52,24,'Boo!'):''))],
-'Trapezius':t=>['',tx(160,85,54,'?')+tx(365,70,54,'?')],
+'Trapezius: upper':(t,f)=>['',trapGhost(f,0)+tx(160,85,54,'?')+tx(365,70,54,'?')],
+'Trapezius: middle':(t,f)=>['',G(260,205,0,`<rect x="-7" y="-62" width="14" height="104" fill="#f2b01e" stroke="#3a332b" stroke-width="1.6"/><path d="M-7 42L0 62L7 42Z" fill="#f0d9b5" stroke="#3a332b" stroke-width="1.6"/><path d="M-2.6 54.5L0 62L2.6 54.5Z" fill="#3a332b"/><rect x="-7" y="-76" width="14" height="14" rx="3" fill="#e58a98" stroke="#3a332b" stroke-width="1.6"/>`)+trapGhost(f,1)],
+'Trapezius: lower':(t,f)=>{const h=f.t(0,0),x=h[0],y=h[1]+22;return[`<rect x="${x-38}" y="545" width="76" height="80" rx="6" fill="#e9eef2" stroke="#3a332b" stroke-width="2"/><rect x="${x-35}" y="${y+62}" width="70" height="${622-y-62}" fill="#6b4a2f"/><path d="M${x} ${y}V${y+62}" stroke="#6d6a7c" stroke-width="6"/><rect x="${x-35}" y="${y+58}" width="70" height="7" fill="#6d6a7c"/><rect x="${x-42}" y="540" width="84" height="9" rx="4" fill="#3a332b"/><path d="M${x+38} 562q24 0 24 24t-24 24" fill="none" stroke="#3a332b" stroke-width="7"/><circle cx="${x}" cy="${y-2}" r="13" fill="#3a332b"/>`,trapGhost(f,2)]},
 'Levator':(t,f,p)=>['',at(f.n(52,-88),(p.hd||0)*-1+10,phone(),1.35)],
 'Rhomboid':(t,f)=>{const h=f.f(0,148);return['',`<path d="M${q(h)}L565 502" stroke="#222" stroke-width="3"/>`+G(h[0],h[1],0,sh('M-20 -6H20V6H-20Z','#222'))+G(595,510,0,sh('M-44 10V-14Q-40 -26 0 -26Q40 -26 44 -14V10Z','#4b8b3b')+sh('M-22 -26V-42H20V-26Z','#555')+ci(-32,14,14,'#333')+ci(32,14,14,'#333')+`<path d="M44 -14L78 -120" stroke="#555" stroke-width="6"/>`)]},
 'Latissimus':()=>water,'Teres major':()=>water,
@@ -366,7 +371,9 @@ const P={
 // the activity in the animation, and what the body does in it
 const ACT={"Splenius": ["Plane spotting", "Your head and neck tip back to follow a plane overhead, while your back stays still."],
 "Transversospinalis": ["Looking behind you", "Someone says “Boo!” and your spine twists round to see who it is."],
-"Trapezius": ["Shrugging", "You lift your shoulders toward your ears, as if to say “I don’t know”."],
+"Trapezius: upper fibres": ["Shrugging", "You lift your shoulders toward your ears, as if to say “I don’t know”."],
+"Trapezius: middle fibres": ["Squeezing a pencil between your shoulder blades", "Your shoulder blade slides straight back toward your spine."],
+"Trapezius: lower fibres": ["Pushing down a coffee plunger", "Your arm stays straight while your shoulder presses down, away from your ear."],
 "Levator scapulae": ["Holding a phone with your shoulder", "Your shoulder lifts and your neck tilts to pin the phone against your ear."],
 "Rhomboid": ["Starting a lawnmower", "You yank the cord, and your shoulder blade slides back toward your spine."],
 "Latissimus dorsi": ["Swimming (front crawl)", "Your raised arm pulls down through the water to your side."],
@@ -500,10 +507,11 @@ const S={
 for(const g in S){const all=D[g],out=[];for(const s of S[g])for(const n of s[3]){for(const it of all)if(it[0].startsWith(n)&&!out.includes(it)){it.sec=s;out.push(it)}}if(out.length!=all.length)console.error('unsorted muscle in '+g);D[g]=out}
 const C=['#a8262d','#b8661a','#2f7d72','#b0457a','#54752a','#7b4e2b'];
 // ---- the same entries grouped by movement: [action, cue, members]; * = the animation shows another of that muscle's jobs
-const BY={"Shoulder blade and spine":[["Shoulder blade up","Think of a shrug.","Trapezius,Levator scapulae"],
-["Shoulder blade back","Think of squeezing your shoulder blades together.","Rhomboid,Trapezius*"],
+const BY={"Shoulder blade and spine":[["Shoulder blade up","Think of a shrug.","Trapezius: upper,Levator scapulae"],
+["Shoulder blade back","Think of squeezing your shoulder blades together.","Trapezius: middle,Rhomboid"],
 ["Shoulder blade forward","Think of reaching forward to punch.","Serratus,Pectoralis minor"],
-["Shoulder blade down","The opposite of a shrug.","Pectoralis minor,Trapezius*"],
+["Shoulder blade down","The opposite of a shrug: think of pushing down a coffee plunger.","Trapezius: lower,Pectoralis minor"],
+["Shoulder socket tips up","The upper and lower fibres of trapezius work together to rotate the glenoid cavity superiorly. Think of reaching for a high shelf.","Trapezius: upper*,Trapezius: lower*"],
 ["Back extension","Think of leaning back to see the stars.","Erector"],
 ["Neck extension","Think of looking up at a plane.","Splenius,Erector*"],
 ["Spine rotation","Think of twisting to look behind you.","Transversospinalis,Splenius*"],
@@ -600,7 +608,7 @@ function pick(i){ix=i;const it=item(),f=it[7](0),s=it.sec,foc=document.activeEle
  {const a=ACT[Object.keys(ACT).filter(k=>it[0].startsWith(k)).sort((x,y)=>y.length-x.length)[0]];$('why').textContent=a[0];$('how').textContent=a[1]}
  $('key').innerHTML=it[8].map((x,c)=>`<li style="color:${C[c]}"><i><b style="background:${C[c]}"></b></i>${x[0]}</li>`).join('');
  $('facts').innerHTML=[['Action',it[3]],['Nerve',it[5]],['Attachments',it[4]],['Clinical',byName(CLIN,it[0])],['Remember',it[6]]].filter(x=>x[1]).map(x=>`<tr><th scope="row">${x[0]}</th><td>${x[1]}</td></tr>`).join('');
- if(mode=='action'){$('case').hidden=false;$('case').innerHTML=`<h3>${['Shoulder','Thumb','Hip','Knee'].includes(grp)?grp+' '+s[0].toLowerCase():s[0]}</h3><p>${s[1]}</p><table class="pt"><tbody>${cur.D[grp].filter(x=>x.sec==s).map(x=>`<tr><th scope="row">${short(x[0]).replace(/: .*/,'')}</th><td>${x.home[0]}<br><span>${x[5].startsWith('Not needed')?'Nerve not needed for PoM 2':x[5]}</span></td></tr>`).join('')}</tbody></table>`;$('alt').hidden=!it.alt;$('alt').textContent='This muscle does more than one job. The animation shows a different one.'}
+ if(mode=='action'){$('case').hidden=false;$('case').innerHTML=`<h3>${['Shoulder','Thumb','Hip','Knee'].includes(grp)?grp+' '+s[0].toLowerCase():s[0]}</h3><p>${s[1]}</p><table class="pt"><tbody>${cur.D[grp].filter(x=>x.sec==s).map(x=>`<tr><th scope="row">${short(x[0]).replace(/^(Biceps.*): .*/,'$1')}</th><td>${x.home[0]}<br><span>${x[5].startsWith('Not needed')?'Nerve not needed for PoM 2':x[5]}</span></td></tr>`).join('')}</tbody></table>`;$('alt').hidden=!it.alt;$('alt').textContent='This muscle does more than one job. The animation shows a different one.'}
  else{$('alt').hidden=true;$('case').hidden=!s[1];$('case').innerHTML=s[1]?`<h3>${s[0]} group nerve: ${s[1]}</h3>${s[2]?`<p>${s[2]}</p>`:''}`:''}
  draw()}
 function group(k,i=0){grp=k;[...$('groups').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==k));pick(i)}
