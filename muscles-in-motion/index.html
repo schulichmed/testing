@@ -79,7 +79,10 @@ const heads={
  front:hp('M-28 -6Q-36 -9 -34 2Q-32 13 -26 12ZM28 -6Q36 -9 34 2Q32 13 26 12Z','url(#sk)')+hp('M-29 -8C-29 -34 -16 -43 0 -43S29 -34 29 -8C29 14 18 32 0 40C-18 32 -29 14 -29 -8Z','url(#sk)')+hp('M-31 -1C-35 -32 -20 -48 0 -48S35 -32 31 -1C29 -14 26 -24 0 -25C-26 -24 -29 -14 -31 -1Z',HAIR)+`<path d="M-19 -11Q-13 -15 -7 -11M7 -11Q13 -15 19 -11M-4 14Q0 17 4 14M-9 24Q0 28 9 24M-18 -3Q-12 -7 -6 -3Q-12 0 -18 -3ZM6 -3Q12 -7 18 -3Q12 0 6 -3Z" ${DT}/><circle cx="-12" cy="-3.4" r="2.2" fill="${INK}"/><circle cx="12" cy="-3.4" r="2.2" fill="${INK}"/>`,
  back:hp('M-28 -6Q-36 -9 -34 2Q-32 13 -26 12ZM28 -6Q36 -9 34 2Q32 13 26 12Z','url(#sk)')+hp('M-28 -8C-28 -34 -16 -43 0 -43S28 -34 28 -8C28 14 18 30 0 33C-18 30 -28 14 -28 -8Z','url(#sk)')+hp('M-30 0C-34 -32 -20 -48 0 -48S34 -32 30 0C27 17 17 21 0 22C-17 21 -27 17 -30 0Z',HAIR)+`<path d="M0 -46Q7 -30 3 -14" ${DT}/>`,
  side:hp('M-29 -6C-31 -32 -14 -43 4 -42C20 -41 28 -31 28 -18C28 -13 27 -10 29 -6L36 5Q37 9 31 10L32 15L30 19Q32 24 28 27Q28 36 10 34L4 44H-17L-20 22C-26 14 -29 4 -29 -6Z','url(#sk)')+hp('M-31 -4C-34 -34 -14 -48 6 -46C23 -45 32 -34 28 -21C20 -29 8 -28 3 -19C1 -12 -3 -9 -5 -4Q-14 -8 -14 3Q-13 12 -8 14L-19 24C-27 16 -30 6 -31 -4Z',HAIR)+`<path d="M-10 0Q-3 -4 -3 4Q-4 11 -9 10M17 -9Q22 -12 26 -9M19 -2Q23 -4 26 -1M22 21L30 19" ${DT}/><circle cx="23.5" cy="-2" r="2" fill="${INK}"/>`};
-const head=(c,k,a=0)=>`<g transform="translate(${q(c)}) rotate(${(-a).toFixed(1)})">${heads[k]}</g>`;
+const head=(c,k,a=0,z=1.35)=>`<g transform="translate(${q(c)}) rotate(${(-a).toFixed(1)}) scale(${z})">${heads[k]}</g>`;
+// hand in a frame whose origin is the wrist and whose y axis points to the fingertips; d is the thumb side
+const palmHand=(F,d,m)=>{if(m){const up=m=='up';return skin(F(0,2),F(0,16),22,30)+skin(F(0,18),F(0,30),36,36)+skin(F(d*12,16),F(d*(up?36:21),up?14:38),13,11)+`<path d="M${q(F(-9,34))}L${q(F(-9,46))}M${q(F(0,34))}L${q(F(0,47))}M${q(F(9,34))}L${q(F(9,46))}" ${DT}/>`}
+ return skin(F(0,0),F(0,14),22,32)+skin(F(0,16),F(0,32),34,34)+[[-12.5,68],[-4.2,78],[4.2,82],[12.5,74]].map(([x,y])=>skin(F(x*d,36),F(x*d*1.12,y-4),8.4,7.4)).join('')+skin(F(d*10,14),F(d*25,40),13,9)};
 // each body part is drawn twice: a dark outline under the whole part, then the pale fill, so joints have no seams
 const SK=/(?:<(?:path|rect|circle)[^>]*"var\(--(?:skin2?)\)"[^>]*\/>)+|(?:<(?:path|rect|circle)[^>]*"var\(--body\)"[^>]*\/>)+/g;
 const paint=g=>g.replace(SK,run=>run.replace(/<[^>]+>/g,e=>{const L=/stroke="var\(--(?:skin2?|body)\)" stroke-width="([\d.]+)" stroke-linecap/.exec(e);
@@ -87,16 +90,16 @@ const paint=g=>g.replace(SK,run=>run.replace(/<[^>]+>/g,e=>{const L=/stroke="var
  +run.replace(/"var\(--(skin|body)\)"/g,'"url(#sk)"')).replace(/"var\(--sk\)"/g,'"url(#sk)"');
 const patch=(a,b,w)=>ln(a,b,w,'var(--sk)');
 const spine=(a,b)=>{let g='';for(let y=a;y<b;y+=13)g+=`<rect x="253" y="${y}" width="14" height="10" rx="3" fill="var(--bone)" stroke="var(--boneline)"/>`;return g};
-function door(t){const x=110+140*t,y=35,U=130,B=140,D=Math.hypot(x,y),e=Math.PI-Math.acos((U*U+B*B-D*D)/(2*U*B)),d=Math.atan2(x,y),k=Math.acos((U*U+D*D-B*B)/(2*U*D));return{sh:(d-k)/R,el:e/R}}
+function door(t){const x=110+140*t,y=35,U=155,B=118,D=Math.hypot(x,y),e=Math.PI-Math.acos((U*U+B*B-D*D)/(2*U*B)),d=Math.atan2(x,y),k=Math.acos((U*U+D*D-B*B)/(2*U*D));return{sh:(d-k)/R,el:e/R}}
 const V={
 back(p){
- const cs=Math.cos((p.tw||0)*R),hd=Fr([260,145],p.hd||0),s=Fr([260+(72+(p.sx||0))*cs,188+(p.sy||0)],p.sr||0,1),G=s(40,-20),h=Fr(G,p.ab||6),E=h(0,120);
- const rot=p.rot!==undefined,el=p.el===undefined?(p.ab||6):p.el,f=Fr(E,el),wr=rot?[E[0]+Math.sin(p.rot*R)*95,E[1]+18]:f(0,100),tip=rot?[E[0]+Math.sin(p.rot*R)*125,E[1]+22]:f(0,130);
+ const cs=Math.cos((p.tw||0)*R),hd=Fr([260,145],p.hd||0),s=Fr([260+(72+(p.sx||0))*cs,188+(p.sy||0)],p.sr||0,1),G=s(40,-20),h=Fr(G,p.ab||6),E=h(0,160);
+ const rot=p.rot!==undefined,el=p.el===undefined?(p.ab||6):p.el,f=Fr(E,el),wr=rot?[E[0]+Math.sin(p.rot*R)*122,E[1]+20]:f(0,122),hk=rot?Math.max(.45,Math.abs(Math.sin(p.rot*R))):1,hf=rot?Fr(wr,Math.atan2(wr[0]-E[0],wr[1]-E[1])/R,hk):Fr(wr,el),td=rot?(p.rot<0?-1:1):el<-20?-1:1;
  const X=v=>260+v*cs,gy=G[1],gx=G[0],H0=[X(-112),168],h0=Fr(H0,-7);
- const torso=body(`M243 110V136Q240 146 ${X(-60)} 154Q${X(-92)} 158 ${X(-102)} 168L${X(-92)} 214Q${X(-78)} 262 ${X(-68)} 318Q${X(-72)} 352 ${X(-84)} 384L${X(-86)} 446H${X(86)}L${X(84)} 384Q${X(72)} 352 ${X(68)} 318Q${X(78)} 262 ${X(88)} 222L${gx-14} ${gy+40}L${gx-4} ${gy-14}Q${(gx+277)/2} ${gy-12} 277 136V110Z`)+ln(hd(0,-30),W(260,140),32,'var(--body)');
- let g=skin(h0(0,10),h0(0,126),38,30)+skin(h0(0,126),h0(0,226),30,20)+skin(h0(0,226),h0(-2,254),19)+torso+patch([X(-94),182],h0(4,26),30)+patch([X(-94),182],[X(-70),186],34)+head(hd(0,-84),p.front?'front':'back',p.hd||0);
- if(p.tw>22)g+=`<path d="M231 54Q${231-p.tw*.22} 62 231 68" fill="url(#sk)" stroke="${INK}" stroke-width="2.2"/>`;
- const fs=skin(E,wr,31,21)+skin(wr,tip,19),fb=bone(E,wr,7),fore=fs+fb;
+ const torso=body(`M243 110V136Q240 146 ${X(-60)} 154Q${X(-92)} 158 ${X(-102)} 168L${X(-92)} 214Q${X(-78)} 262 ${X(-68)} 318Q${X(-72)} 352 ${X(-84)} 384Q${X(-92)} 420 ${X(-90)} 460L${X(-78)} 600H${X(-6)}L260 462L${X(6)} 600H${X(78)}L${X(90)} 460Q${X(92)} 420 ${X(84)} 384Q${X(72)} 352 ${X(68)} 318Q${X(78)} 262 ${X(88)} 222L${gx-14} ${gy+40}L${gx-4} ${gy-14}Q${(gx+277)/2} ${gy-12} 277 136V110Z`)+ln(hd(0,-30),W(260,140),32,'var(--body)');
+ let g=skin(h0(0,10),h0(0,160),40,31)+skin(h0(0,160),h0(0,282),31,21)+palmHand(Fr(h0(0,282),-5),-1)+torso+patch([X(-94),182],h0(4,26),30)+patch([X(-94),182],[X(-70),186],34)+head(hd(0,-98),p.front?'front':'back',p.hd||0);
+ if(p.tw>22)g+=`<path d="M221 38Q${221-p.tw*.28} 49 221 57" fill="url(#sk)" stroke="${INK}" stroke-width="2.2"/>`;
+ const fs=skin(E,wr,32,21)+palmHand(hf,td,p.grip),fb=bone(E,wr,7),fore=fs+fb;
  const ribs=[165,185,205,225,245,265,285].map((y,i)=>`<path d="M260 ${y}Q${260+(58+i*2)*cs} ${y+2} ${260+(52+i*3)*cs} ${y+26}M260 ${y}Q${260-(58+i*2)*cs} ${y+2} ${260-(52+i*3)*cs} ${y+26}" fill="none" stroke="var(--rib)" stroke-width="4"/>`).join('');
  const sc=poly([s(-28,-40),s(-6,-36),s(34,-26),s(34,-10),s(4,18),s(-16,54),s(-28,-12)]);
  const ac=bone(s(-28,-20),s(42,-38),5);
@@ -106,42 +109,42 @@ back(p){
  const inF=p.front||!rot;g+=skin(h(0,10),E,40,31)+(inF?fs:'')+patch(s(24,-4),h(-2,20),29)+(p.front?'':sc+ac)+bone(G,E,10)+dot(h(-1,-1),11);
  if(p.front)g+=bone(s(20,-26),s(26,-14),5);
  if(inF)g+=fb;
- return{g,fr:{w:W,s,h,f,n:hd,t:Fr(tip,0)}}},
+ return{g,fr:{w:W,s,h,f,n:hd,t:Fr(hf(0,30),0)}}},
 arm(p){
- const S=[210+(p.dx||0),130],s=Fr(S,0),h=Fr(S,p.sh),f=Fr(h(0,130),p.sh+p.el),k=Fr(f(0,120),p.sh+p.el),c=Math.cos((p.sup||0)*R),y=17*Math.sin((p.sup||0)*R)+2;
- let g=body('M184 74C183 92 176 100 160 108C140 118 135 140 137 175C139 215 150 240 148 275C146 310 134 340 138 446H247C253 400 245 350 247 320C251 270 262 220 257 165C255 130 246 112 226 102C214 96 212 90 212 74Z')+head([199,48],'side');
+ const S=[210+(p.dx||0),130],s=Fr(S,0),h=Fr(S,p.sh),f=Fr(h(0,155),p.sh+p.el),k=Fr(f(0,118),p.sh+p.el),c=Math.cos((p.sup||0)*R),y=17*Math.sin((p.sup||0)*R)+2;
+ let g=body('M184 74C183 92 176 100 160 108C140 118 135 140 137 175C139 215 150 240 148 275C146 310 128 345 126 390C126 430 142 450 144 560H238C242 470 252 420 249 385C247 350 246 335 247 320C251 270 262 220 257 165C255 130 246 112 226 102C214 96 212 90 212 74Z')+head([199,37],'side',0,1.3);
  if(p.ribs)g+=[170,190,210,230,250,270].map(v=>`<path d="M150 ${v}Q200 ${v+34} 246 ${v+14}" fill="none" stroke="var(--rib)" stroke-width="5"/>`).join('');
- const th=ln(k(0,4),k(y,20),9,'var(--skin2)');
- g+=skin(S,h(0,130),56,39)+skin(h(0,130),f(0,120),39,23)+(c>.01?th:'')+skin(f(0,120),k(0,38),20)+ln(k(0,4),k(0,38),13,'var(--skin2)')+(c>.01?'':th);
- g+=poly([s(-6,-16),s(-52,-6),s(-38,78),s(-8,16)])+bone(s(-6,-14),s(17,-9),6)+bone(S,h(0,130),11)+dot(S,11)+bone(f(-9,-9),f(-5,116),7)+bone(f(5,5),f(-5*c+1,116),7);
- if(p.prop=='tray'){const o=k(0,24);g+=ln([o[0]-8,o[1]+9],[o[0]+95,o[1]+9],8,'#7d8b6a')}
- if(p.prop=='door')g+=`<rect x="${k(0,48)[0]}" y="40" width="12" height="392" fill="#8a6f52"/>`;
+ const th=ln(k(0,8),k(y*1.1,32),12,'var(--skin2)'),u=Fr(k(2,0),180),flat=p.prop=='door';
+ g+=skin(S,h(0,155),58,40)+skin(h(0,155),f(0,118),40,23)+(flat?skin(u(0,-4),u(0,36),24,19)+skin(u(0,36),u(0,76),16,11)+ln(u(4,10),u(14,38),11,'var(--skin2)'):(c>.01?th:'')+skin(k(0,0),k(0,18),23,31)+skin(k(0,18),k(0,30),33,32)+(c>.01?'':th)+`<path d="M${q(k(-12,34))}L${q(k(8,34))}M${q(k(-13,24))}L${q(k(4,24))}" ${DT}/>`);
+ g+=poly([s(-6,-16),s(-52,-6),s(-38,78),s(-8,16)])+bone(s(-6,-14),s(17,-9),6)+bone(S,h(0,155),11)+dot(S,11)+bone(f(-9,-9),f(-5,114),7)+bone(f(5,5),f(-5*c+1,114),7);
+ if(p.prop=='tray'){const o=k(0,24);g+=ln([o[0]-2,o[1]+4],[o[0]+125,o[1]+4],8,'#7d8b6a')}
+ if(p.prop=='door')g+=`<rect x="${k(0,0)[0]+14}" y="0" width="12" height="475" fill="#8a6f52"/>`;
  if(p.prop=='mug'){const o=k(4,26);g+=`<path d="M${o[0]-14} ${o[1]-26}h30v36h-30z" fill="#7d8b6a"/>`}
  return{g,fr:{w:W,s,h,f,k}}},
 trunk(p){
  const a=Fr([200,350],180-p.lean*.55),b=Fr(a(0,95),180-p.lean),n=Fr(b(0,95),180-p.lean-p.nk);
- let g=ln([200,350],[200,470],66,'var(--body)')+ln(a(-8,0),a(-8,95),82,'var(--body)')+ln(b(-8,0),b(-8,80),86,'var(--body)')+ln(b(0,90),n(0,60),34,'var(--body)')+head(n(-6,80),'side',180+(180-p.lean-p.nk));
+ let g=ln([200,350],[200,560],74,'var(--body)')+ln(a(-8,0),a(-8,95),82,'var(--body)')+ln(b(-8,0),b(-8,80),86,'var(--body)')+ln(b(0,90),n(0,60),34,'var(--body)')+head(n(-6,91),'side',180+(180-p.lean-p.nk))+skin(b(-12,66),a(-14,40),38,30)+skin(a(-14,40),a(-58,56),29,20)+skin(a(-60,56),a(-76,72),22,17);
  for(let y=4;y<95;y+=13)g+=bone(a(12,y),a(5,y),8)+bone(b(12,y),b(5,y),8);
  for(let y=6;y<48;y+=10)g+=bone(n(9,y),n(4,y),6);
  g+=dot([196,362],22);
  return{g,fr:{w:W,a,b,n}}},
 wrist(p){
  const f=Fr([70,200],90),h=Fr(f(0,200),90-p.w),a=Fr(h(0,75),90-p.w-p.m),b=Fr(a(0,46),90-p.w-p.m-p.i),c=Fr(b(0,30),90-p.w-p.m-p.i-p.d);
- let g=skin(f(0,-90),f(0,0),66,56)+skin(f(0,0),f(0,200),56,33)+skin(h(0,0),h(0,70),33,34)+skin(a(0,0),a(0,46),26,22)+skin(b(0,0),b(0,30),22,19)+skin(c(0,0),c(0,20),19,16);
+ let g=skin(f(0,-90),f(0,0),66,56)+skin(f(0,0),f(0,200),56,33)+ln(h(-6,14),h(-20,44),20,'var(--skin2)')+ln(h(-20,44),h(-18,72),16,'var(--skin2)')+skin(h(0,0),h(0,70),33,34)+skin(a(0,0),a(0,46),26,22)+skin(b(0,0),b(0,30),22,19)+skin(c(0,0),c(0,20),19,16);
  g+=bone(f(0,-60),f(0,-4),13)+bone(f(5,4),f(4,192),7)+bone(f(-6,4),f(-5,192),7)+dot(h(3,6),8)+dot(h(-4,8),8)+bone(h(0,20),h(0,70),9)+bone(a(0,5),a(0,41),8)+bone(b(0,5),b(0,25),7)+bone(c(0,5),c(0,18),6);
  g+=ln(c(6,14),c(6,24),4,'#fafafc');
  return{g,fr:{w:W,f,h,a,b,c}}},
 turn(p){
- const k=Math.cos(Math.PI*p.p),ud=[276,330],rd=[276-40*k,330],a=Math.atan2(rd[0]-244,rd[1]-112)/R,r=Fr([244,112],a),mx=(ud[0]+rd[0])/2,hw=34*k;
+ const k=Math.cos(Math.PI*p.p),ud=[276,330],rd=[276-40*k,330],a=Math.atan2(rd[0]-244,rd[1]-112)/R,r=Fr([244,112],a),mx=(ud[0]+rd[0])/2,hw=42*k;
  let g=skin([260,-10],[260,100],72,68)+skin([260,100],[(260+mx)/2,220],68,54)+skin([(260+mx)/2,220],[mx,336],54,38);
  const X=i=>mx-i*hw*.62;
- const fg=[-1.4,-.5,.4,1.3].map((i,n)=>skin([X(i),368],[X(i*1.15),[402,416,420,408][n]],14)).join('');
- const th=skin([X(1.2),345],[X(3.1),378],14);
- g+=fg+th+`<rect x="${mx-Math.max(Math.abs(hw),12)}" y="330" width="${2*Math.max(Math.abs(hw),12)}" height="48" rx="11" fill="${k>0?'var(--skin2)':'var(--skin2)'}"/>`;
+ const fg=[-1.4,-.5,.4,1.3].map((i,n)=>skin([X(i),378],[X(i*1.08),[410,424,428,416][n]],17,15)).join('');
+ const th=skin([X(1.1),346],[X(2.7),392],18,14);
+ g+=fg+th+`<rect x="${mx-Math.max(Math.abs(hw),12)}" y="328" width="${2*Math.max(Math.abs(hw),12)}" height="60" rx="14" fill="${k>0?'var(--skin2)':'var(--skin2)'}"/>`;
  g+=bone([260,20],[260,86],13)+bone([232,90],[290,90],13)+bone([276,102],ud,8)+bone(r(0,0),rd,8)+dot([244,112],8);
  return{g,fr:{w:W,r,mx}}},
 hand(p){
- const L=Object.assign({i:[6,1],m:[0,1],r:[-5,1],l:[-12,1]},p.fi),m5=p.m5||0,B={i:[305,215],m:[270,205],r:[235,212],l:[203+m5*20,232+m5*12]},len={i:[46,28,20],m:[50,32,21],r:[46,30,20],l:[36,22,18]},fr={w:W};
+ const L=Object.assign({i:[6,1],m:[0,1],r:[-5,1],l:[-12,1]},p.fi),m5=p.m5||0,B={i:[305,215],m:[270,205],r:[235,212],l:[203+m5*20,232+m5*12]},len={i:[51,31,22],m:[56,36,24],r:[52,34,23],l:[40,25,20]},fr={w:W};
  const cm=[300,335],[ta,tb,tc]=p.th||[45,35,30],c=Fr(cm,180-ta),d=Fr(c(0,62),180-tb),e=Fr(d(0,42),180-tc);Object.assign(fr,{c,d,e});
  fr.v=Fr([226,342],180-Math.atan2(B.l[0]-226,342-B.l[1])/R);
  let g=skin([252,360],[252,450],62)+poly([[222,362],[284,366],[312,322],B.i.map((v,n)=>v+[14,4][n]),[270,196],[234,202],[B.l[0]-12,B.l[1]-2],[208,320]],'var(--skin)','var(--skin)'),fb='';
@@ -156,12 +159,12 @@ leg(p){
  const A=[to[0]-at[0],to[1]-at[1]],K=[A[0]-Math.sin(ti*R)*L,A[1]-Math.cos(ti*R)*L],H=[K[0]-Math.sin(ha*R)*135,K[1]-Math.cos(ha*R)*135];
  const h=Fr(H,ha),k=Fr(K,ti),o=Fr(A,an),t=Fr(o(-26,94),an+(p.t||0)),u=Fr(t(0,20),an+(p.t||0)*(p.t<0?2:1)),l=Fr(o(-27,84),an+(p.l||0)),v=Fr(l(0,15),an+(p.l||0)*(p.l<0?2:1));
  let g=p.on?`<rect x="-140" y="412" width="660" height="28" fill="var(--rib)"/>`:'';
- g+=skin(h(0,-10),K,82,56)+skin(K,k(-5,62),56,61)+skin(k(-5,62),k(0,216),61,33);
+ if(ha>60)g+=ln(h(-14,-108),[h(0,-108)[0]-6,-120],112,'var(--body)');g+=skin(h(0,-108),K,ha>60?92:104,56)+skin(K,k(-5,62),56,61)+skin(k(-5,62),k(0,216),61,33);
  const big=skin(t(0,-4),t(0,20),23)+skin(t(0,20),u(0,15),20),sm=ln(l(0,-4),l(0,15),21,'var(--skin2)')+ln(l(0,15),v(0,12),18,'var(--skin2)');
  const bb=bone(t(0,3),t(0,16),7)+bone(u(0,3),u(0,14),6),sb=bone(l(0,3),l(0,12),6)+bone(v(0,3),v(0,11),5);
  const ft=poly([o(18,-16),o(15,16),o(-13,94),o(-38,96),o(-33,34),o(-39,-30),o(-26,-46),o(-4,-28)],'var(--skin)','var(--skin)');
  g+=(p.les?big+ft+sm:sm+ft+big)+bb+sb;
- g+=bone(h(0,20),h(0,128),12)+dot(h(-3,130),11)+dot(h(16,132),8)+bone(k(-8,16),k(-6,L-4),5)+bone(k(1,8),k(1,L-12),11)+bone(o(-13,-8),o(-25,-32),15)+dot(o(-2,2),11)+dot(o(-10,28),8)+bone(o(-13,44),o(-25,88),9);
+ g+=bone(h(0,-100),h(0,128),12)+dot(h(-3,130),11)+dot(h(16,132),8)+bone(k(-8,16),k(-6,L-4),5)+bone(k(1,8),k(1,L-12),11)+bone(o(-13,-8),o(-25,-32),15)+dot(o(-2,2),11)+dot(o(-10,28),8)+bone(o(-13,44),o(-25,88),9);
  return{g,fr:{w:W,h,k,o,t,u,l,v}}},
 heel(p){
  const k=Fr([260,40],0),o=Fr([260,310],p.a);
@@ -171,16 +174,16 @@ heel(p){
  return{g,fr:{w:W,k,o}}},
 kick(p){
  const H=[230,120],P=Fr(H,0),h=Fr(H,p.h),k=Fr(h(0,135),p.h-p.k),a=Fr(k(0,130),p.h-p.k+80);
- let g=body('M180 0H282Q286 60 272 120Q266 160 228 162Q176 160 172 104Q172 60 180 0Z')+skin(H,h(0,135),72,45)+skin(h(0,135),k(-2,48),45,46)+skin(k(-2,48),k(0,130),46,25)+skin(k(0,128),a(0,46),22)+patch([H[0]-2,H[1]-22],h(0,46),54);
+ let g=body('M180 0H282Q286 60 272 120Q266 160 228 162Q176 160 172 104Q172 60 180 0Z')+skin(H,h(0,135),72,45)+skin(h(0,135),k(-2,48),45,46)+skin(k(-2,48),k(0,130),46,25)+skin(k(0,126),a(-6,2),25,26)+skin(a(-10,-14),a(-12,46),25,19)+skin(a(-12,46),a(-13,64),18,14)+patch([H[0]-2,H[1]-22],h(0,46),54);
  for(let y=4;y<72;y+=13)g+=bone([212,y],[220,y],8);
- g+=poly([P(-40,-52),P(-8,-66),P(24,-44),P(18,-14),P(22,14),P(2,22),P(-14,32),P(-22,8),P(-44,-14)])+bone(H,h(0,132),12)+dot(H,12)+bone(k(1,6),k(1,126),10)+bone(k(-9,12),k(-7,126),5)+bone(k(0,134),a(0,42),8)+dot(h(15,132),8);
+ g+=poly([P(-40,-52),P(-8,-66),P(24,-44),P(18,-14),P(22,14),P(2,22),P(-14,32),P(-22,8),P(-44,-14)])+bone(H,h(0,132),12)+dot(H,12)+bone(k(1,6),k(1,126),10)+bone(k(-9,12),k(-7,126),5)+bone(a(-6,-14),a(-6,4),10)+bone(a(-4,6),a(-11,56),8)+dot(h(15,132),8);
  if(p.step)g+=`<path d="M300 440V330H400V270H520V440Z" fill="var(--rib)"/>`;
  return{g,fr:{w:W,p:P,h,k}}},
 hip(p){
- const H=[306,140],P=Fr(H,p.pt||0),h=Fr(H,p.ab||0,p.fk||1),k=Fr(h(0,135),p.kn===undefined?(p.ab||0):p.kn),A=k(0,125),r=(p.ro||0)*R,ft=p.fig?k(14,140):[A[0]+Math.sin(r)*44,A[1]+10+Math.cos(r)*8];
+ const H=[306,140],P=Fr(H,p.pt||0),h=Fr(H,p.ab||0,p.fk||1),k=Fr(h(0,135),p.kn===undefined?(p.ab||0):p.kn),A=k(0,125),r=(p.ro||0)*R,ft=p.fig?k(14,140):[A[0]+Math.sin(r)*46,A[1]+12+Math.cos(r)*10];
  const O=P(-92,0),lift=p.lift;let g=body(`M${q(P(-104,-160))}C${q(P(-98,-110))} ${q(P(-100,-90))} ${q(P(-112,-50))}C${q(P(-122,-20))} ${q(P(-124,0))} ${q(P(-122,24))}L${q(P(-46,44))}L${q(P(30,24))}C${q(P(32,0))} ${q(P(30,-20))} ${q(P(20,-50))}C${q(P(8,-90))} ${q(P(6,-110))} ${q(P(12,-160))}Z`);
- const po=patch(P(-78,-26),[O[0]-1,O[1]+34],48);g+=lift?skin(O,[O[0]-4,O[1]+110],64,43)+skin([O[0]-4,O[1]+110],[O[0]-2,O[1]+146],40)+po+bone(O,[O[0]-4,O[1]+110],11)+bone([O[0]-4,O[1]+116],[O[0]-2,O[1]+150],9):skin(O,[208,275],64,42)+skin([208,275],[209,318],42,43)+skin([209,318],[212,400],43,24)+skin([212,402],[206,412],20)+po+bone(O,[208,272],11)+bone([208,282],[212,398],9);
- g+=skin(H,h(0,135),64,42)+skin(h(0,135),k(0,42),42,43)+skin(k(0,42),A,43,24)+skin(A,ft,20)+patch(P(-14,-26),h(0,34),48);
+ const po=patch(P(-78,-26),[O[0]-1,O[1]+34],48);g+=lift?skin(O,[O[0]-4,O[1]+110],64,43)+skin([O[0]-4,O[1]+110],[O[0]-2,O[1]+146],40)+po+bone(O,[O[0]-4,O[1]+110],11)+bone([O[0]-4,O[1]+116],[O[0]-2,O[1]+150],9):skin(O,[208,275],64,42)+skin([208,275],[209,318],42,43)+skin([209,318],[212,400],43,24)+skin([212,400],[206,423],24,37)+po+bone(O,[208,272],11)+bone([208,282],[212,398],9);
+ g+=skin(H,h(0,135),64,42)+skin(h(0,135),k(0,42),42,43)+skin(k(0,42),A,43,24)+skin(A,ft,24,p.fig?20:37)+patch(P(-14,-26),h(0,34),48);
  for(let y=-138;y<-50;y+=13)g+=bone(P(-50,y),P(-42,y),9);
  const wing=s=>poly([[-46+s*14,-48],[-46+s*42,-74],[-46+s*68,-56],[-46+s*58,-10],[-46+s*34,14],[-46+s*30,36],[-46+s*16,30],[-46+s*4,14],[-46+s*20,-6]].map(z=>P(...z)));
  g+=wing(1)+wing(-1)+poly([P(-60,-50),P(-32,-50),P(-40,-6),P(-46,4),P(-52,-6)]);
@@ -189,32 +192,31 @@ hip(p){
  return{g,fr:{w:W,p:P,h,k}}}
 };
 const door2=t=>({...door(t),prop:'door'}),kwind=t=>({h:25-45*t,k:10+70*t}),rotOut=t=>({ro:-10+70*t}),
- er=t=>({ab:8,rot:-65+130*t}),pull=t=>{const a=125-110*t;return{ab:a,sr:a/3}},flat=f=>t=>Object.assign({w:0,m:0,i:0,d:0},f(t));
+ er=t=>({ab:8,rot:-65+130*t,grip:'up'}),pull=t=>{const a=114-100*t;return{ab:a,sr:a/3}},flat=f=>t=>Object.assign({w:0,m:0,i:0,d:0},f(t));
 // name | view | everyday | action | from-to | nerve | remember | pose | parts [name, bands]; band: a, b, half-width, offset, tendon points
 const D={
 'Back and shoulder':[
 ['Trapezius','back','Shrugging your shoulders','Upper fibres raise the shoulder blade, middle fibres pull it back, lower fibres pull it down','Skull and spine down to T12 → clavicle, acromion and spine of scapula','Accessory nerve (cranial nerve eleven)','The shrug shows the upper fibres working',t=>({sy:6-28*t}),[['Upper fibres',[['n 10 -62','s 38 -40',9,-6]]],['Middle fibres',[['w 264 158','s 14 -30',8]]],['Lower fibres',[['w 264 280','s -20 -20',9,4]]]]],
 ['Levator scapulae','back','Holding a phone between your ear and shoulder','Raises the shoulder blade and side-bends the neck','C1 to C4 → superior angle of scapula','Not needed for PoM 2 (greyed out on the slides)','The name says it: it elevates the scapula',t=>({sy:4-22*t,hd:-22*t}),[['Levator scapulae',[['n 8 -42','s -26 -38',6]]]]],
-['Rhomboid major and minor','back','Pulling the cord to start a lawnmower','Pull the shoulder blade back and rotate it downward','C7 to T5 → medial border of scapula','Not needed for PoM 2 (greyed out on the slides)','Minor sits above major',t=>({sx:18-32*t}),[['Rhomboid minor',[['w 264 146','s -28 -22',5]]],['Rhomboid major',[['w 264 162','s -27 0',7],['w 264 184','s -22 24',7]]]]],
+['Rhomboid major and minor','back','Pulling the cord to start a lawnmower','Pull the shoulder blade back and rotate it downward','C7 to T5 → medial border of scapula','Not needed for PoM 2 (greyed out on the slides)','Minor sits above major',t=>({sx:18-32*t,grip:1}),[['Rhomboid minor',[['w 264 146','s -28 -22',5]]],['Rhomboid major',[['w 264 162','s -27 0',7],['w 264 184','s -22 24',7]]]]],
 ['Latissimus dorsi','back','The pull in front crawl, or scratching your lower back','Extends, adducts and internally rotates the shoulder','Lower spine and iliac crest → intertubercular groove of humerus','Not needed for PoM 2 (greyed out on the slides)','Shown here as the arm being pulled down to your side',pull,[['Latissimus dorsi',[['w 266 235','h -4 26',9,-6],['w 266 290','h -4 29',11,-9],['w 296 352','h -4 32',11,-10]]]]],
 ['Teres major','back','Same as latissimus dorsi: pulling the arm down','Extends, adducts and internally rotates the shoulder','Inferior angle of scapula → intertubercular groove of humerus','Not needed for PoM 2 (greyed out on the slides)','Known as "lat\'s little helper"',pull,[['Teres major',[['s -12 46','h -4 34',8]]]]],
-['Deltoid','back','Lifting your arms into a "T"','Middle fibres abduct, anterior fibres flex, posterior fibres extend','Clavicle, acromion and spine of scapula → deltoid tuberosity','Axillary nerve','Takes over from supraspinatus after about the first 15 degrees. The anterior fibres are hidden in this back view',t=>({ab:12+78*t,sr:22*t}),[['Middle fibres',[['s 44 -40','h 7 58',9,8]]],['Posterior fibres',[['s 10 -30','h 4 58',8,3]]]]],
-['Supraspinatus','back','Starting to swing a shopping bag away from your side','Starts abduction','Supraspinous fossa → greater tubercle','Not needed for PoM 2 (greyed out on the slides)','Rotator cuff. It runs over the top of the joint',t=>({ab:2+28*t}),[['Supraspinatus',[['s -22 -33','h 9 -7',7,6]]]]],
+['Deltoid','back','Lifting your arms into a "T"','Middle fibres abduct, anterior fibres flex, posterior fibres extend','Clavicle, acromion and spine of scapula → deltoid tuberosity','Axillary nerve','Takes over from supraspinatus after about the first 15 degrees. The anterior fibres are hidden in this back view',t=>({ab:12+78*t,sr:22*t,grip:1}),[['Middle fibres',[['s 44 -40','h 7 74',9,8]]],['Posterior fibres',[['s 10 -30','h 4 74',8,3]]]]],
+['Supraspinatus','back','Starting to swing a shopping bag away from your side','Starts abduction','Supraspinous fossa → greater tubercle','Not needed for PoM 2 (greyed out on the slides)','Rotator cuff. It runs over the top of the joint',t=>({ab:2+28*t,grip:1}),[['Supraspinatus',[['s -22 -33','h 9 -7',7,6]]]]],
 ['Infraspinatus and teres minor','back','Hitchhiking with your elbow at your side','Externally rotate the shoulder','Back of the scapula → greater tubercle','Not needed for PoM 2 (greyed out on the slides)','Rotator cuff. Both sit behind the joint, so they turn the arm out',er,[['Infraspinatus',[['s -20 4','h 7 0',10]]],['Teres minor',[['s 2 24','h 8 10',5]]]]],
 ['Subscapularis','back','Pressing your hand into a full belly (the belly press test)','Internally rotates the shoulder','Front surface of scapula → lesser tubercle','Not needed for PoM 2 (greyed out on the slides)','Rotator cuff. Its clinical tests all check internal rotation: belly press, bear hug and lift-off. It is the only one on the front of the scapula. Ribs are drawn behind it here so that you can see it',t=>({ab:20,rot:15-95*t,front:1}),[['Subscapularis',[['s -20 -14','h -5 3',9],['s -14 24','h -5 7',9]]]]],
 ['Serratus anterior','arm','Throwing a punch','Pulls the shoulder blade forward around the ribs','Ribs 1 to 8 → medial border of scapula','Long thoracic nerve','If it is weak, the shoulder blade "wings" off the back',t=>({...door(t*.95),dx:-10+30*t,ribs:1}),[['Serratus anterior',[['w 236 194','s -50 6',6],['w 240 216','s -46 28',6],['w 242 238','s -42 50',6],['w 240 260','s -38 74',6]]]]],
 ['Pectoralis major','back','Hugging someone','Adducts and internally rotates the shoulder','Clavicle, sternum and ribs → intertubercular groove of humerus','Not needed for PoM 2 (greyed out on the slides)','Its upper (clavicular) part also flexes the shoulder',t=>({ab:78-50*t,el:80-150*t,sr:18-18*t,front:1}),[['Clavicular part',[['w 290 154','h -2 34',8]]],['Sternal part',[['w 266 175','h -3 38',9,-3],['w 266 212','h -3 42',11,-6]]]]],
 ['Pectoralis minor','back','Slouching forward under a heavy backpack','Pulls the shoulder blade forward and down','Ribs 3 to 5 → coracoid process','Not needed for PoM 2 (greyed out on the slides)','Shares the coracoid process with coracobrachialis and the short head of biceps',t=>({sy:-6+20*t,sx:2-8*t,front:1}),[['Pectoralis minor',[['w 296 212','s 24 -18',5],['w 298 232','s 24 -18',5],['w 298 252','s 24 -18',5]]]]],
-['Erector spinae','trunk','Standing back up from a bow','Extends the spine; one side alone side-bends it','Sacrum and iliac crest → ribs, vertebrae and skull','Dorsal rami','Also lowers you slowly into the bow',t=>({lean:78-78*t,nk:0}),[['Erector spinae',[['w 216 366','a 20 70',8,-3],['a 20 55','b 20 40',8,-3],['b 20 25','n 12 12',7,-3]]]]],
-['Transversospinalis group','back','Twisting to look behind you','Rotates the spine to the opposite side and steadies it','Transverse processes → spinous processes above','Dorsal rami','Includes multifidus and rotatores. The right side turns you to the left',t=>({tw:50*t}),[['Transversospinalis',[176,202,228,254,280,306,332].map(y=>[`w 280 ${y+22}`,`w 262 ${y-10}`,4])]]]
+['Erector spinae','trunk','Leaning back to look up at the stars','Extends the spine (straightens it and arches it backward)','Sacrum and iliac crest → ribs, vertebrae and skull','Dorsal rami','Extension only: start upright, then arch back',t=>({lean:-24*t,nk:-26*t}),[['Erector spinae',[['w 216 366','a 20 70',8,-3],['a 20 55','b 20 40',8,-3],['b 20 25','n 12 12',7,-3]]]]]
 ],
 'Arm and forearm':[
-['Biceps brachii','arm','Bringing a spoonful of soup to your mouth','Flexes the elbow and supinates the forearm','Long head: supraglenoid tubercle. Short head: coracoid process → radial tuberosity','Musculocutaneous nerve','The palm turns up as the elbow bends',t=>({sh:25*t,el:12+123*t,sup:180*t}),[['Long head',[['s 3 -17','f 5 20',8,17]]],['Short head',[['s 17 -9','f 5 20',7,14]]]]],
+['Biceps brachii','arm','Bringing a spoonful of soup to your mouth','Flexes the elbow and supinates the forearm','Long head: supraglenoid tubercle. Short head: coracoid process → radial tuberosity','Musculocutaneous nerve','The palm turns up as the elbow bends',t=>({sh:20*t,el:12+133*t,sup:180*t}),[['Long head',[['s 3 -17','f 5 20',8,17]]],['Short head',[['s 17 -9','f 5 20',7,14]]]]],
 ['Biceps brachii: the screwdriver turn','turn','Driving in a screw with a screwdriver','Supinates the forearm, most strongly with the elbow bent','Scapula → radial tuberosity','Musculocutaneous nerve','Same muscle as the soup, second job. Soup is the bend, screwdriver is the twist. The elbow is drawn straight here so that you can see the radius turn',t=>({p:1-t}),[['Biceps brachii',[['w 256 6','r -3 34',10]]]]],
-['Brachialis','arm','Lifting a tray with your palms down','Flexes the elbow in any forearm position','Front of the lower humerus → coronoid process and tuberosity of ulna','Musculocutaneous nerve','It attaches to the ulna, so it cannot supinate',t=>({sh:5,el:25+75*t,prop:'tray'}),[['Brachialis',[['h 4 68','f 3 11',8,8]]]]],
-['Coracobrachialis','arm','Swinging your arm forward to bowl','Flexes and adducts the shoulder','Coracoid process → middle of the medial humerus','Musculocutaneous nerve','It never crosses the elbow',t=>({sh:-20+80*t,el:12,sup:90}),[['Coracobrachialis',[['s 17 -9','h 4 68',6,4]]]]],
-['Triceps brachii and anconeus','arm','Pushing a door open','Extend the elbow','Triceps: scapula and back of humerus. Anconeus: lateral epicondyle → olecranon','Radial nerve','The medial head is deep, so it is not drawn separately',door2,[['Triceps long head',[['s -9 15','f -9 -9',8,-15]]],['Triceps lateral head',[['h -5 39','f -9 -9',7,-9]]],['Anconeus',[['h 1 126','f -8 14',4,-3]]]]],
-['Brachioradialis','arm','Lifting a mug to drink','Flexes the elbow, best with the thumb up','Lateral side of lower humerus → styloid process of radius','Radial nerve','The "drinking muscle". It flexes, although its nerve is radial',t=>({sh:10+15*t,el:35+85*t,sup:90,prop:'mug'}),[['Brachioradialis',[['h 5 92','f 8 70',7,8,'f 6 116']]]]],
+['Brachialis','arm','Lifting a tray with your palms down','Flexes the elbow in any forearm position','Front of the lower humerus → coronoid process and tuberosity of ulna','Musculocutaneous nerve','It attaches to the ulna, so it cannot supinate',t=>({sh:5,el:25+75*t,prop:'tray'}),[['Brachialis',[['h 4 86','f 3 11',8,8]]]]],
+['Coracobrachialis','arm','Swinging your arm forward to bowl','Flexes and adducts the shoulder','Coracoid process → middle of the medial humerus','Musculocutaneous nerve','It never crosses the elbow',t=>({sh:-20+80*t,el:12,sup:90}),[['Coracobrachialis',[['s 17 -9','h 4 80',6,4]]]]],
+['Triceps brachii and anconeus','arm','Pushing a door open','Extend the elbow','Triceps: scapula and back of humerus. Anconeus: lateral epicondyle → olecranon','Radial nerve','The medial head is deep, so it is not drawn separately',door2,[['Triceps long head',[['s -9 15','f -9 -9',8,-15]]],['Triceps lateral head',[['h -5 48','f -9 -9',7,-9]]],['Anconeus',[['h 1 151','f -8 14',4,-3]]]]],
+['Brachioradialis','arm','Lifting a mug to drink','Flexes the elbow, best with the thumb up','Lateral side of lower humerus → styloid process of radius','Radial nerve','The "drinking muscle". It flexes, although its nerve is radial',t=>({sh:10+15*t,el:35+85*t,sup:90,prop:'mug'}),[['Brachioradialis',[['h 5 114','f 8 66',7,8,'f 6 112']]]]],
 ['Pronator teres and pronator quadratus','turn','Pouring out a jug','Turn the palm down (pronation)','Teres: medial epicondyle → middle of radius. Quadratus: lower ulna → lower radius','Pronator quadratus: median nerve. Pronator teres: not needed for PoM 2 (greyed out on the slides)','They pull the radius across the ulna',t=>({p:t}),[['Pronator teres',[['w 288 92','r -5 100',7]]],['Pronator quadratus',[['w 278 294','r 0 186',5],['w 278 310','r 0 204',5]]]]],
 ['Supinator','turn','Turning a screwdriver slowly, with little force','Turns the palm up (supination)','Lateral epicondyle and upper ulna → upper radius','Radial nerve','Works with biceps, which adds the power',t=>({p:1-t}),[['Supinator',[['w 234 92','r -4 62',6],['w 276 128','r 0 50',5]]]]],
 ['Flexor carpi radialis, flexor carpi ulnaris and palmaris longus','wrist','Snapping your wrist to dribble a basketball','Flex the wrist','Medial epicondyle → palm side of the hand','Not needed for PoM 2 (greyed out on the slides)','Radialis tilts the hand to the thumb side, ulnaris to the little finger side. They overlap in this side view',flat(t=>({w:-45+105*t,m:10,i:15,d:8})),[['Flexor carpi radialis',[['f -8 -6','f -13 110',7,-6,'f -13 190','h -8 24']]],['Palmaris longus',[['f -10 -6','f -18 90',4,-9,'f -18 192','h -15 30']]],['Flexor carpi ulnaris',[['f -6 -2','f -9 120',5,-2,'f -9 190','h -7 12']]]]],
@@ -277,8 +279,8 @@ const soccer=(x,y,a,r=24)=>G(x,y,a,`<circle r="24" fill="#fff" stroke="#222" str
 const grass=`<path d="M-140 424H520V440H-140Z" fill="#7fae5a"/>`+Array.from({length:33},(_,i)=>`<path d="M${i*20-134} 425l3 -8l3 8" fill="#7fae5a"/>`).join('');
 const driver=(x,y,t)=>{const b=[0,1,2,3].map(i=>{const z=((i*45+t*180)%180)*R;return`<path d="M${(-13*Math.cos(z)).toFixed(1)} -26V24" stroke="#8a5a00" stroke-width="2"/>`}).join('');return G(x,y,0,sh('M-4 28H4V78L2 86H-2L-4 78Z','#c3c9cf')+sh('M-14 -30Q0 -38 14 -30V22Q0 34 -14 22Z','#f2b01e')+b)+G(x,y+90,0,sh(`M${-11*Math.max(.35,Math.abs(Math.cos(t*Math.PI)))} -3H${11*Math.max(.35,Math.abs(Math.cos(t*Math.PI)))}V3H${-11*Math.max(.35,Math.abs(Math.cos(t*Math.PI)))}Z`,'#8c949c'))+`<rect x="${x-70}" y="${y+93}" width="140" height="22" fill="#b98a55"/>`};
 const phone=(b='')=>sh('M-13 -26H13V26H-13Z','#23272e')+`<path d="M-10 -20H10V18H-10Z" fill="#8fd0f5"/>`+b;
-const waves=[330,352,374,396,418].map((y,i)=>`<path d="M-20 ${y}${'q15 -12 30 0t30 0'.repeat(12)}" fill="none" stroke="#3f94cf" stroke-width="4" opacity="${.35+i*.12}"/>`).join('');
-const water=[`<path d="M-20 335H660V440H-20Z" fill="#9fd3f2" opacity=".6"/>`,waves];
+const waves=[350,384,418,452,486,520].map((y,i)=>`<path d="M-140 ${y}${'q15 -12 30 0t30 0'.repeat(16)}" fill="none" stroke="#3f94cf" stroke-width="4" opacity="${.35+i*.12}"/>`).join('');
+const water=[`<path d="M-140 355H820V620H-140Z" fill="#9fd3f2" opacity=".6"/>`,waves];
 const bag=(p,k=1)=>G(p[0],p[1],0,`<path d="M-3 0L-22 44M3 0L22 44" stroke="#4d7d3c" stroke-width="4"/>`+sh('M-30 42H30L26 108H-26Z','#7fb765')+sh('M-14 42Q-18 22 -8 24Q0 26 -2 42Z','#e2c08a')+sh('M6 42V26H18V42Z','#f4f1ea'),k);
 const mug=`<path d="M15 -14Q32 -12 30 2Q28 14 15 12" fill="none" stroke="#3a7ca5" stroke-width="6"/>`+sh('M-16 -24H16V20H-16Z','#3a7ca5')+`<path d="M-6 -30q-6 -8 0 -16t0 -16M7 -30q-6 -8 0 -16t0 -16" fill="none" stroke="var(--mut)" stroke-width="2.5" opacity=".7"/>`;
 const jar=`<rect x="330" y="96" width="190" height="10" fill="#9a734b"/>`+G(425,96,0,sh('M-30 -52H30L34 -6Q34 0 28 0H-28Q-34 0 -34 -6Z','#cfe6ee')+[[-16,-12],[4,-10],[20,-14],[-6,-26],[14,-30],[-20,-30]].map(c=>ci(c[0],c[1],9,'#c98d4a')+`<circle cx="${c[0]-2}" cy="${c[1]-2}" r="1.6" fill="#4a2c12"/><circle cx="${c[0]+3}" cy="${c[1]+2}" r="1.6" fill="#4a2c12"/>`).join('')+sh('M-32 -62H32V-52H-32Z','#3a7ca5'));
@@ -286,24 +288,23 @@ const sand=`<path d="M200 412Q270 384 340 392Q410 396 450 412V440H200Z" fill="#e
 const star=(x,y,r)=>`<path transform="translate(${x} ${y})" d="M0 ${-r}L${r*.25} ${-r*.25}L${r} 0L${r*.25} ${r*.25}L0 ${r}L${-r*.25} ${r*.25}L${-r} 0L${-r*.25} ${-r*.25}Z" fill="#f2b01e"/>`;
 const rot=(a,b,t)=>a+(b-a)*t;
 const P={
-'Trapezius':t=>['',tx(175,95,54,'?')+tx(350,80,54,'?')],
-'Levator':(t,f,p)=>['',at(f.n(39,-66),(p.hd||0)*-1+14,phone(),1.15)],
-'Rhomboid':(t,f)=>{const h=f.f(0,122);return['',`<path d="M${q(h)}L545 392" stroke="#222" stroke-width="3"/>`+G(h[0],h[1],0,sh('M-20 -6H20V6H-20Z','#222'))+G(575,400,0,sh('M-44 10V-14Q-40 -26 0 -26Q40 -26 44 -14V10Z','#4b8b3b')+sh('M-22 -26V-42H20V-26Z','#555')+ci(-32,14,14,'#333')+ci(32,14,14,'#333')+`<path d="M44 -14L78 -120" stroke="#555" stroke-width="6"/>`)]},
+'Trapezius':t=>['',tx(160,85,54,'?')+tx(365,70,54,'?')],
+'Levator':(t,f,p)=>['',at(f.n(52,-88),(p.hd||0)*-1+10,phone(),1.35)],
+'Rhomboid':(t,f)=>{const h=f.f(0,148);return['',`<path d="M${q(h)}L565 502" stroke="#222" stroke-width="3"/>`+G(h[0],h[1],0,sh('M-20 -6H20V6H-20Z','#222'))+G(595,510,0,sh('M-44 10V-14Q-40 -26 0 -26Q40 -26 44 -14V10Z','#4b8b3b')+sh('M-22 -26V-42H20V-26Z','#555')+ci(-32,14,14,'#333')+ci(32,14,14,'#333')+`<path d="M44 -14L78 -120" stroke="#555" stroke-width="6"/>`)]},
 'Latissimus':()=>water,'Teres major':()=>water,
-'Deltoid':(t,f)=>['',at(f.f(0,124),0,`<path d="M-24 0H24" stroke="#666" stroke-width="7"/>`+sh('M-36 -18H-22V18H-36ZM22 -18H36V18H22Z','#4c5866'))],
-'Supraspinatus':(t,f)=>['',bag(f.f(0,126),.62)],
-'Infraspinatus':(t,f)=>{const h=f.t(0,0);return['',ln(h,[h[0]+2,h[1]-26],11,'var(--skin)')+G(585,392,0,sh('M-62 14V-8L-38 -12L-22 -36H22L40 -12L62 -6V14Z','#3a7ca5')+sh('M-30 -13L-18 -30H-3V-13ZM3 -13V-30H18L30 -13Z','#d8eef8')+ci(-34,15,13,'#333')+ci(34,15,13,'#333'))]},
-'Subscapularis':(t,f)=>['',`<circle cx="260" cy="318" r="4" fill="var(--boneline)"/>`+(t>.75?[0,1,2].map(i=>`<path d="M${270-i*11} ${286-i*4}q${-14-i*3} ${20+i*4} 0 ${40+i*8}" fill="none" stroke="#2f6fb0" stroke-width="4" stroke-linecap="round"/>`).join(''):'')],
-'Serratus':(t,f)=>['',sh('M492 60Q520 48 548 60V392H492Z','#8a6f52')+`<path d="M520 0V56" stroke="#555" stroke-width="5"/>`+at(f.k(0,14),0,sh('M-22 -20Q14 -32 26 -6Q30 22 4 25H-22Z','#2f6fb0')+sh('M-32 -18H-20V22H-32Z','#f4f1ea')+sh('M-12 -22Q4 -34 12 -20Q6 -8 -10 -12Z','#3f86cc'))+(t>.85?star(484,52,20)+star(470,205,13):'')],
+'Deltoid':(t,f)=>['',at(f.f(0,150),0,`<path d="M-24 0H24" stroke="#666" stroke-width="7"/>`+sh('M-36 -18H-22V18H-36ZM22 -18H36V18H22Z','#4c5866'))],
+'Supraspinatus':(t,f)=>['',bag(f.f(0,154),.62)],
+'Infraspinatus':(t,f)=>{return['',G(600,500,0,sh('M-62 14V-8L-38 -12L-22 -36H22L40 -12L62 -6V14Z','#3a7ca5')+sh('M-30 -13L-18 -30H-3V-13ZM3 -13V-30H18L30 -13Z','#d8eef8')+ci(-34,15,13,'#333')+ci(34,15,13,'#333'))]},
+'Subscapularis':(t,f)=>['',`<circle cx="260" cy="318" r="4" fill="var(--boneline)"/>`+(t>.75?[0,1,2].map(i=>`<path d="M${222-i*11} ${304-i*4}q${-14-i*3} ${20+i*4} 0 ${40+i*8}" fill="none" stroke="#2f6fb0" stroke-width="4" stroke-linecap="round"/>`).join(''):'')],
+'Serratus':(t,f)=>['',sh('M516 30Q544 18 572 30V400H516Z','#8a6f52')+`<path d="M544 -60V26" stroke="#555" stroke-width="5"/>`+at(f.k(0,14),0,sh('M-22 -20Q14 -32 26 -6Q30 22 4 25H-22Z','#2f6fb0')+sh('M-32 -18H-20V22H-32Z','#f4f1ea')+sh('M-12 -22Q4 -34 12 -20Q6 -8 -10 -12Z','#3f86cc'))+(t>.85?star(508,30,20)+star(494,215,13):'')],
 'Pectoralis major':()=>['',G(262,318,0,ci(-22,-52,11,'#a9713f')+ci(22,-52,11,'#a9713f')+`<ellipse cx="0" cy="16" rx="36" ry="42" fill="#a9713f" stroke="#3a332b"/><ellipse cx="0" cy="20" rx="21" ry="26" fill="#dcb483"/>`+ci(0,-34,28,'#a9713f')+`<ellipse cx="0" cy="-26" rx="13" ry="10" fill="#dcb483"/><circle cx="-10" cy="-40" r="3.5"/><circle cx="10" cy="-40" r="3.5"/><circle cx="0" cy="-30" r="3.5"/>`)],
-'Pectoralis minor':(t,f)=>[sh(`M${168} ${128+20*t}Q260 ${92+20*t} 352 ${128+20*t}V330H168Z`,'#4b8b3b'),`<path d="M${q(f.s(-4,-46))}Q${q(f.s(4,30))} 322 318" fill="none" stroke="#2f5c24" stroke-width="9" opacity=".55"/>`],
-'Erector':(t,f,p)=>['',sh('M'+[[-48,104],[36,104],[36,111],[18,111],[21,158],[-33,158],[-30,111],[-48,111]].map(c=>q(f.n(...c))).join('L')+'Z','#26262b')+sh('M'+[[18,111],[19,121],[-31,121],[-30,111]].map(c=>q(f.n(...c))).join('L')+'Z','#7a4fa3')],
-'Transversospinalis':t=>['',G(168,120,0,sh('M-28 44V-8Q-26 -40 0 -40Q26 -40 28 -8V44L18 34L9 44L0 34L-9 44L-18 34Z','#fff')+`<circle cx="-7" cy="-12" r="4.5"/><circle cx="11" cy="-12" r="4.5"/><ellipse cx="2" cy="4" rx="5" ry="7"/>`+(t>.7?tx(0,-52,24,'Boo!'):''))],
+'Pectoralis minor':(t,f)=>[sh(`M${168} ${128+20*t}Q260 ${92+20*t} 352 ${128+20*t}V330H168Z`,'#4b8b3b'),`<path d="M${q(f.s(-4,-46))}Q${q(f.s(4,30))} 326 318" fill="none" stroke="#2f5c24" stroke-width="9" opacity=".55"/>`],
+'Erector':t=>['',star(150,-62,15)+star(205,-92,10)+star(262,-58,13)+star(385,-40,11)+`<path d="M318 -98A24 24 0 1 0 340 -62A20 20 0 0 1 318 -98Z" fill="#f2b01e"/>`],
 'Biceps brachii: the':(t,f,p)=>['',driver(f.mx,384,t)],
-'Biceps brachii':(t,f)=>{const h=f.k(4,24),a=rot(8,-146,t)*R,e=[h[0]+74*Math.cos(a),h[1]+74*Math.sin(a)];return['',`<rect x="262" y="432" width="258" height="8" fill="#9a734b"/>`+`<path d="M296 392q-7 -10 0 -20t0 -20M326 392q-7 -10 0 -20t0 -20" fill="none" stroke="var(--mut)" stroke-width="3" opacity=".6"/>`+`<ellipse cx="318" cy="404" rx="46" ry="8" fill="#e58a2b" stroke="#3a332b"/>`+ln([h[0]-14*Math.cos(a),h[1]-14*Math.sin(a)],e,5,'#8c949c')+G(e[0],e[1],a/R,`<ellipse rx="13" ry="8" fill="#c3c9cf" stroke="#555"/><ellipse rx="9" ry="5" fill="#e58a2b"/>`)+sh('M272 404Q274 432 304 432H332Q362 432 364 404Q318 420 272 404Z','#3a7ca5')]},
-'Brachialis':(t,f)=>{const o=f.k(0,24);return['',G(o[0]+44,o[1]+4,0,sh('M-32 0Q-32 -26 0 -28Q32 -26 32 0Z','#e0a552')+`<path d="M-33 -2q8 7 16 0t16 0t16 0t16 0" fill="none" stroke="#5d9b3a" stroke-width="5"/><circle cx="-8" cy="-19" r="1.8" fill="#fff3d6"/><circle cx="8" cy="-21" r="1.8" fill="#fff3d6"/><circle cx="17" cy="-13" r="1.8" fill="#fff3d6"/>`)]},
-'Coracobrachialis':(t,f)=>{const o=f.k(0,48);const pin=x=>G(x,436,0,sh('M-9 0Q-14 -22 -5 -40Q-9 -56 0 -58Q9 -56 5 -40Q14 -22 9 0Z','#fff')+`<path d="M-5 -42H5" stroke="#2f6fb0" stroke-width="4"/>`);return[pin(440)+pin(470)+pin(500),at(o,t*160,ci(0,0,28,'#4a3f8f')+`<circle cx="-6" cy="-12" r="3.5"/><circle cx="6" cy="-12" r="3.5"/><circle cx="0" cy="-2" r="3.5"/>`)]},
-'Triceps':(t,f)=>{const x=f.k(0,48)[0];return['',ci(x+22,250,9,'#f2b01e')+`<path d="M${x+12} 250H${x+18}" stroke="#8a5a00" stroke-width="5"/><path d="M${x+12} 40H520V432H${x+12}Z" fill="#8a6f52" opacity=".28"/>`]},
+'Biceps brachii':(t,f)=>{const h=f.k(4,24),a=rot(8,-128,t)*R,e=[h[0]+88*Math.cos(a),h[1]+88*Math.sin(a)];return['',`<g transform="translate(12 24)"><rect x="262" y="432" width="300" height="8" fill="#9a734b"/>`+`<path d="M296 392q-7 -10 0 -20t0 -20M326 392q-7 -10 0 -20t0 -20" fill="none" stroke="var(--mut)" stroke-width="3" opacity=".6"/>`+`<ellipse cx="318" cy="404" rx="46" ry="8" fill="#e58a2b" stroke="#3a332b"/></g>`+ln([h[0]-14*Math.cos(a),h[1]-14*Math.sin(a)],e,5,'#8c949c')+G(e[0],e[1],a/R,`<ellipse rx="13" ry="8" fill="#c3c9cf" stroke="#555"/><ellipse rx="9" ry="5" fill="#e58a2b"/>`)+G(12,24,0,sh('M272 404Q274 432 304 432H332Q362 432 364 404Q318 420 272 404Z','#3a7ca5'))]},
+'Brachialis':(t,f)=>{const o=f.k(0,24);return['',G(o[0]+76,o[1]-1,0,sh('M-32 0Q-32 -26 0 -28Q32 -26 32 0Z','#e0a552')+`<path d="M-33 -2q8 7 16 0t16 0t16 0t16 0" fill="none" stroke="#5d9b3a" stroke-width="5"/><circle cx="-8" cy="-19" r="1.8" fill="#fff3d6"/><circle cx="8" cy="-21" r="1.8" fill="#fff3d6"/><circle cx="17" cy="-13" r="1.8" fill="#fff3d6"/>`)]},
+'Coracobrachialis':(t,f)=>{const o=f.k(0,54);const pin=x=>G(x,476,0,sh('M-9 0Q-14 -22 -5 -40Q-9 -56 0 -58Q9 -56 5 -40Q14 -22 9 0Z','#fff')+`<path d="M-5 -42H5" stroke="#2f6fb0" stroke-width="4"/>`);return[pin(440)+pin(470)+pin(500),at(o,t*160,ci(0,0,28,'#4a3f8f')+`<circle cx="-6" cy="-12" r="3.5"/><circle cx="6" cy="-12" r="3.5"/><circle cx="0" cy="-2" r="3.5"/>`)]},
+'Triceps':(t,f)=>{const x=f.k(0,0)[0]+14;return['',ci(x+22,250,9,'#f2b01e')+`<path d="M${x+12} 250H${x+18}" stroke="#8a5a00" stroke-width="5"/><path d="M${x+12} 0H550V475H${x+12}Z" fill="#8a6f52" opacity=".28"/>`]},
 'Brachioradialis':(t,f)=>['',at(f.k(4,22),0,mug,1.1)],
 'Pronator':(t,f)=>['',G(f.mx+10,470,0,(t>.55?`<path d="M-15 ${24-26*(t-.55)*2}H15L13 26H-13Z" fill="#e58a2b"/>`:'')+sh('M-18 -16H18L14 28H-14Z','rgba(190,224,238,.45)'))+(t>.55?`<path d="M${f.mx+2} 432Q${f.mx+10} 436 ${f.mx+10} 480" fill="none" stroke="#e58a2b" stroke-width="${8*cl((t-.55)*3)}" stroke-linecap="round"/>`:'')+G(f.mx,376,92*t,`<path d="M0 -4Q-4 34 24 44" fill="none" stroke="#3a7ca5" stroke-width="8"/>`+sh('M14 4H66L72 74H8Z','#bfe0ee')+sh('M12 34H69L72 74H8Z','#e58a2b'),.85)],
 'Supinator':(t,f)=>['',driver(f.mx,384,t)],
@@ -333,7 +334,7 @@ const P={
 'Sartorius':(t,f)=>{const a=f.k(0,122),b=f.k(16,148);return['',ln(a,b,24,'#3a7ca5')+ln(f.k(-9,128),f.k(7,155),6,'#222')+(()=>{const g=f.k(-4,146);return ci(g[0],g[1],9,'#ef7fb5')})()]},
 'Gluteus medius':()=>['',G(455,418,0,`<path d="M0 0V-92M0 -92L18 -62L-2 -50M0 0H-14" fill="none" stroke="#d9668f" stroke-width="5" stroke-linejoin="round"/>`+sh('M-34 -108Q-20 -140 14 -134Q42 -126 46 -104Q14 -78 -14 -88Q-30 -94 -34 -108Z','#f29ab8','#b84a75')+`<path d="M-26 -112Q-58 -138 -34 -166Q-14 -186 -32 -202" fill="none" stroke="#f29ab8" stroke-width="11" stroke-linecap="round"/>`+ci(-34,-204,11,'#f29ab8','#b84a75')+sh('M-44 -208L-62 -194L-42 -198Z','#333')+`<circle cx="-36" cy="-207" r="2"/>`)],
 'Tensor':()=>[G(84,310,0,sh('M-90 90V-40L-70 -110H60L74 -30V90Z','#3a7ca5')+sh('M-60 -38L-48 -92H46L56 -38Z','#d8eef8')+ci(10,92,28,'#333')+ci(10,92,12,'#c3c9cf')+`<path d="M30 -14H52" stroke="#1d4a66" stroke-width="6"/>`),''],
-'Deep lateral':(t,f,p)=>{const A=f.k(0,125),r=(p.ro||0)*R,b=[A[0]+Math.sin(r)*44,A[1]+10+Math.cos(r)*8];return['',ln(A,b,24,'#f2a5c0')+`<path d="M${A[0]-18} ${A[1]-6}L${A[0]+18} ${A[1]-28}M${A[0]+18} ${A[1]-6}L${A[0]-18} ${A[1]-28}M${A[0]-18} ${A[1]-30}L${A[0]+18} ${A[1]-50}" stroke="#d9668f" stroke-width="5"/>`]},
+'Deep lateral':(t,f,p)=>{const A=f.k(0,125),r=(p.ro||0)*R,b=[A[0]+Math.sin(r)*46,A[1]+12+Math.cos(r)*10];return['',ln(A,b,24,'#f2a5c0')+`<path d="M${A[0]-18} ${A[1]-6}L${A[0]+18} ${A[1]-28}M${A[0]+18} ${A[1]-6}L${A[0]-18} ${A[1]-28}M${A[0]-18} ${A[1]-30}L${A[0]+18} ${A[1]-50}" stroke="#d9668f" stroke-width="5"/>`]},
 'Adductor longus':()=>[G(262,330,0,`<ellipse cy="-20" rx="92" ry="98" fill="#8a5a33"/>`),G(262,360,0,sh('M-26 -52L-32 -80L-12 -62ZM26 -52L32 -80L12 -62Z','#6b4323')+sh('M-28 -54Q0 -74 28 -54L20 24Q24 56 0 58Q-24 56 -20 24Z','#a9713f')+`<path d="M-6 -62L6 -62L4 14H-4Z" fill="#fff"/><circle cx="-18" cy="-24" r="4"/><circle cx="18" cy="-24" r="4"/><circle cx="-8" cy="42" r="3"/><circle cx="8" cy="42" r="3"/>`,.72)],
 'Pectineus':()=>['',''],
 'Gracilis':(t,f)=>{const a=228,b=f.k(-20,-4)[0],y=292;return[`<ellipse cx="${(a+b)/2}" cy="${y}" rx="${Math.max(12,(b-a)/2+3)}" ry="${40+18*t}" fill="#7a9fd0" stroke="#3a332b"/>`,'']},
@@ -343,7 +344,7 @@ const P={
 'Gastrocnemius':(t,f)=>{const y=f.h(0,72)[1],x=f.h(0,72)[0],pl=(...a)=>'M'+a.map(c=>q(c)).join('L');return[`<path d="M300 150H520" stroke="#b98a55" stroke-width="10" stroke-linecap="round"/><path d="M400 150V412M500 150V412" stroke="#9a734b" stroke-width="7"/>`,
  `<path d="${pl(f.o(4,-14),f.o(10,20),f.o(-14,92),f.t(9,2),f.u(9,16),f.u(-9,18),f.o(-39,94),f.o(-34,34),f.o(-40,-30),f.o(-24,-44))}Z" fill="#f2a5c0" fill-opacity=".6" stroke="#d9668f" stroke-width="2" stroke-linejoin="round"/>`+`<path d="${pl(f.k(-20,212),f.k(18,192))}${pl(f.k(18,212),f.k(-22,192))}${pl(f.k(-22,190),f.k(18,172))}${pl(f.k(18,190),f.k(-22,172))}" stroke="#d9668f" stroke-width="4.5" stroke-linecap="round"/>`+
  [[104,16,0],[88,10,-9],[66,6,-17]].map(([w,d,o],i)=>`<path d="M${x-w} ${y+o+4}${Array.from({length:8},()=>`q${w/8} ${d} ${w/4} 0`).join('')}Q${x} ${y+o-34} ${x-w} ${y+o+4}Z" fill="${['#f7c3d6','#f9d3e1','#fce4ed'][i]}" stroke="#d9668f" stroke-width="1.5"/>`).join('')]},'Plantaris':()=>[jar,''],
-'Soleus':()=>[sh('M30 180H196V194H30Z','#9a734b')+sh('M30 60H42V180H30Z','#9a734b')+`<path d="M44 194V412M176 194V412" stroke="#9a734b" stroke-width="11"/>`,''],
+'Soleus':()=>[sh('M-24 196H210V210H-24Z','#9a734b')+sh('M-24 30H-12V196H-24Z','#9a734b')+`<path d="M-12 210V412M190 210V412" stroke="#9a734b" stroke-width="11"/>`,''],
 'Popliteus':t=>['',G(338,170,0,`<path d="M-17 ${-16-12*t}V${-34-12*t}A17 17 0 0 1 17 ${-34-12*t}V${t>.35?-26-12*t:-14}" fill="none" stroke="#8c949c" stroke-width="8"/>`+sh('M-27 -18H27V26H-27Z','#f2b01e')+ci(0,0,6,'#3a332b')+`<path d="M0 0V14" stroke="#3a332b" stroke-width="5"/>`)],
 'Tibialis posterior':(t,f,p)=>[`<g transform="translate(330 0) scale(-1 1)">${V.heel(p).g}</g>`,''],
 'Flexor hallucis':(t,f)=>['',t>.45?G(f.u(0,8)[0]-20,f.u(0,8)[1]+16,0,[[-30,6,13],[-48,0,9],[-12,10,10],[-62,8,6]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]*(.5+t*.6)}" fill="var(--rib)" opacity=".7"/>`).join('')):''],
@@ -353,7 +354,7 @@ const PK=Object.keys(P);
 // ---- compartments: [title, group nerve, exceptions, name prefixes]
 const S={
 'Back and shoulder':[
-['Back','','',['Trapezius','Levator','Rhomboid','Latissimus','Erector','Transverso']],
+['Back','','',['Trapezius','Levator','Rhomboid','Latissimus','Erector']],
 ['Shoulder','','',['Deltoid','Teres major','Serratus','Pectoralis major','Pectoralis minor']],
 ['Rotator cuff','','',['Supraspinatus','Infraspinatus','Subscapularis']]],
 'Arm and forearm':[
@@ -396,7 +397,8 @@ function render(it,t,refs,trail){
   for(const d of[A,te.length?te[te.length-1]:B])dots+=`<circle cx="${d[0].toFixed(1)}" cy="${d[1].toFixed(1)}" r="3.2" fill="var(--ink)" stroke="var(--panel)" stroke-width="1.2"/>`});
  const flip=(p.front&&it[1]!='hand')||(it[1]=='hand'&&!p.front);
  const pk=PK.find(k=>it[0].startsWith(k)),[u,v]=pk?P[pk](t,fr,p,flip):['',''];
- return{h:`<g${flip?' transform="translate(520 0) scale(-1 1)"':''}>${paint(u+g+v)}${trail||''}${m}${dots}</g>`,lens,mid:mid.map(a=>flip?[520-a[0],a[1]]:a),vb:p.vb||{back:p.front?'-138 0 562 440':'130 0 530 440',hand:'70 90 380 350',wrist:'0 60 480 330',turn:'80 0 360 500',heel:'0 0 440 440'}[it[1]]}}
+ return{h:`<g${flip?' transform="translate(520 0) scale(-1 1)"':''}>${paint(u+g+v)}${trail||''}${m}${dots}</g>`,lens,mid:mid.map(a=>flip?[520-a[0],a[1]]:a),vb:p.vb||(it[1]=='back'?(x=>p.front?`${520-x} -26 ${x-76} 580`:`78 -26 ${x-78} 580`)(backR(it)):{arm:'60 -32 500 520',trunk:'70 -115 400 560',kick:'0 0 520 450',hip:'0 0 520 460',hand:'70 66 380 374',wrist:'0 60 480 330',turn:'80 0 360 510',heel:'0 0 440 440'}[it[1]])}}
+const backR=it=>it.xr=it.xr||({Rho:690,Inf:680}[it[0].slice(0,3)]||Math.max(440,...[0,.25,.5,.75,1].map(t=>V.back(it[7](t)).fr.t(0,0)[0]+62)))
 const item=()=>D[grp][ix];
 let trail='',LB=[];
 const wrap2=n=>{const o=[''];for(const w of n.split(' '))(o[o.length-1]+w).length>19&&o[o.length-1]?o.push(w+' '):o[o.length-1]+=w+' ';return o.map(x=>x.trim())};
@@ -416,7 +418,7 @@ function draw(){const it=item(),r=render(it,T,ref,trail),{vb,K,rows,top}=LB;let 
  const G0=document.createElementNS('http://www.w3.org/2000/svg','g');G0.innerHTML=lead;S0.insertBefore(G0,S0.querySelector('text[data-c]'));
  $('t').value=Math.round(T*100);document.querySelectorAll('#key b').forEach(b=>b.style.width=Math.round(12+88*T)+'%')}
 const VN={arm:'Side view',trunk:'Side view',wrist:'Side view, palm facing down',turn:'Front view of the right forearm',kick:'Side view',leg:'Side view',heel:'Back view of the right leg'};
-const SHORT=[['Rhomboid','Rhomboids'],['Transverso','Transversospinalis'],['Biceps brachii: the','Biceps: screwdriver'],['Biceps brachii','Biceps: soup'],['Triceps','Triceps and anconeus'],['Pronator','Pronators'],['Flexor carpi','Wrist flexors'],['Extensor carpi','Wrist extensors'],['Extensor pollicis','Thumb extensors'],['Abductor pollicis','Thumb abductors'],['Hamstrings','Hamstrings'],['Vastus','Vastus muscles'],['Gluteus medius','Gluteus medius and minimus'],['Deep','Deep rotators'],['Adductor longus','Adductors'],['Fibularis','Fibularis longus and brevis']];
+const SHORT=[['Rhomboid','Rhomboids'],['Biceps brachii: the','Biceps: screwdriver'],['Biceps brachii','Biceps: soup'],['Triceps','Triceps and anconeus'],['Pronator','Pronators'],['Flexor carpi','Wrist flexors'],['Extensor carpi','Wrist extensors'],['Extensor pollicis','Thumb extensors'],['Abductor pollicis','Thumb abductors'],['Hamstrings','Hamstrings'],['Vastus','Vastus muscles'],['Gluteus medius','Gluteus medius and minimus'],['Deep','Deep rotators'],['Adductor longus','Adductors'],['Fibularis','Fibularis longus and brevis']];
 const short=n=>(SHORT.find(x=>n.startsWith(x[0]))||[0,n])[1];
 const btn=(txt,on,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.setAttribute('aria-pressed',on);b.onclick=fn;return b};
 function pick(i){ix=i;const it=item(),f=it[7](0),s=it.sec,foc=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#list,#secs');ph=0;T=0;ref=render(it,.5).lens;trail=trailOf(it);layout();
