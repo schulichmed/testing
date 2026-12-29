@@ -205,6 +205,7 @@ hip(p){
 const door2=t=>({...door(t),prop:'door'}),kwind=t=>({h:25-45*t,k:10+70*t}),rotOut=t=>({ro:-10+70*t}),
  er=t=>({ab:8,rot:-65+130*t,grip:'up'}),pull=t=>{const a=114-100*t;return{ab:a,sr:a/3}},flat=f=>t=>Object.assign({w:0,m:0,i:0,d:0},f(t));
 // name | view | everyday | action | from-to | nerve | remember | pose | parts [name, bands]; band: a, b, half-width, offset, tendon points
+const tuck=t=>({ab:42-26*t,el:26-85*t,sr:8-8*t,vb:'-10 -20 600 520'});
 const D={
 'Back and shoulder':[
 ['Trapezius: upper fibres','back','Shrugging your shoulders','Elevate the scapula. With the lower fibres, rotate the glenoid cavity superiorly','Skull and neck → clavicle','Spinal accessory nerve (cranial nerve eleven)','Up, back, down: upper fibres lift, middle fibres pull back, lower fibres pull down. The faint bands are the other two parts',t=>({sy:6-28*t}),[['Upper fibres',[['n 10 -62','s 38 -40',9,-6]]]]],
@@ -212,7 +213,7 @@ const D={
 ['Trapezius: lower fibres','back','Pushing down a coffee plunger','Depress the scapula. With the upper fibres, rotate the glenoid cavity superiorly','Mid back, down to T12 → spine of scapula','Spinal accessory nerve (cranial nerve eleven)','They run up to the shoulder blade from below, so they pull it down. Keep your elbow straight and the push comes from your shoulder',t=>({sy:-20+38*t,ab:4,grip:1,vb:'70 -26 420 660'}),[['Lower fibres',[['w 264 280','s -20 -20',9,4],['w 264 240','s -16 -24',7,3]]]]],
 ['Levator scapulae','back','Holding a phone between your ear and shoulder','Elevates the scapula and rotates it to depress the glenoid cavity','C1 to C4 → superior angle of scapula','Dorsal scapular nerve and C3 to C4 spinal nerves','The name says it: it elevates the scapula',t=>({sy:4-22*t,hd:-22*t}),[['Levator scapulae',[['n 8 -42','s -26 -38',6]]]]],
 ['Rhomboid major and minor','back','Pulling the cord to start a lawnmower','Retract the scapula, rotate it to depress the glenoid cavity, and fix it to the thoracic wall','C7 to T5 → medial border of scapula','Dorsal scapular nerve','Minor sits above major',t=>({sx:18-32*t,grip:1}),[['Rhomboid minor',[['w 264 146','s -28 -22',5]]],['Rhomboid major',[['w 264 162','s -27 0',7],['w 264 184','s -22 24',7]]]]],
-['Latissimus dorsi','back','The pull in front crawl, or scratching your lower back','Extends, adducts and medially rotates the humerus','Lower spine and iliac crest → intertubercular groove of humerus','Thoracodorsal nerve','Scratching your lower back uses it too: extension, adduction and internal rotation',pull,[['Latissimus dorsi',[['w 266 235','h -4 26',9,-6],['w 266 290','h -4 29',11,-9],['w 296 352','h -4 32',11,-10]]]]],
+['Latissimus dorsi','back','Tucking in the back of your shirt','Extends, adducts and medially rotates the humerus','Lower spine and iliac crest → intertubercular groove of humerus','Thoracodorsal nerve','Arm back, in and rolled in: the same position as scratching your lower back. It is also the swimmer\'s muscle, because it powers the pull in front crawl (not the reach)',tuck,[['Latissimus dorsi',[['w 266 235','h -4 26',9,-6],['w 266 290','h -4 29',11,-9],['w 296 352','h -4 32',11,-10]]]]],
 ['Teres major','back','Same as latissimus dorsi: pulling the arm down','Adducts and medially rotates the humerus','Inferior angle of scapula → intertubercular groove of humerus','Lower subscapular nerve','Known as "lat\'s little helper"',pull,[['Teres major',[['s -12 46','h -4 34',8]]]]],
 ['Deltoid','back','Lifting your arms into a "T"','Anterior: flexes and medially rotates the arm. Middle: abducts the arm. Posterior: extends and laterally rotates the arm','Clavicle, acromion and spine of scapula → deltoid tuberosity','Axillary nerve','Takes over from supraspinatus after about the first 15 degrees. The anterior fibres are hidden in this back view',t=>({ab:12+78*t,sr:22*t,grip:1}),[['Middle fibres',[['s 44 -40','h 7 74',9,8]]],['Posterior fibres',[['s 10 -30','h 4 74',8,3]]]]],
 ['Supraspinatus','back','Starting to swing a shopping bag away from your side','First 15 degrees of arm abduction. Stabilizes the glenohumeral joint','Supraspinous fossa → greater tubercle','Suprascapular nerve','Rotator cuff. It runs over the top of the joint',t=>({ab:2+28*t,grip:1}),[['Supraspinatus',[['s -22 -33','h 9 -7',7,6]]]]],
@@ -311,7 +312,14 @@ const P={
 'Trapezius: lower':(t,f)=>{const h=f.t(0,0),x=h[0],y=h[1]+22;return[`<rect x="${x-38}" y="545" width="76" height="80" rx="6" fill="#e9eef2" stroke="#3a332b" stroke-width="2"/><rect x="${x-35}" y="${y+62}" width="70" height="${622-y-62}" fill="#6b4a2f"/><path d="M${x} ${y}V${y+62}" stroke="#6d6a7c" stroke-width="6"/><rect x="${x-35}" y="${y+58}" width="70" height="7" fill="#6d6a7c"/><rect x="${x-42}" y="540" width="84" height="9" rx="4" fill="#3a332b"/><path d="M${x+38} 562q24 0 24 24t-24 24" fill="none" stroke="#3a332b" stroke-width="7"/><circle cx="${x}" cy="${y-2}" r="13" fill="#3a332b"/>`,trapGhost(f,2)]},
 'Levator':(t,f,p)=>['',at(f.n(52,-88),(p.hd||0)*-1+10,phone(),1.35)],
 'Rhomboid':(t,f)=>{const h=f.f(0,148);return['',`<path d="M${q(h)}L565 502" stroke="#222" stroke-width="3"/>`+G(h[0],h[1],0,sh('M-20 -6H20V6H-20Z','#222'))+G(595,510,0,sh('M-44 10V-14Q-40 -26 0 -26Q40 -26 44 -14V10Z','#4b8b3b')+sh('M-22 -26V-42H20V-26Z','#555')+ci(-32,14,14,'#333')+ci(32,14,14,'#333')+`<path d="M44 -14L78 -120" stroke="#555" stroke-width="6"/>`)]},
-'Latissimus':()=>water,'Teres major':()=>water,
+'Teres major':()=>water,
+'Latissimus':(t,f,p)=>{const e=f.f(0,0),w=f.f(0,122),y=462-58*cl(t*1.5-.5),
+ pants='<path d="M170 404Q260 416 350 404L352 460L340 620H266L260 480L254 620H180L168 460Z" fill="#3d4a63" stroke="#1f1a2e" stroke-width="2.2"/>',
+ tail=y>410?`<path d="M262 396Q306 398 349 392L352 ${y-8}Q330 ${y+6} 306 ${y-2}T262 ${y}Z" fill="#a9d3ee" stroke="#1f1a2e" stroke-width="2"/>`:'',
+ band='<path d="M170 398Q260 410 350 398V414Q260 426 170 414Z" fill="#6b4a2f" stroke="#1f1a2e" stroke-width="2"/>',
+ side=paint(V.arm({sh:35-80*t,el:15+35*t,sup:0}).g);
+ return['',pants+band+tail+paint(skin(e,w,32,21)+palmHand(Fr(w,p.el),p.el<-20?-1:1))+bone(e,w,7)
+ +`<rect x="432" y="-12" width="150" height="196" rx="10" fill="#fff" stroke="#582c83" stroke-width="2"/><svg x="436" y="-8" width="142" height="148" viewBox="10 -30 430 450">${side}</svg>`+tx(507,158,13,'From the side:')+tx(507,175,13,'extension')]},
 'Deltoid':(t,f)=>['',at(f.f(0,150),0,`<path d="M-24 0H24" stroke="#666" stroke-width="7"/>`+sh('M-36 -18H-22V18H-36ZM22 -18H36V18H22Z','#4c5866'))],
 'Supraspinatus':(t,f)=>['',bag(f.f(0,154),.62)],
 'Infraspinatus':(t,f)=>{return['',G(600,500,0,sh('M-62 14V-8L-38 -12L-22 -36H22L40 -12L62 -6V14Z','#3a7ca5')+sh('M-30 -13L-18 -30H-3V-13ZM3 -13V-30H18L30 -13Z','#d8eef8')+ci(-34,15,13,'#333')+ci(34,15,13,'#333'))]},
@@ -379,9 +387,9 @@ const ACT={"Splenius": ["Plane spotting", "Your head and neck tip back to follow
 "Trapezius: lower fibres": ["Pushing down a coffee plunger", "Your arm stays straight while your shoulder presses down, away from your ear."],
 "Levator scapulae": ["Holding a phone with your shoulder", "Your shoulder lifts and your neck tilts to pin the phone against your ear."],
 "Rhomboid": ["Starting a lawnmower", "You yank the cord, and your shoulder blade slides back toward your spine."],
-"Latissimus dorsi": ["Swimming (front crawl)", "Your raised arm pulls down through the water to your side."],
+"Latissimus dorsi": ["Tucking in the back of your shirt", "Your arm goes back (extension), in towards your body (adduction) and rolls inward so your hand reaches behind you (medial rotation)."],
 "Erector spinae": ["Stargazing", "You start upright, then arch your back and neck to look up at the stars."],
-"Teres major": ["Swimming (front crawl)", "The same arm pull as latissimus dorsi: your raised arm comes down to your side."],
+"Teres major": ["Swimming (front crawl)", "The pull of the stroke: your raised arm comes down through the water to your side. Latissimus dorsi powers this too."],
 "Deltoid": ["Lifting a dumbbell out to the side", "Your straight arm rises from your side to shoulder height, making half of a “T”."],
 "Supraspinatus": ["Swinging a shopping bag away from your side", "Your arm starts at your side and moves the first few degrees outward."],
 "Infraspinatus": ["Hitchhiking", "Your elbow stays at your side while your forearm swings outward, thumb up."],
@@ -520,10 +528,10 @@ const BY={"Shoulder blade and spine":[["Shoulder blade up","Think of a shrug.","
 ["Spine rotation","Think of twisting to look behind you.","Transversospinalis,Splenius*"],
 ["Side bending","One side working alone.","Erector*,Splenius*"]],
 "Shoulder":[["Flexion","Think of swinging your arm forward to bowl.","Coracobrachialis,Pectoralis major*,Deltoid*,Biceps brachii*"],
-["Extension","Think of pulling your arm back, or reaching to scratch your lower back.","Latissimus*,Teres major*,Deltoid*,Triceps*"],
+["Extension","Think of pulling your arm back, or tucking in the back of your shirt.","Latissimus,Teres major*,Deltoid*,Triceps*"],
 ["Abduction","Think of lifting your arm out into a “T”. Supraspinatus starts it, then deltoid takes over.","Supraspinatus,Deltoid"],
 ["Adduction","Think of pulling your arm down to your side, or hugging.","Latissimus,Teres major,Pectoralis major,Coracobrachialis*"],
-["Medial (internal) rotation","Think of the belly press. Subscapularis is the only rotator cuff muscle here.","Subscapularis,Pectoralis major*,Latissimus*,Teres major*,Deltoid*"],
+["Medial (internal) rotation","Think of the belly press. Subscapularis is the only rotator cuff muscle here.","Subscapularis,Pectoralis major*,Latissimus,Teres major*,Deltoid*"],
 ["Lateral (external) rotation","Think of hitchhiking.","Infraspinatus,Deltoid*"]],
 "Elbow and forearm":[["Elbow flexion","Think of bringing food or a drink to your mouth. Brachioradialis is the odd one out, because it is in the posterior compartment.","Biceps brachii,Brachialis,Brachioradialis"],
 ["Elbow extension","Think of pushing a door open.","Triceps"],
