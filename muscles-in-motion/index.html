@@ -167,10 +167,11 @@ hand(p){
  return{g,fr}},
 dev(p){
  const f=Fr([500,250],-90),h=Fr(f(0,265),-90+p.u),o=h(0,56),m=Fr(o,152+p.u);
- let g=skin(f(0,-60),f(0,110),84,70)+skin(f(0,110),f(0,265),70,46)+skin(h(0,4),h(0,30),48,74)+skin(h(-16,50),h(16,50),56,56);
+ const ham=G(o[0],o[1],28-p.u,sh('M-6 -146H6L8 64Q0 70 -8 64Z','#d9a566')+sh('M-38 -170H-28V-166H10Q26 -168 36 -152Q22 -156 12 -146H-28V-142H-38Z','#8c949c')),bk=p.front;
+ let g=(bk?ham+skin(h(-30,14),h(-46,48),24,19)+[27,9,-9,-27].map(x=>skin(h(x,60),h(x,82),19,17)).join(''):'')+skin(f(0,bk?-240:-60),f(0,110),84,70)+skin(f(0,110),f(0,265),70,46)+skin(h(0,4),h(0,30),48,74)+skin(h(-16,50),h(16,50),56,56);
  g+=bone(f(-13,2),f(-10,252),9)+bone(f(14,-10),f(12,250),8)+[[-14,8],[-1,8],[12,8],[-14,20],[0,21],[14,20]].map(c=>dot(h(...c),7)).join('')+[-24,-8,8,24].map(x=>bone(h(x*.75,30),h(x,64),7)).join('');
- g+=G(o[0],o[1],28-p.u,sh('M-6 -146H6L8 64Q0 70 -8 64Z','#d9a566')+sh('M-38 -170H-28V-166H10Q26 -168 36 -152Q22 -156 12 -146H-28V-142H-38Z','#8c949c'));
- g+=[27,9,-9,-27].map(x=>skin(h(x,78),h(x,44),17,16)).join('')+skin(h(-30,14),h(-42,42),24,19)+skin(h(-42,42),h(-24,68),18,15);
+ if(bk)g+=bone(f(4,-16),f(4,-240),14);else g+=ham;
+ if(!bk)g+=[27,9,-9,-27].map(x=>skin(h(x,78),h(x,44),17,16)).join('')+skin(h(-30,14),h(-42,42),24,19)+skin(h(-42,42),h(-24,68),18,15);
  return{g,fr:{w:W,f,h,m}}},
 leg(p){
  const L=230,an=p.o===undefined?90:p.o,ti=p.k||0,ha=p.h||0,z=Fr([0,0],an),at=p.on=='ball'?z(-26,94):p.on=='heel'?z(-26,-32):[0,0],to=p.on=='ball'?[330,398]:p.on=='heel'?[204,398]:[236,p.y||350];
@@ -247,7 +248,9 @@ const D={
 ['Flexor digitorum profundus','wrist','Hanging on by your fingertips, like a rock climber','Flexes the wrist and the interphalangeal joints of digits 2 to 5','Front of ulna → distal phalanges of fingers 2 to 5','Fingers 2 and 3: median nerve. Fingers 4 and 5: ulnar nerve','The only muscle that bends the fingertip joint',flat(t=>({m:35*t,i:65*t,d:70*t})),[['Flexor digitorum profundus',[['f -9 20','f -10 130',8,-4,'f -10 195','h -8 40','a -6 6','a -6 40','b -5 24','c -4 8']]]]],
 ['Carpi radialis: wrist abduction','dev','Lifting a hammer back','Abduction of the wrist (radial deviation): flexor carpi radialis, with extensor carpi radialis longus and brevis','Flexor carpi radialis: medial epicondyle → base of second metacarpal. The extensors: lateral side of the elbow → second and third metacarpals','Flexor carpi radialis: median nerve. Extensor carpi radialis longus and brevis: radial nerve','Radialis = radius = thumb side. The flexor and extensors cancel out each other\'s bending, so the hand only tilts sideways',t=>({u:28-46*t}),[['Flexor carpi radialis',[['f 27 -2','f -3 160',9,-5,'f -11 255','h -13 26']]],['Extensor carpi radialis longus and brevis',[['f -30 -6','f -31 130',7,-3,'f -20 256','h -22 28']]]]],
 ['Carpi ulnaris: wrist adduction','dev','Striking a nail with a hammer','Adduction of the wrist (ulnar deviation): flexor carpi ulnaris, with extensor carpi ulnaris','Flexor carpi ulnaris: medial epicondyle and ulna → pisiform and fifth metacarpal. Extensor carpi ulnaris: lateral epicondyle → fifth metacarpal','Flexor carpi ulnaris: ulnar nerve. Extensor carpi ulnaris: radial nerve','Ulnaris = ulna = little finger side. Lift with radialis, strike with ulnaris',t=>({u:-18+46*t}),[['Flexor carpi ulnaris',[['f 24 -2','f 15 160',9,-3,'f 13 252','h 15 20']]],['Extensor carpi ulnaris',[['f 36 10','f 31 150',6,3,'f 21 256','h 22 28']]]]],
-['Extensor carpi radialis longus, extensor carpi radialis brevis and extensor carpi ulnaris','wrist','Revving a motorcycle','Extension of the wrist. Abduction (radial deviation): extensor carpi radialis longus and brevis. Adduction (ulnar deviation): extensor carpi ulnaris','Lateral side of the elbow → back of the metacarpals','Radial nerve','They steady the wrist whenever you make a fist',flat(t=>({w:35-85*t,m:70,i:80,d:40})),[['Extensor carpi radialis longus',[['f 10 -22','f 15 90',6,7,'f 14 190','h 8 24']]],['Extensor carpi radialis brevis',[['f 7 -8','f 11 110',6,4,'f 10 190','h 7 28']]],['Extensor carpi ulnaris',[['f 5 -2','f 7 125',4,1,'f 7 190','h 5 20']]]]],
+['Extensor carpi radialis longus, extensor carpi radialis brevis and extensor carpi ulnaris','wrist','Revving a motorcycle','Extension of the wrist. Abduction (radial deviation): extensor carpi radialis longus and brevis. Adduction (ulnar deviation): extensor carpi ulnaris','Lateral side of the elbow → back of the metacarpals','Radial nerve','They steady the wrist whenever you make a fist. Each tilt has its own hammer animation',flat(t=>({w:35-85*t,m:70,i:80,d:40})),[['Extensor carpi radialis longus',[['f 10 -22','f 15 90',6,7,'f 14 190','h 8 24']]],['Extensor carpi radialis brevis',[['f 7 -8','f 11 110',6,4,'f 10 190','h 7 28']]],['Extensor carpi ulnaris',[['f 5 -2','f 7 125',4,1,'f 7 190','h 5 20']]]]],
+['Carpi radialis extensors: wrist abduction','dev','Lifting a hammer back','Abduction of the wrist (radial deviation): extensor carpi radialis longus and brevis','Lateral side of the elbow → second metacarpal (longus) and third metacarpal (brevis)','Radial nerve','Radialis = radius = thumb side. They work with flexor carpi radialis on the palm side',t=>({front:1,u:28-46*t}),[['Extensor carpi radialis longus',[['f -30 -12','f -29 125',7,3,'f -19 254','h -17 28']]],['Extensor carpi radialis brevis',[['f -20 4','f -14 150',7,3,'f -8 254','h -5 30']]]]],
+['Carpi ulnaris extensor: wrist adduction','dev','Striking a nail with a hammer','Adduction of the wrist (ulnar deviation): extensor carpi ulnaris','Lateral epicondyle and ulna → fifth metacarpal','Radial nerve','Ulnaris = ulna = little finger side. It works with flexor carpi ulnaris on the palm side. Careful: its nerve is radial, not ulnar',t=>({front:1,u:-18+46*t}),[['Extensor carpi ulnaris',[['f -16 0','f 17 155',8,5,'f 17 254','h 19 28']]]]],
 ['Extensor digitorum and extensors digiti minimi and indicis','wrist','Letting go of an apple','Extend digits 2 to 5. Extensor digiti minimi is for the little finger, and extensor indicis lets the index finger extend on its own','Lateral epicondyle (extensor indicis: back of the ulna) → backs of the middle and distal phalanges','Radial nerve','They straighten the knuckles first, then the finger joints. Only extensor digitorum is drawn. Extensor indicis is deep, so you can point with just your index finger',flat(t=>({m:70-75*t,i:80-80*t,d:45-45*t})),[['Extensor digitorum',[['f 9 -6','f 15 120',7,6,'f 13 195','h 9 40','h 9 72','a 7 10','a 6 40','b 5 14','c 4 6']]]]]
 ],
 'Thumb and hand':[
@@ -345,8 +348,8 @@ const P={
 'Brachioradialis':(t,f)=>['',at(f.k(4,22),0,mug,1.1)],
 'Pronator':(t,f)=>['',G(f.mx+10,470,0,(t>.55?`<path d="M-15 ${24-26*(t-.55)*2}H15L13 26H-13Z" fill="#e58a2b"/>`:'')+sh('M-18 -16H18L14 28H-14Z','rgba(190,224,238,.45)'))+(t>.55?`<path d="M${f.mx+2} 432Q${f.mx+10} 436 ${f.mx+10} 480" fill="none" stroke="#e58a2b" stroke-width="${8*cl((t-.55)*3)}" stroke-linecap="round"/>`:'')+G(f.mx,376,92*t,`<path d="M0 -4Q-4 34 24 44" fill="none" stroke="#3a7ca5" stroke-width="8"/>`+sh('M14 4H66L72 74H8Z','#bfe0ee')+sh('M12 34H69L72 74H8Z','#e58a2b'),.85)],
 'Supinator':(t,f)=>['',driver(f.mx,384,t)],
-'Carpi ':(t,f,p)=>[`<rect x="60" y="30" width="40" height="370" fill="#e3d6c3" stroke="#3a332b" stroke-width="1.5"/>`+sh('M100 119H138V113H143V127H138V121H100Z','#8c949c'),
- tx(440,196,15,'Thumb side')+tx(440,318,15,'Little finger side')+(p.u>25?`<path d="M146 98L156 84M136 96L134 80M126 102L114 90" stroke="#f2b01e" stroke-width="4" stroke-linecap="round"/>`:'')],
+'Carpi ':(t,f,p,fl)=>[`<rect x="60" y="30" width="40" height="370" fill="#e3d6c3" stroke="#3a332b" stroke-width="1.5"/>`+sh('M100 119H138V113H143V127H138V121H100Z','#8c949c'),
+ tx(440,fl?318:196,15,fl?'Little finger side':'Thumb side',fl)+tx(fl?333:440,fl?196:318,15,fl?'Thumb side':'Little finger side',fl)+(p.u>25?`<path d="M146 98L156 84M136 96L134 80M126 102L114 90" stroke="#f2b01e" stroke-width="4" stroke-linecap="round"/>`:'')],
 'Flexor carpi':(t,f)=>{const o=f.h(-52,74),d=70*cl((t-.55)*2.2);return['',G(o[0]+d*.2,o[1]+d,t*50,ci(0,0,38,'#e07b2a')+`<path d="M-38 0H38M0 -38V38M-27 -27Q0 0 -27 27M27 -27Q0 0 27 27" fill="none" stroke="#3a1d08" stroke-width="2.2"/>`)]},
 'Flexor digitorum superficialis':(t,f)=>['',bag(f.a(-14,30),1.05)],
 'Flexor digitorum profundus':(t,f)=>['',at(f.a(-34,22),0,sh('M-34 -14Q-20 -26 6 -20Q30 -18 30 2Q34 26 6 28Q-28 32 -36 12Z','#8d8f97')+`<circle cx="-4" cy="6" r="5" fill="#5a5c63"/>`)],
@@ -416,6 +419,8 @@ const ACT={"Splenius": ["Plane spotting", "Your head and neck tip back to follow
 "Brachioradialis": ["Drinking from a mug", "Your elbow bends to lift the mug, with your thumb on top."],
 "Pronator teres": ["Pouring from a jug", "Your forearm twists until the palm faces down, tipping the jug."],
 "Supinator": ["Turning a screwdriver slowly", "Your forearm twists from palm down to palm up, without much force."],
+"Carpi radialis ext": ["Lifting a hammer back", "Seen from the back of your hand: your wrist tilts towards your thumb, which lifts the hammer away from the nail."],
+"Carpi ulnaris ext": ["Striking a nail with a hammer", "Seen from the back of your hand: your wrist tilts towards your little finger, which swings the hammer onto the nail."],
 "Carpi radialis": ["Lifting a hammer back", "Your wrist tilts towards your thumb, which lifts the hammer away from the nail."],
 "Carpi ulnaris": ["Striking a nail with a hammer", "Your wrist tilts towards your little finger, which swings the hammer onto the nail."],
 "Flexor carpi": ["Dribbling a basketball", "Your wrist snaps down to push the ball to the floor."],
@@ -510,8 +515,8 @@ const S={
 'Arm and forearm':[
 ['Anterior arm','Musculocutaneous nerve','',['Biceps','Brachialis','Coraco']],
 ['Posterior arm','Radial nerve','',['Triceps']],
-['Anterior forearm','Median nerve','Exception: one and a half muscles are ulnar nerve. These are flexor carpi ulnaris and the ring and little finger half of flexor digitorum profundus.',['Pronator','Flexor carpi','Carpi ','Flexor digitorum s','Flexor digitorum p']],
-['Posterior forearm','Radial nerve','Brachioradialis is the odd one: it flexes the elbow but shares this nerve.',['Brachioradialis','Supinator','Extensor']]],
+['Anterior forearm','Median nerve','Exception: one and a half muscles are ulnar nerve. These are flexor carpi ulnaris and the ring and little finger half of flexor digitorum profundus.',['Pronator','Flexor carpi','Carpi radialis:','Carpi ulnaris:','Flexor digitorum s','Flexor digitorum p']],
+['Posterior forearm','Radial nerve','Brachioradialis is the odd one: it flexes the elbow but shares this nerve.',['Brachioradialis','Supinator','Extensor carpi','Carpi radialis ext','Carpi ulnaris ext','Extensor']]],
 'Thumb and hand':[
 ['Long thumb','Flexor side: median nerve. Extensor side: radial nerve','',['Flexor pollicis longus','Extensor pollicis','Abductor pollicis']],
 ['Thenar','Median nerve, recurrent branch','Abductor pollicis brevis also belongs here; it is shown with abductor pollicis longus in the group before.',['Flexor pollicis brevis','Opponens pollicis']],
@@ -551,9 +556,9 @@ const BY={"Shoulder blade and spine":[["Shoulder blade up","Think of a shrug.","
 ["Supination","Think of driving in a screw. The palm turns up, as if to hold soup.","Biceps brachii: the,Supinator"],
 ["Pronation","Think of pouring from a jug. The palm turns down.","Pronator"]],
 "Wrist and fingers":[["Wrist flexion","Think of dribbling a basketball. Flexor carpi radialis, flexor carpi ulnaris and palmaris longus do it together.","Flexor carpi,Flexor digitorum superficialis*,Flexor digitorum profundus*,Flexor pollicis longus*"],
-["Wrist extension","Think of revving a motorbike.","Extensor carpi"],
-["Wrist abduction","Also called radial deviation: the hand tilts to the thumb side. Think of lifting a hammer back. Flexor carpi radialis does it with the extensor carpi radialis muscles.","Carpi radialis"],
-["Wrist adduction","Also called ulnar deviation: the hand tilts to the little finger side. Think of striking a nail. Flexor carpi ulnaris does it with extensor carpi ulnaris.","Carpi ulnaris"],
+["Wrist extension","Think of revving a motorbike. Extensor carpi radialis longus, extensor carpi radialis brevis and extensor carpi ulnaris do it together.","Extensor carpi"],
+["Wrist abduction","Also called radial deviation: the hand tilts to the thumb side. Think of lifting a hammer back. Flexor carpi radialis does it with the extensor carpi radialis muscles.","Carpi radialis:,Carpi radialis ext"],
+["Wrist adduction","Also called ulnar deviation: the hand tilts to the little finger side. Think of striking a nail. Flexor carpi ulnaris does it with extensor carpi ulnaris.","Carpi ulnaris:,Carpi ulnaris ext"],
 ["Finger flexion","Think of gripping. Profundus bends the tips, superficialis the middle joints, and the lumbricals the knuckles.","Flexor digitorum superficialis,Flexor digitorum profundus,Lumbricals,Flexor digiti minimi"],
 ["Finger extension","Think of letting go of an apple.","Extensor digitorum,Lumbricals"],
 ["Fingers apart","Think of stretching a rubber band. Dorsal ABduct.","Dorsal,Abductor digiti minimi"],
@@ -599,13 +604,13 @@ function render(it,t,refs,trail){
   for(const d of[A,te.length?te[te.length-1]:B])dots+=`<circle cx="${d[0].toFixed(1)}" cy="${d[1].toFixed(1)}" r="3.2" fill="var(--ink)" stroke="var(--panel)" stroke-width="1.2"/>`});
  const flip=(p.front&&it[1]!='hand')||(it[1]=='hand'&&!p.front);
  const pk=PK.find(k=>it[0].startsWith(k)),[u,v]=pk?P[pk](t,fr,p,flip):['',''];
- return{h:`<g${flip?' transform="translate(520 0) scale(-1 1)"':''}>${paint(u+g+v)}${trail||''}${m}${dots}</g>`,lens,mid:mid.map(a=>flip?[520-a[0],a[1]]:a),vb:p.vb||(it[1]=='back'?(x=>p.front?`${520-x} -26 ${x-76} 580`:`78 -26 ${x-78} 580`)(backR(it)):{arm:'60 -32 500 520',trunk:'70 -115 400 560',kick:'0 0 520 450',hip:'0 0 520 460',dev:'36 30 484 370',hand:'70 66 380 374',wrist:'0 60 480 330',turn:'80 0 360 510',heel:'0 0 440 440'}[it[1]])}}
+ return{h:`<g${flip?' transform="translate(520 0) scale(-1 1)"':''}>${paint(u+g+v)}${trail||''}${m}${dots}</g>`,lens,mid:mid.map(a=>flip?[520-a[0],a[1]]:a),vb:p.vb||(it[1]=='back'?(x=>p.front?`${520-x} -26 ${x-76} 580`:`78 -26 ${x-78} 580`)(backR(it)):{arm:'60 -32 500 520',trunk:'70 -115 400 560',kick:'0 0 520 450',hip:'0 0 520 460',dev:p.front?'0 30 484 370':'36 30 484 370',hand:'70 66 380 374',wrist:'0 60 480 330',turn:'80 0 360 510',heel:'0 0 440 440'}[it[1]])}}
 const backR=it=>it.xr=it.xr||({Rho:690,Inf:680}[it[0].slice(0,3)]||Math.max(440,...[0,.25,.5,.75,1].map(t=>V.back(it[7](t)).fr.t(0,0)[0]+62)))
 const item=()=>cur.D[grp][ix];
 let trail='',LB=[];
 const wrap2=n=>{const o=[''];for(const w of n.split(' '))(o[o.length-1]+w).length>19&&o[o.length-1]?o.push(w+' '):o[o.length-1]+=w+' ';return o.map(x=>x.trim())};
 const small=()=>innerWidth<=560;
-function layout(){const it=item(),r=render(it,.5,ref),vb=(r.vb||'0 0 520 440').split(' ').map(Number),K=vb[3]/440,top=it[1]=='wrist',lh=17*K;
+function layout(){const it=item(),r=render(it,.5,ref),vb=(r.vb||'0 0 520 440').split(' ').map(Number),K=vb[3]/440,top=it[1]=='wrist'||it[1]=='dev'&&!!it[7](0).front,lh=17*K;
  if(small()){LB={vb,K,rows:[]};return}
  if(!top){vb[0]-=135*K;vb[2]+=135*K}
  const rows=it[8].map((x,c)=>({c,y:r.mid[c][1],ls:wrap2(x[0])})).sort((a,b)=>a.y-b.y);let y=vb[1]+26*K;
@@ -620,7 +625,7 @@ function draw(){const it=item(),r=render(it,T,ref,trail),{vb,K,rows,top}=LB;let 
  const G0=document.createElementNS('http://www.w3.org/2000/svg','g');G0.innerHTML=lead;S0.insertBefore(G0,S0.querySelector('text[data-c]'));
  $('t').value=Math.round(T*100);document.querySelectorAll('#key b').forEach(b=>b.style.width=Math.round(12+88*T)+'%')}
 // What MSK+ greys out. Row: [note, only this part of the text (optional), label for the By action box (optional)]
-const NICE='Greyed out in MSK+: nice to know',BP='Greyed out on its own slide, but taught without grey on the brachial plexus page',WR='Greyed out on their own slides, but taught without grey on the “Movements of the Wrist” slide';
+const NICE='Greyed out in MSK+: nice to know',BP='Greyed out on its own slide, but taught without grey on the brachial plexus page';
 const GREY={
 'Levator scapulae':{Nerve:[NICE]},
 'Rhomboid':{Nerve:[BP]},'Latissimus':{Nerve:[BP]},'Supraspinatus':{Nerve:[BP]},'Infraspinatus':{Nerve:[BP]},'Subscapularis':{Nerve:[BP]},'Pectoralis major':{Nerve:[BP]},'Pectoralis minor':{Nerve:[BP]},
@@ -629,7 +634,6 @@ const GREY={
 'Coracobrachialis':{Action:[NICE]},'Brachioradialis':{Action:[NICE]},
 'Supinator':{Action:['Greyed out on its own slide and in the table, but the overview slide still lists it as the supinator']},
 'Pronator teres':{Action:[NICE,'Pronator teres also flexes the elbow','teres elbow flexion'],Nerve:['Greyed out on its own slide, but taught without grey on the overview slide','Pronator teres: median nerve','teres nerve']},
-'Extensor carpi radialis':{Action:[WR]},
 'Extensor digitorum and':{Action:['Greyed out on their own slides and in the table, but the overview slide still lists them as extensors']},
 'Extensor pollicis longus':{Action:[NICE]},
 'Abductor pollicis longus':{Action:[NICE,'Longus: also abducts the thumb','longus function']},
@@ -642,7 +646,7 @@ const SHORT=[['Extensor digitorum and','Finger extensors'],['Extensor digitorum 
 const short=n=>(SHORT.find(x=>n.startsWith(x[0]))||[0,n])[1];
 const btn=(txt,on,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.setAttribute('aria-pressed',on);b.onclick=fn;return b};
 function pick(i){ix=i;const it=item(),f=it[7](0),s=it.sec,foc=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#list,#secs');ph=0;T=0;ref=render(it,.5).lens;trail=trailOf(it);layout();
- const view=VN[it[1]]||(it[1]=='hand'?(f.front?'Palm of the right hand':'Back of the right hand'):(f.front?'Front view, right side of the body':'Back view, right side of the body'));
+ const view=it[1]=='dev'&&f.front?'Back of the right hand, with the thumb on top':VN[it[1]]||(it[1]=='hand'?(f.front?'Palm of the right hand':'Back of the right hand'):(f.front?'Front view, right side of the body':'Back view, right side of the body'));
  $('svg').setAttribute('aria-label',`${view}. ${it[0]}: ${it[2]}`);$('hint').textContent=`${view} · schematic. Drag sideways on the figure to move it.`;
  $('secs').replaceChildren(...cur.S[grp].map(x=>btn(x[0],x==s,()=>pick(cur.D[grp].findIndex(y=>y.sec==x)))));$('secs').hidden=false;
  $('list').replaceChildren(...cur.D[grp].map((x,j)=>[x,j]).filter(x=>x[0].sec==s).map(([x,j])=>btn(short(x[0]),j==i,()=>pick(j))));
@@ -650,7 +654,7 @@ function pick(i){ix=i;const it=item(),f=it[7](0),s=it.sec,foc=document.activeEle
  {const a=ACT[Object.keys(ACT).filter(k=>it[0].startsWith(k)).sort((x,y)=>y.length-x.length)[0]];$('why').textContent=a[0];$('how').textContent=a[1]}
  $('key').innerHTML=it[8].map((x,c)=>`<li style="color:${C[c]}"><i><b style="background:${C[c]}"></b></i>${x[0]}</li>`).join('');
  $('facts').innerHTML=[['Action',it[3]],['Nerve',it[5]],['Attachments',it[4]],['Clinical',byName(CLIN,it[0])],['Remember',it[6]]].filter(x=>x[1]).map(x=>`<tr><th scope="row">${x[0]}</th><td>${cell(it[0],x[0],x[1])}</td></tr>`).join('');
- if(mode=='action'){$('case').hidden=false;$('case').innerHTML=`<h3>${['Shoulder','Thumb','Hip','Knee'].includes(grp)?grp+' '+s[0].toLowerCase():s[0]}</h3><p>${s[1]}</p><table class="pt"><tbody>${cur.D[grp].filter(x=>x.sec==s).map(x=>`<tr><th scope="row">${short(x[0]).replace(/^(Biceps.*): .*/,'$1')}</th><td>${/^Carpi/.test(x[0])?'Flexor: anterior forearm. Extensor: posterior forearm':x.home[0]}<br><span>${x[5]}</span>${greyTag(x[0])}</td></tr>`).join('')}</tbody></table>`;$('alt').hidden=!it.alt;$('alt').textContent='This muscle does more than one job. The animation shows a different one.'}
+ if(mode=='action'){$('case').hidden=false;$('case').innerHTML=`<h3>${['Shoulder','Thumb','Hip','Knee'].includes(grp)?grp+' '+s[0].toLowerCase():s[0]}</h3><p>${s[1]}</p><table class="pt"><tbody>${cur.D[grp].filter(x=>x.sec==s).map(x=>`<tr><th scope="row">${short(x[0]).replace(/^(Biceps.*): .*/,'$1')}</th><td>${/^Carpi \w+:/.test(x[0])?'Flexor: anterior forearm. Extensor: posterior forearm':x.home[0]}<br><span>${x[5]}</span>${greyTag(x[0])}</td></tr>`).join('')}</tbody></table>`;$('alt').hidden=!it.alt;$('alt').textContent='This muscle does more than one job. The animation shows a different one.'}
  else{$('alt').hidden=true;$('case').hidden=!s[1];$('case').innerHTML=s[1]?`<h3>${s[0]} group nerve: ${s[1]}</h3>${s[2]?`<p>${s[2]}</p>`:''}`:''}
  draw()}
 function group(k,i=0){grp=k;[...$('groups').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==k));pick(i)}
