@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#241d31;--soft:#625a70;--mut:#625a70;--line:#d7cbe6;--panel:#f7f5fb;--pur:#582c83;--lil:#e6dcf2;--on:#fff;--bone:#fffaf0;--boneline:#94835a;--skin:#f0dcb2;--skin2:#dfc391;--body:#f8ecd2;--rib:#d9c89c}
+:root{color-scheme:light;--bg:#fff;--ink:#241d31;--soft:#625a70;--mut:#625a70;--line:#d7cbe6;--panel:#f7f5fb;--pur:#582c83;--lil:#e6dcf2;--on:#fff;--bone:#fffdf6;--boneline:#8b8794;--skin:#e6e8ed;--skin2:#cdd0d9;--body:#e6e8ed;--rib:#c3c5d0}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
 main{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:18px 24px}
@@ -67,36 +67,52 @@ const Fr=(o,a,k=1)=>{const s=Math.sin(a*R),c=Math.cos(a*R);return(x,y)=>[o[0]+x*
 const W=(x,y)=>[x,y],q=p=>p[0].toFixed(1)+' '+p[1].toFixed(1);
 const ln=(a,b,w,c)=>`<path d="M${q(a)}L${q(b)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
 const bone=(a,b,w=9)=>ln(a,b,w+2,'var(--boneline)')+ln(a,b,w,'var(--bone)');
-const skin=(a,b,w)=>ln(a,b,w,'var(--skin)');
+const skin=(a,b,w,w2)=>{if(!w2)return ln(a,b,w,'var(--skin)');
+ const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,n=[-dy/L/2,dx/L/2],m=(w+w2)/2*1.05,at=(k,v)=>q([a[0]+dx*k+n[0]*v,a[1]+dy*k+n[1]*v]),C=(c,r)=>`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${r}" fill="var(--skin)"/>`;
+ return `<path d="M${at(0,w)}Q${at(.45,m*1.06)} ${at(1,w2)}L${at(1,-w2)}Q${at(.45,-m*1.06)} ${at(0,-w)}Z" fill="var(--skin)"/>`+C(a,w/2)+C(b,w2/2)};
 const poly=(p,f='var(--bone)',s='var(--boneline)')=>`<path d="M${p.map(q).join('L')}Z" fill="${f}" stroke="${s}" stroke-linejoin="round"/>`;
 const dot=(p,r,f='var(--bone)')=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${f}" stroke="var(--boneline)"/>`;
 const body=d=>`<path d="${d}" fill="var(--body)"/>`;
-const head=(p,r=34)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="var(--body)"/>`;
+const INK='#1f1a2e',HAIR='#c1c6cf',DT='stroke="#6d6a7c" stroke-width="1.5" fill="none" stroke-linecap="round"';
+const hp=(d,f)=>`<path d="${d}" fill="${f}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>`;
+const heads={
+ front:hp('M-28 -6Q-36 -9 -34 2Q-32 13 -26 12ZM28 -6Q36 -9 34 2Q32 13 26 12Z','url(#sk)')+hp('M-29 -8C-29 -34 -16 -43 0 -43S29 -34 29 -8C29 14 18 32 0 40C-18 32 -29 14 -29 -8Z','url(#sk)')+hp('M-31 -1C-35 -32 -20 -48 0 -48S35 -32 31 -1C29 -14 26 -24 0 -25C-26 -24 -29 -14 -31 -1Z',HAIR)+`<path d="M-19 -11Q-13 -15 -7 -11M7 -11Q13 -15 19 -11M-4 14Q0 17 4 14M-9 24Q0 28 9 24M-18 -3Q-12 -7 -6 -3Q-12 0 -18 -3ZM6 -3Q12 -7 18 -3Q12 0 6 -3Z" ${DT}/><circle cx="-12" cy="-3.4" r="2.2" fill="${INK}"/><circle cx="12" cy="-3.4" r="2.2" fill="${INK}"/>`,
+ back:hp('M-28 -6Q-36 -9 -34 2Q-32 13 -26 12ZM28 -6Q36 -9 34 2Q32 13 26 12Z','url(#sk)')+hp('M-28 -8C-28 -34 -16 -43 0 -43S28 -34 28 -8C28 14 18 30 0 33C-18 30 -28 14 -28 -8Z','url(#sk)')+hp('M-30 0C-34 -32 -20 -48 0 -48S34 -32 30 0C27 17 17 21 0 22C-17 21 -27 17 -30 0Z',HAIR)+`<path d="M0 -46Q7 -30 3 -14" ${DT}/>`,
+ side:hp('M-29 -6C-31 -32 -14 -43 4 -42C20 -41 28 -31 28 -18C28 -13 27 -10 29 -6L36 5Q37 9 31 10L32 15L30 19Q32 24 28 27Q28 36 10 34L4 44H-17L-20 22C-26 14 -29 4 -29 -6Z','url(#sk)')+hp('M-31 -4C-34 -34 -14 -48 6 -46C23 -45 32 -34 28 -21C20 -29 8 -28 3 -19C1 -12 -3 -9 -5 -4Q-14 -8 -14 3Q-13 12 -8 14L-19 24C-27 16 -30 6 -31 -4Z',HAIR)+`<path d="M-10 0Q-3 -4 -3 4Q-4 11 -9 10M17 -9Q22 -12 26 -9M19 -2Q23 -4 26 -1M22 21L30 19" ${DT}/><circle cx="23.5" cy="-2" r="2" fill="${INK}"/>`};
+const head=(c,k,a=0)=>`<g transform="translate(${q(c)}) rotate(${(-a).toFixed(1)})">${heads[k]}</g>`;
+// each body part is drawn twice: a dark outline under the whole part, then the pale fill, so joints have no seams
+const SK=/(?:<(?:path|rect|circle)[^>]*"var\(--(?:skin2?)\)"[^>]*\/>)+|(?:<(?:path|rect|circle)[^>]*"var\(--body\)"[^>]*\/>)+/g;
+const paint=g=>g.replace(SK,run=>run.replace(/<[^>]+>/g,e=>{const L=/stroke="var\(--(?:skin2?|body)\)" stroke-width="([\d.]+)" stroke-linecap/.exec(e);
+  return L?e.replace(/stroke="var[^"]*" stroke-width="[\d.]+"/,`stroke="${INK}" stroke-width="${+L[1]+4}"`):e.replace(/ stroke="var[^"]*"/,'').replace(/fill="var[^"]*"/,`fill="${INK}" stroke="${INK}" stroke-width="4"`)})
+ +run.replace(/"var\(--(skin|body)\)"/g,'"url(#sk)"')).replace(/"var\(--sk\)"/g,'"url(#sk)"');
+const patch=(a,b,w)=>ln(a,b,w,'var(--sk)');
 const spine=(a,b)=>{let g='';for(let y=a;y<b;y+=13)g+=`<rect x="253" y="${y}" width="14" height="10" rx="3" fill="var(--bone)" stroke="var(--boneline)"/>`;return g};
 function door(t){const x=110+140*t,y=35,U=130,B=140,D=Math.hypot(x,y),e=Math.PI-Math.acos((U*U+B*B-D*D)/(2*U*B)),d=Math.atan2(x,y),k=Math.acos((U*U+D*D-B*B)/(2*U*D));return{sh:(d-k)/R,el:e/R}}
 const V={
 back(p){
  const cs=Math.cos((p.tw||0)*R),hd=Fr([260,145],p.hd||0),s=Fr([260+(72+(p.sx||0))*cs,188+(p.sy||0)],p.sr||0,1),G=s(40,-20),h=Fr(G,p.ab||6),E=h(0,120);
  const rot=p.rot!==undefined,el=p.el===undefined?(p.ab||6):p.el,f=Fr(E,el),wr=rot?[E[0]+Math.sin(p.rot*R)*95,E[1]+18]:f(0,100),tip=rot?[E[0]+Math.sin(p.rot*R)*125,E[1]+22]:f(0,130);
- const w=78*cs;let g=body(`M${260-w} 160Q260 128 ${260+w} 160L${260+w*.86} 330L330 440H190L${260-w*.86} 330Z`)+ln(hd(0,-20),W(260,160),36,'var(--body)')+head(hd(0,-88));
- if(p.tw)g+=dot([260-34*Math.sin(p.tw*R)*1.05,60],5,'var(--body)');
- const fore=skin(E,wr,30)+skin(wr,tip,19)+bone(E,wr,7);
+ const X=v=>260+v*cs,gy=G[1],gx=G[0],H0=[X(-112),168],h0=Fr(H0,-7);
+ const torso=body(`M243 110V136Q240 146 ${X(-60)} 154Q${X(-92)} 158 ${X(-102)} 168L${X(-92)} 214Q${X(-78)} 262 ${X(-68)} 318Q${X(-72)} 352 ${X(-84)} 384L${X(-86)} 446H${X(86)}L${X(84)} 384Q${X(72)} 352 ${X(68)} 318Q${X(78)} 262 ${X(88)} 222L${gx-14} ${gy+40}L${gx-4} ${gy-14}Q${(gx+277)/2} ${gy-12} 277 136V110Z`)+ln(hd(0,-30),W(260,140),32,'var(--body)');
+ let g=skin(h0(0,10),h0(0,126),38,30)+skin(h0(0,126),h0(0,226),30,20)+skin(h0(0,226),h0(-2,254),19)+torso+patch([X(-94),182],h0(4,26),30)+patch([X(-94),182],[X(-70),186],34)+head(hd(0,-84),p.front?'front':'back',p.hd||0);
+ if(p.tw>22)g+=`<path d="M231 54Q${231-p.tw*.22} 62 231 68" fill="url(#sk)" stroke="${INK}" stroke-width="2.2"/>`;
+ const fs=skin(E,wr,31,21)+skin(wr,tip,19),fb=bone(E,wr,7),fore=fs+fb;
  const ribs=[165,185,205,225,245,265,285].map((y,i)=>`<path d="M260 ${y}Q${260+(58+i*2)*cs} ${y+2} ${260+(52+i*3)*cs} ${y+26}M260 ${y}Q${260-(58+i*2)*cs} ${y+2} ${260-(52+i*3)*cs} ${y+26}" fill="none" stroke="var(--rib)" stroke-width="4"/>`).join('');
  const sc=poly([s(-28,-40),s(-6,-36),s(34,-26),s(34,-10),s(4,18),s(-16,54),s(-28,-12)]);
  const ac=bone(s(-28,-20),s(42,-38),5);
  if(!p.front&&rot)g+=fore;
  g+=p.front?sc+ribs+bone([264,152],s(42,-38),6)+poly([[254,150],[266,150],[266,225],[260,236],[254,225]]):ribs+spine(98,370)+sc+ac;
  g+=poly([[222,372],[260,362],[298,372],[312,350],[318,392],[274,424],[246,424],[202,392],[208,350]]);
- g+=skin(h(0,14),E,38)+bone(G,E,10)+dot(h(-1,-1),11);
+ const inF=p.front||!rot;g+=skin(h(0,10),E,40,31)+(inF?fs:'')+patch(s(24,-4),h(-2,20),29)+(p.front?'':sc+ac)+bone(G,E,10)+dot(h(-1,-1),11);
  if(p.front)g+=bone(s(20,-26),s(26,-14),5);
- if(p.front||!rot)g+=fore;
+ if(inF)g+=fb;
  return{g,fr:{w:W,s,h,f,n:hd,t:Fr(tip,0)}}},
 arm(p){
  const S=[210+(p.dx||0),130],s=Fr(S,0),h=Fr(S,p.sh),f=Fr(h(0,130),p.sh+p.el),k=Fr(f(0,120),p.sh+p.el),c=Math.cos((p.sup||0)*R),y=17*Math.sin((p.sup||0)*R)+2;
- let g=head([198,50])+body('M180 70h34v40h-34z')+body('M172 100Q135 105 132 150L142 440H248L255 160Q252 105 218 100Z');
+ let g=body('M184 74C183 92 176 100 160 108C140 118 135 140 137 175C139 215 150 240 148 275C146 310 134 340 138 446H247C253 400 245 350 247 320C251 270 262 220 257 165C255 130 246 112 226 102C214 96 212 90 212 74Z')+head([199,48],'side');
  if(p.ribs)g+=[170,190,210,230,250,270].map(v=>`<path d="M150 ${v}Q200 ${v+34} 246 ${v+14}" fill="none" stroke="var(--rib)" stroke-width="5"/>`).join('');
  const th=ln(k(0,4),k(y,20),9,'var(--skin2)');
- g+=skin(S,h(0,130),54)+skin(h(0,130),f(0,120),36)+(c>.01?th:'')+skin(f(0,120),k(0,38),20)+ln(k(0,4),k(0,38),13,'var(--skin2)')+(c>.01?'':th);
+ g+=skin(S,h(0,130),56,39)+skin(h(0,130),f(0,120),39,23)+(c>.01?th:'')+skin(f(0,120),k(0,38),20)+ln(k(0,4),k(0,38),13,'var(--skin2)')+(c>.01?'':th);
  g+=poly([s(-6,-16),s(-52,-6),s(-38,78),s(-8,16)])+bone(s(-6,-14),s(17,-9),6)+bone(S,h(0,130),11)+dot(S,11)+bone(f(-9,-9),f(-5,116),7)+bone(f(5,5),f(-5*c+1,116),7);
  if(p.prop=='tray'){const o=k(0,24);g+=ln([o[0]-8,o[1]+9],[o[0]+95,o[1]+9],8,'#7d8b6a')}
  if(p.prop=='door')g+=`<rect x="${k(0,48)[0]}" y="40" width="12" height="392" fill="#8a6f52"/>`;
@@ -104,20 +120,20 @@ arm(p){
  return{g,fr:{w:W,s,h,f,k}}},
 trunk(p){
  const a=Fr([200,350],180-p.lean*.55),b=Fr(a(0,95),180-p.lean),n=Fr(b(0,95),180-p.lean-p.nk);
- let g=ln([200,350],[200,470],66,'var(--body)')+ln(a(-8,0),a(-8,95),82,'var(--body)')+ln(b(-8,0),b(-8,80),86,'var(--body)')+ln(b(0,90),n(0,60),34,'var(--body)')+head(n(-6,78))+ln(n(-38,74),n(-43,70),8,'var(--body)');
+ let g=ln([200,350],[200,470],66,'var(--body)')+ln(a(-8,0),a(-8,95),82,'var(--body)')+ln(b(-8,0),b(-8,80),86,'var(--body)')+ln(b(0,90),n(0,60),34,'var(--body)')+head(n(-6,80),'side',180+(180-p.lean-p.nk));
  for(let y=4;y<95;y+=13)g+=bone(a(12,y),a(5,y),8)+bone(b(12,y),b(5,y),8);
  for(let y=6;y<48;y+=10)g+=bone(n(9,y),n(4,y),6);
- g+=`<path d="M${q(n(20,58))}Q${q(n(30,112))} ${q(n(-14,112))}" fill="none" stroke="var(--boneline)" stroke-width="2"/>`+dot([196,362],22);
+ g+=dot([196,362],22);
  return{g,fr:{w:W,a,b,n}}},
 wrist(p){
  const f=Fr([70,200],90),h=Fr(f(0,200),90-p.w),a=Fr(h(0,75),90-p.w-p.m),b=Fr(a(0,46),90-p.w-p.m-p.i),c=Fr(b(0,30),90-p.w-p.m-p.i-p.d);
- let g=skin(f(0,-60),f(0,0),58)+skin(f(0,0),f(0,200),46)+skin(h(0,0),h(0,66),38)+skin(a(0,0),a(0,46),24)+skin(b(0,0),b(0,30),21)+skin(c(0,0),c(0,20),18);
+ let g=skin(f(0,-90),f(0,0),66,56)+skin(f(0,0),f(0,200),56,33)+skin(h(0,0),h(0,70),33,34)+skin(a(0,0),a(0,46),26,22)+skin(b(0,0),b(0,30),22,19)+skin(c(0,0),c(0,20),19,16);
  g+=bone(f(0,-60),f(0,-4),13)+bone(f(5,4),f(4,192),7)+bone(f(-6,4),f(-5,192),7)+dot(h(3,6),8)+dot(h(-4,8),8)+bone(h(0,20),h(0,70),9)+bone(a(0,5),a(0,41),8)+bone(b(0,5),b(0,25),7)+bone(c(0,5),c(0,18),6);
- g+=ln(c(6,14),c(6,24),4,'#f7ebe2');
+ g+=ln(c(6,14),c(6,24),4,'#fafafc');
  return{g,fr:{w:W,f,h,a,b,c}}},
 turn(p){
  const k=Math.cos(Math.PI*p.p),ud=[276,330],rd=[276-40*k,330],a=Math.atan2(rd[0]-244,rd[1]-112)/R,r=Fr([244,112],a),mx=(ud[0]+rd[0])/2,hw=34*k;
- let g=skin([260,20],[260,100],74)+skin([260,100],[(260+mx)/2,220],66)+skin([(260+mx)/2,220],[mx,330],46);
+ let g=skin([260,-10],[260,100],72,68)+skin([260,100],[(260+mx)/2,220],68,54)+skin([(260+mx)/2,220],[mx,336],54,38);
  const X=i=>mx-i*hw*.62;
  const fg=[-1.4,-.5,.4,1.3].map((i,n)=>skin([X(i),368],[X(i*1.15),[402,416,420,408][n]],14)).join('');
  const th=skin([X(1.2),345],[X(3.1),378],14);
@@ -133,38 +149,38 @@ hand(p){
   g+=skin(o,j3,25);fb+=bone(x=='l'?[226,335]:[{i:282,m:263,r:244}[x],328],[o[0],o[1]+7],8)+bone(F0(0,5),F0(0,l[0]-3),7)+bone(F0(0,l[0]+4),F0(0,l[0]+l[1]-3),6)+bone(F0(0,l[0]+l[1]+4),j3,5)}
  const tf=skin(cm,c(0,62),34)+skin(c(0,62),d(0,42),26)+skin(d(0,42),e(0,28),23);
  g+=fb+bone([236,450],[238,376],10)+bone([268,450],[270,374],13)+[[228,350],[246,346],[264,346],[282,346],[236,361],[254,362],[272,362]].map(o=>dot(o,9)).join('')+tf+bone(c(0,4),c(0,57),9)+bone(d(0,5),d(0,37),8)+bone(e(0,5),e(0,24),7);
- if(p.front){}else g+=ln(e(0,22),e(0,30),9,'#f7ebe2');
+ if(p.front){}else g+=ln(e(0,22),e(0,30),9,'#fafafc');
  return{g,fr}},
 leg(p){
  const L=230,an=p.o===undefined?90:p.o,ti=p.k||0,ha=p.h||0,z=Fr([0,0],an),at=p.on=='ball'?z(-26,94):p.on=='heel'?z(-26,-32):[0,0],to=p.on=='ball'?[330,398]:p.on=='heel'?[204,398]:[236,p.y||350];
  const A=[to[0]-at[0],to[1]-at[1]],K=[A[0]-Math.sin(ti*R)*L,A[1]-Math.cos(ti*R)*L],H=[K[0]-Math.sin(ha*R)*135,K[1]-Math.cos(ha*R)*135];
  const h=Fr(H,ha),k=Fr(K,ti),o=Fr(A,an),t=Fr(o(-26,94),an+(p.t||0)),u=Fr(t(0,20),an+(p.t||0)*(p.t<0?2:1)),l=Fr(o(-27,84),an+(p.l||0)),v=Fr(l(0,15),an+(p.l||0)*(p.l<0?2:1));
  let g=p.on?`<rect x="-140" y="412" width="660" height="28" fill="var(--rib)"/>`:'';
- g+=skin(h(0,20),K,68)+skin(K,k(-4,95),58)+skin(k(-4,95),k(0,212),36);
+ g+=skin(h(0,-10),K,82,56)+skin(K,k(-5,62),56,61)+skin(k(-5,62),k(0,216),61,33);
  const big=skin(t(0,-4),t(0,20),23)+skin(t(0,20),u(0,15),20),sm=ln(l(0,-4),l(0,15),21,'var(--skin2)')+ln(l(0,15),v(0,12),18,'var(--skin2)');
  const bb=bone(t(0,3),t(0,16),7)+bone(u(0,3),u(0,14),6),sb=bone(l(0,3),l(0,12),6)+bone(v(0,3),v(0,11),5);
  const ft=poly([o(18,-16),o(15,16),o(-13,94),o(-38,96),o(-33,34),o(-39,-30),o(-26,-46),o(-4,-28)],'var(--skin)','var(--skin)');
- g+=p.les?big+bb+ft+sm+sb:sm+sb+ft+big+bb;
+ g+=(p.les?big+ft+sm:sm+ft+big)+bb+sb;
  g+=bone(h(0,20),h(0,128),12)+dot(h(-3,130),11)+dot(h(16,132),8)+bone(k(-8,16),k(-6,L-4),5)+bone(k(1,8),k(1,L-12),11)+bone(o(-13,-8),o(-25,-32),15)+dot(o(-2,2),11)+dot(o(-10,28),8)+bone(o(-13,44),o(-25,88),9);
  return{g,fr:{w:W,h,k,o,t,u,l,v}}},
 heel(p){
  const k=Fr([260,40],0),o=Fr([260,310],p.a);
- let g=skin([260,0],[260,34],84)+skin([260,34],k(0,110),80)+skin(k(0,110),k(0,262),48);
+ let g=skin([260,-30],[260,30],92,78)+skin([260,30],k(0,72),78,84)+skin(k(0,72),k(0,262),84,46);
  g+=poly([o(-40,44),o(-34,34),o(36,38),o(44,50),o(42,64),o(-38,64)],'var(--skin2)','var(--skin2)')+poly([o(-23,-12),o(23,-12),o(27,40),o(22,64),o(-22,64),o(-27,40)],'var(--skin)','var(--skin)');
  g+=bone([256,0],[256,14],14)+bone([236,20],[280,20],15)+bone(k(-22,2),k(16,2),12)+bone(k(-6,8),k(-6,258),12)+dot(k(-17,264),7)+bone(k(20,14),k(20,268),7)+bone(o(-8,4),o(8,4),15)+bone(o(0,20),o(0,48),22);
  return{g,fr:{w:W,k,o}}},
 kick(p){
  const H=[230,120],P=Fr(H,0),h=Fr(H,p.h),k=Fr(h(0,135),p.h-p.k),a=Fr(k(0,130),p.h-p.k+80);
- let g=body('M180 0H282Q286 60 272 120Q266 160 228 162Q176 160 172 104Q172 60 180 0Z')+skin(H,h(0,135),66)+skin(h(0,135),k(0,130),42)+skin(k(0,128),a(0,46),22);
+ let g=body('M180 0H282Q286 60 272 120Q266 160 228 162Q176 160 172 104Q172 60 180 0Z')+skin(H,h(0,135),72,45)+skin(h(0,135),k(-2,48),45,46)+skin(k(-2,48),k(0,130),46,25)+skin(k(0,128),a(0,46),22)+patch([H[0]-2,H[1]-22],h(0,46),54);
  for(let y=4;y<72;y+=13)g+=bone([212,y],[220,y],8);
  g+=poly([P(-40,-52),P(-8,-66),P(24,-44),P(18,-14),P(22,14),P(2,22),P(-14,32),P(-22,8),P(-44,-14)])+bone(H,h(0,132),12)+dot(H,12)+bone(k(1,6),k(1,126),10)+bone(k(-9,12),k(-7,126),5)+bone(k(0,134),a(0,42),8)+dot(h(15,132),8);
  if(p.step)g+=`<path d="M300 440V330H400V270H520V440Z" fill="var(--rib)"/>`;
  return{g,fr:{w:W,p:P,h,k}}},
 hip(p){
  const H=[306,140],P=Fr(H,p.pt||0),h=Fr(H,p.ab||0,p.fk||1),k=Fr(h(0,135),p.kn===undefined?(p.ab||0):p.kn),A=k(0,125),r=(p.ro||0)*R,ft=p.fig?k(14,140):[A[0]+Math.sin(r)*44,A[1]+10+Math.cos(r)*8];
- const O=P(-92,0),lift=p.lift;let g=ln(P(-46,-140),P(-46,-20),128,'var(--body)')+ln(P(-82,0),P(-10,0),66,'var(--body)');
- g+=lift?skin(O,[O[0]-4,O[1]+110],60)+bone(O,[O[0]-4,O[1]+110],11)+bone([O[0]-4,O[1]+116],[O[0]-2,O[1]+150],9):skin(O,[208,275],60)+skin([208,275],[212,400],40)+bone(O,[208,272],11)+bone([208,282],[212,398],9)+skin([212,402],[206,412],20);
- g+=skin(H,h(0,135),60)+skin(h(0,135),A,40)+skin(A,ft,20);
+ const O=P(-92,0),lift=p.lift;let g=body(`M${q(P(-104,-160))}C${q(P(-98,-110))} ${q(P(-100,-90))} ${q(P(-112,-50))}C${q(P(-122,-20))} ${q(P(-124,0))} ${q(P(-122,24))}L${q(P(-46,44))}L${q(P(30,24))}C${q(P(32,0))} ${q(P(30,-20))} ${q(P(20,-50))}C${q(P(8,-90))} ${q(P(6,-110))} ${q(P(12,-160))}Z`);
+ const po=patch(P(-78,-26),[O[0]-1,O[1]+34],48);g+=lift?skin(O,[O[0]-4,O[1]+110],64,43)+skin([O[0]-4,O[1]+110],[O[0]-2,O[1]+146],40)+po+bone(O,[O[0]-4,O[1]+110],11)+bone([O[0]-4,O[1]+116],[O[0]-2,O[1]+150],9):skin(O,[208,275],64,42)+skin([208,275],[209,318],42,43)+skin([209,318],[212,400],43,24)+skin([212,402],[206,412],20)+po+bone(O,[208,272],11)+bone([208,282],[212,398],9);
+ g+=skin(H,h(0,135),64,42)+skin(h(0,135),k(0,42),42,43)+skin(k(0,42),A,43,24)+skin(A,ft,20)+patch(P(-14,-26),h(0,34),48);
  for(let y=-138;y<-50;y+=13)g+=bone(P(-50,y),P(-42,y),9);
  const wing=s=>poly([[-46+s*14,-48],[-46+s*42,-74],[-46+s*68,-56],[-46+s*58,-10],[-46+s*34,14],[-46+s*30,36],[-46+s*16,30],[-46+s*4,14],[-46+s*20,-6]].map(z=>P(...z)));
  g+=wing(1)+wing(-1)+poly([P(-60,-50),P(-32,-50),P(-40,-6),P(-46,4),P(-52,-6)]);
@@ -370,7 +386,7 @@ const TR={back:['t 0 0','s 44 -40','n 0 -100'],arm:['k 0 42'],trunk:['n 0 112'],
 function trailOf(it){const N=16,F=[...Array(N+1).keys()].map(i=>V[it[1]](it[7](i/N)).fr);let best=[],bl=24;
  for(const c of TR[it[1]]){const P=F.map(f=>pt(f,c));let l=0;for(let i=1;i<=N;i++)l+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);if(l>bl*1.15){bl=l;best=P}}
  return best.length?`<path d="M${best.map(q).join('L')}" fill="none" stroke="var(--pur)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ar)"/>`:''}
-const DEFS='<defs><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--pur)"/></marker></defs>';
+const DEFS='<defs><linearGradient id="sk" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="440" y2="0"><stop offset="0" stop-color="#f1f2f5"/><stop offset=".5" stop-color="#e8eaee"/><stop offset="1" stop-color="#d9dbe2"/></linearGradient><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--pur)"/></marker></defs>';
 function render(it,t,refs,trail){
  const p=it[7](t),{g,fr}=V[it[1]](p);let m='',dots='',n=0;const lens=[],mid=[];
  each(it,(b,c)=>{const A=pt(fr,b[0]),B=pt(fr,b[1]),dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1;lens.push(L);
@@ -380,7 +396,7 @@ function render(it,t,refs,trail){
   for(const d of[A,te.length?te[te.length-1]:B])dots+=`<circle cx="${d[0].toFixed(1)}" cy="${d[1].toFixed(1)}" r="3.2" fill="var(--ink)" stroke="var(--panel)" stroke-width="1.2"/>`});
  const flip=(p.front&&it[1]!='hand')||(it[1]=='hand'&&!p.front);
  const pk=PK.find(k=>it[0].startsWith(k)),[u,v]=pk?P[pk](t,fr,p,flip):['',''];
- return{h:`<g${flip?' transform="translate(520 0) scale(-1 1)"':''}>${u}${g}${v}${trail||''}${m}${dots}</g>`,lens,mid:mid.map(a=>flip?[520-a[0],a[1]]:a),vb:p.vb||{back:p.front?'-140 0 530 440':'130 0 530 440',hand:'70 90 380 350',wrist:'0 60 480 330',turn:'80 0 360 500',heel:'0 0 440 440'}[it[1]]}}
+ return{h:`<g${flip?' transform="translate(520 0) scale(-1 1)"':''}>${paint(u+g+v)}${trail||''}${m}${dots}</g>`,lens,mid:mid.map(a=>flip?[520-a[0],a[1]]:a),vb:p.vb||{back:p.front?'-138 0 562 440':'130 0 530 440',hand:'70 90 380 350',wrist:'0 60 480 330',turn:'80 0 360 500',heel:'0 0 440 440'}[it[1]]}}
 const item=()=>D[grp][ix];
 let trail='',LB=[];
 const wrap2=n=>{const o=[''];for(const w of n.split(' '))(o[o.length-1]+w).length>19&&o[o.length-1]?o.push(w+' '):o[o.length-1]+=w+' ';return o.map(x=>x.trim())};
