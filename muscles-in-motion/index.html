@@ -225,6 +225,7 @@ ligs(p){ // outer side of the right hip, facing right
  const c=LC[1],B=`<path d="M${[...r(1),...r(-1).reverse()].map(q).join('L')}Z" fill="${c}" stroke="#1c2230" stroke-width="1.3" stroke-linejoin="round"/>`+[-.5,0,.5].map(n=>`<path d="M${r(n).map(q).join('L')}" fill="none" stroke="#fff" stroke-width="1.4" opacity=".6"/>`).join('');
  const I=A.join('');
  return{g,fr:{w:W,h:f,mid:[o=='is'?r(0)[9]:A[1].mid],lig:o=='is'?`<g opacity=".25">${I}</g>${B}`:`<g opacity=".25">${B}</g>${I}`}}},
+cru(p){return{g:'',fr:{w:W,mid:[[0,0]],lig:cruciate(p.lig,p.cut,p.t)}}},
 coil(p){ // socket and ball as two plates joined by cords
  const X=300,rx=92,ry=25,tw=p.t*112*R,y0=96,hx=2*rx*Math.sin(tw/2),y1=y0+Math.sqrt(238*238-hx*hx);
  const plate=(y,n)=>`<path d="M${X-rx-10} ${y}v24a${rx+10} ${ry+5} 0 0 0 ${2*rx+20} 0v-24Z" fill="#cfd3da" stroke="#1c2230" stroke-width="1.5"/><ellipse cx="${X}" cy="${y}" rx="${rx+10}" ry="${ry+5}" fill="#e9ebef" stroke="#1c2230" stroke-width="1.5"/>`;
@@ -314,6 +315,10 @@ const D={
 ['Gracilis','hip','Squeezing a cushion between your knees','Adducts the thigh and flexes the leg at the knee','Pubis → upper medial tibia','Obturator nerve','The only one of the inner thigh group that crosses the knee',t=>({front:1,ab:28-28*t}),[['Gracilis',[['p -40 20','k -8 20',6,-8]]]]]
 ],
 'Leg and foot':[
+['Anterior cruciate ligament','cru','Limits your shin sliding forward','Stops the tibia sliding anteriorly on the femur. With the foot planted, that is the femur sliding posteriorly on the tibia','Lateral femoral condyle → front of the tibial plateau','','<b>Anterior</b> cruciate = tibia can\'t go <b>anterior</b>. Both knees show the same slide, just with a different bone held still. Tight in extension',t=>({t,lig:'acl'}),[['Anterior cruciate ligament',[],LC[0]]]],
+['Posterior cruciate ligament','cru','Limits your thigh sliding forward as you go down stairs','Stops the tibia sliding posteriorly on the femur. With the foot planted, that is the femur sliding anteriorly on the tibia','Medial femoral condyle → back of the tibial plateau','','<b>Posterior</b> cruciate = tibia can\'t go <b>posterior</b>. Think of walking down stairs on a bent knee. Tight in flexion',t=>({t,lig:'pcl'}),[['Posterior cruciate ligament',[],LC[2]]]],
+['Torn anterior cruciate ligament','cru','Cutting and pivoting in soccer: pop!','Nothing stops the tibia sliding anteriorly on the femur','','','Pull the shin forward and it keeps coming, like a drawer sliding open: the anterior drawer test',t=>({t,lig:'acl',cut:true}),[['Anterior cruciate ligament, torn',[],LC[0]]]],
+['Torn posterior cruciate ligament','cru','Hitting your knee on the dashboard','Nothing stops the tibia sliding posteriorly on the femur','','','Push the shin back and it keeps going, like pushing a drawer shut: the posterior drawer test',t=>({t,lig:'pcl',cut:true}),[['Posterior cruciate ligament, torn',[],LC[2]]]],
 ['Tibialis anterior','leg','Walking on your heels to keep your toes out of a puddle','Dorsiflexes the ankle and inverts the foot','Lateral tibia → medial cuneiform and base of first metatarsal','Deep fibular nerve','Walking cue: swing-through and heel strike. If it is weak you get foot drop',t=>({on:'heel',o:90+26*t,les:0}),[['Tibialis anterior',[['k 7 20','k 11 135',8,7,'k 13 210','o 12 20','o -8 46']]]]],
 ['Extensor hallucis longus','leg','Lifting only your big toe, with a ladybird on it','Extends the 1st digit (great toe) and dorsiflexes the ankle','Middle of fibula and interosseous membrane → distal phalanx of big toe','Deep fibular nerve','Hallucis means big toe',t=>({on:'heel',t:52*t}),[['Extensor hallucis longus',[['k -4 85','k 9 170',6,5,'k 13 210','o 13 20','o -9 64','t 9 2','u 7 8']]]]],
 ['Extensor digitorum longus','leg','Lifting your toes to clear a toy brick as you step','Extends the lateral four digits and dorsiflexes the ankle','Lateral tibia and fibula → middle and distal phalanges of toes 2 to 5','Deep fibular nerve','Walking cue: swing-through. The smaller toes are the darker ones',t=>({les:1,o:72+26*t,l:-8+48*t}),[['Extensor digitorum longus',[['k 3 18','k 9 145',7,6,'k 13 210','o 13 20','o -10 62','l 8 2','v 6 7']]]]],
@@ -400,9 +405,10 @@ const P={
 'Flexor digiti':(t)=>['',G(152,204+4*(t>.6),0,sh('M-44 -22H44Q48 -22 48 -18V18Q48 22 44 22H-44Q-48 22 -48 18V-18Q-48 -22 -44 -22Z',t>.6?'#b9d7f0':'#f4f1ea')+`<text x="-8" y="7" font-size="20" font-weight="600" text-anchor="middle" fill="#222">Shift</text>`)],
 'Lumbrical':(t,f)=>['',at(f.h(26,58),0,ci(-13,-6,14,'#fff')+ci(15,-6,14,'#fff')+`<circle cx="-9" cy="-4" r="6"/><circle cx="19" cy="-4" r="6"/>`)],
 'Dorsal':(t,f)=>['','<path d="M'+[f.i(13,56),f.m(0,64),f.r(0,58),f.l(-13,46),f.l(-13,34),f.r(0,44),f.m(0,50),f.i(13,44)].map(q).join('L')+'Z" fill="#2f9e8f" stroke="#1d7468" stroke-width="2" stroke-linejoin="round"/>'],
-'Iliofemoral':t=>['',tight(t,418,30)],
-'Ischiofemoral':t=>['',tight(t,418,30)],
-'Pubofemoral':t=>['',tight(t,150,380)],
+'Iliofemoral':t=>['',card(484,30,196,360,G(576,356,0,kicker(t),1.02))+tight(t,582,58)],
+'Ischiofemoral':t=>['',card(484,30,196,360,G(582,352,0,strider(t),1.1))+tight(t,582,58)],
+'Pubofemoral':t=>['',card(518,40,212,392,G(624,362,0,splits(t),.86))+tight(t,624,68)],
+'Hip ligaments':t=>['',card(486,60,212,330,G(592,215,0,towel(t)))],
 'Palmar':(t,f)=>['',G(252,174-6*(1-t),7*(1-t),sh('M0 0V-100H74V0Z','#fff')+[-84,-68,-52,-36,-20].map(y=>`<path d="M8 ${y}H66" stroke="#9db7cf" stroke-width="2"/>`).join(''))+skin(f.i(0,14),f.i(0,104),25)+bone(f.i(0,14),f.i(0,48),7)+bone(f.i(0,55),f.i(0,79),6)+bone(f.i(0,86),f.i(0,104),5)+nums(f,'2345')+tx(136,424,17,'Digits 2 to 5')],
 'Gluteus maximus':()=>[grass,soccer(352,400,0)],
 'Hamstrings':()=>[grass,soccer(352,400,0)],
@@ -467,6 +473,10 @@ const ACT={"Splenius": ["Plane spotting", "Your head and neck tip back to follow
 "Flexor pollicis brevis": ["Showing the number four", "Your thumb folds across your palm, leaving four fingers up."],
 "Extensor pollicis": ["Giving a thumbs up", "Your thumb straightens and lifts away from your hand."],
 "Abductor pollicis": ["Opening your hand to grab a bottle", "Your thumb moves away from your palm to make room for the bottle."],
+"Anterior cruciate": ["Limits your shin sliding forward", "Foot free: your shin tries to slide forward and the rope snaps tight. Foot planted: your thigh slides back instead, and the same rope goes tight."],
+"Posterior cruciate": ["Limits your thigh sliding forward on stairs", "Foot planted on a step: your body weight pushes the thigh forward and the rope snaps tight. Foot free: your shin slides back instead, and the same rope goes tight."],
+"Torn anterior": ["Cutting and pivoting in soccer: pop!", "You plant, slow down and twist, and the rope snaps. Nothing stops the slide in either knee."],
+"Torn posterior": ["Hitting your knee on the dashboard", "In a car crash, the dashboard shoves a bent shin backward and the rope snaps. Nothing stops the slide in either knee."],
 "Iliofemoral": ["Limits the kick wind-up", "Your leg swings back until the band at the front of your hip pulls tight and stops it."],
 "Ischiofemoral": ["Limits a long stride", "Your leg trails behind you, and the band winds around the neck of the femur like a wrung towel until it stops the leg."],
 "Pubofemoral": ["Limits the splits", "Your leg slides out to the side until the band on the inner side pulls tight and stops it."],
@@ -523,6 +533,8 @@ const CLIN={
 "Opponens pollicis": "<b>Median nerve lesion</b> (carpal tunnel or a wrist cut): the thenar muscles and first two lumbricals waste, and the thumb cannot oppose. A shallow cut over the thenar eminence can sever the recurrent branch.",
 "Abductor pollicis": "<b>Carpal tunnel syndrome:</b> the median nerve is squeezed at the wrist. Expect numbness and tingling, often at night, and sometimes a weak thumb. Abductor pollicis brevis is the muscle to test for weakness.",
 "Froment": "<b>Ulnar nerve lesion:</b> weakens both adductor pollicis and the palmar interossei, so both paper tests can be positive.",
+"Torn anterior": "<b>Anterior cruciate tear:</b> a “pop”, then a knee that gives out. Fast swelling, within 6 hours. Best exam test is the Lachman test; also the anterior drawer.",
+"Torn posterior": "<b>Dashboard injury:</b> the tibia is forced back relative to the femur. Look for a posterior drawer and a sag sign.",
 "Adductor pollicis": "<b>Ulnar nerve lesion:</b> weakens the small hand muscles. Sites at risk are behind the medial epicondyle (the “funny bone”) and the ulnar (Guyon’s) canal at the wrist.",
 "Opponens digiti": "<b>Ulnar nerve lesion:</b> weakens the small hand muscles. Sites at risk are behind the medial epicondyle (the “funny bone”) and the ulnar (Guyon’s) canal at the wrist.",
 "Abductor digiti": "<b>Ulnar nerve lesion:</b> weakens the small hand muscles. Sites at risk are behind the medial epicondyle (the “funny bone”) and the ulnar (Guyon’s) canal at the wrist.",
@@ -574,7 +586,8 @@ const S={
 ['Top of foot','Deep fibular nerve','',['Extensor digitorum brevis']],
 ['Lateral leg','Superficial fibular nerve','',['Fibularis']],
 ['Superficial posterior','Tibial nerve','',['Gastrocnemius','Soleus','Plantaris']],
-['Deep posterior','Tibial nerve','',['Popliteus','Tibialis posterior','Flexor']]]};
+['Deep posterior','Tibial nerve','',['Popliteus','Tibialis posterior','Flexor']],
+['Knee ligaments','','',['Anterior cruciate','Posterior cruciate','Torn anterior','Torn posterior']]]};
 for(const g in S){const all=D[g],out=[];for(const s of S[g])for(const n of s[3]){for(const it of all)if(it[0].startsWith(n)&&!out.includes(it)){it.sec=s;out.push(it)}}if(out.length!=all.length)console.error('unsorted muscle in '+g);D[g]=out}
 const colOf=(it,c)=>it[8][c][2]||C[c];
 const C=['#a8262d','#b8661a','#2f7d72','#b0457a','#54752a','#7b4e2b'];
@@ -620,7 +633,8 @@ const BY={"Shoulder blade and spine":[["Shoulder blade up","Think of a shrug.","
 ["Ligaments that limit extension","Think of the end of a kick wind-up. Both go tight as the leg goes back.","Iliofemoral,Ischiofemoral,Hip ligaments"],
 ["Ligament that limits abduction","Think of doing the splits.","Pubofemoral"]],
 "Knee":[["Extension","Think of the snap of a kick. Rectus femoris is the only one that also flexes the hip.","Vastus,Rectus"],
-["Flexion","Think of kicking your heel to your butt.","Hamstrings,Short head,Sartorius,Gracilis*,Gastrocnemius*,Popliteus"]],
+["Flexion","Think of kicking your heel to your butt.","Hamstrings,Short head,Sartorius,Gracilis*,Gastrocnemius*,Popliteus"],
+["Cruciate ligaments","Named for where they attach on the tibia, and for the way they stop it sliding. Anterior stops anterior, posterior stops posterior.","Anterior cruciate,Posterior cruciate,Torn anterior,Torn posterior"]],
 "Ankle and foot":[["Dorsiflexion","Think of walking on your heels.","Tibialis anterior,Extensor hallucis*,Extensor digitorum longus*"],
 ["Plantarflexion","Think of ballet, or standing in high heels. Gastrocnemius and soleus do most of the work.","Gastrocnemius,Soleus,Plantaris,Flexor hallucis,Tibialis posterior*,Flexor digitorum longus*,Fibularis*"],
 ["Inversion","Think of turning your soles to face each other. Both tibialis muscles do it.","Tibialis posterior,Tibialis anterior*"],
@@ -635,11 +649,176 @@ let grp=Object.keys(D)[0],ix=0,T=0,ph=0,last=0,ref=[],playing=!matchMedia('(pref
 const pt=(fr,s)=>{const[a,x,y]=s.split(' ');return fr[a](+x,+y)};
 const each=(it,fn)=>it[8].forEach(([,bs],c)=>bs.forEach((b,j)=>fn(b,c,j)));
 // path of whichever body part travels furthest, drawn as the blue movement arrow
+// memory pictures for the hip ligaments; origin is the ground under the hips
+const{card,kicker,strider,splits,towel}=(()=>{
+const SKN='#f0e3d6',TOP='#7a4fb0',PNT='#39414f',OUT='#241d31';
+const card=(x,y,w,h,b)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#fff" stroke="#cfc6dc" stroke-width="1.5"/>${b}`;
+const fig=(...a)=>a.map(([p,r,w])=>ln(p,r,w+3,OUT)).join('')+a.map(([p,r,w,c])=>ln(p,r,w,c)).join('');
+const legSide=(H,a,kn)=>{const f=Fr(H,a),K=f(0,56),z=Fr(K,a-kn);return{f,s:[[K,z(0,54),13,SKN],[z(0,56),z(17,59),11,OUT],[H,K,18,SKN],[H,f(0,28),22,PNT]]}};
+const head=(x,y,m)=>`<circle cx="${x}" cy="${y}" r="19" fill="${SKN}" stroke="${OUT}" stroke-width="1.8"/><path d="M${x-19} ${y-3}a19 19 0 0 1 38 0q-19 -12 -38 0Z" fill="#4a3020" stroke="${OUT}" stroke-width="1.5"/>${m}`;
+const sideHead=(x,y,t)=>head(x,y,`<circle cx="${x+10}" cy="${y+3}" r="2" fill="${OUT}"/><path d="M${x+9} ${y+11}q4 ${4-7*t} 8 -1" fill="none" stroke="${OUT}" stroke-width="2" stroke-linecap="round"/>`);
+const upper=(H,l,near)=>{const S=[H[0]+l,H[1]-70];return{S,far:a=>fig([S,Fr(S,a)(0,34),11,SKN],[Fr(S,a)(0,34),Fr(Fr(S,a)(0,34),a+35)(0,30),10,SKN]),trunk:fig([H,S,32,TOP])}};
+const zing=(x,y,d)=>`<path d="M${x} ${y}l${10*d} -9M${x+2*d} ${y+9}h${13*d}M${x} ${y+18}l${10*d} 9" stroke="#d9542b" stroke-width="3.5" stroke-linecap="round" fill="none"/>`;
+const kicker=t=>{const H=[-8,-118],n=legSide(H,18-48*t,4+66*t),o=legSide(H,2,2),u=upper(H,6),b=ribbon([H[0]+15,H[1]-20],n.f(12,34),15,15,(1-t)*7,LC[0]);
+ return`<path d="M-80 2H84" stroke="#6fae3d" stroke-width="7" stroke-linecap="round"/>`+G(58,-15,0,`<circle r="14" fill="#fff" stroke="${OUT}" stroke-width="2"/><path d="M0 -6L6 -2L4 5H-4L-6 -2ZM0 -14V-6M13 -4L6 -2M8 11L4 5M-8 11L-4 5M-13 -4L-6 -2" fill="${OUT}" stroke="${OUT}" stroke-width="1.5"/>`)+u.far(-20+15*t)+fig(...o.s)+u.trunk+sideHead(H[0]+10,H[1]-108,t)+fig(...n.s)+b+u.far(-10+65*t)+(t>.75?zing(H[0]+34,H[1]-4,1):'')};
+const strider=t=>{const a=4-36*t,w=(4+30*t)*R,H=[0,-60-56*Math.cos(w)],n=legSide(H,a,2),o=legSide(H,4+30*t,2),u=upper(H,6),e=60-a,P=[...Array(15).keys()].map(i=>{const v=(-117+(e+117)*i/14)*R,z=19+5*(1-t);return[H[0]+Math.sin(v)*z,H[1]-Math.cos(v)*z]}),d='M'+P.map(q).join('L');
+ return`<path d="M-84 2H84" stroke="#9aa3ad" stroke-width="7" stroke-linecap="round"/><ellipse cx="4" cy="2" rx="${38}" ry="6" fill="#4ba6dd" stroke="#2b7fb3" stroke-width="1.5"/>`+u.far(-10-30*t)+fig(...o.s)+u.trunk+sideHead(H[0]+10,H[1]-108,t)+fig(...n.s)+`<path d="${d}" fill="none" stroke="${OUT}" stroke-width="12"/><path d="${d}" fill="none" stroke="${LC[1]}" stroke-width="9"/><path d="${d}" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/>`+u.far(5+40*t)+(t>.75?zing(H[0]+34,H[1]-6,1):'')};
+const splits=t=>{const a=7+55*t,H=[0,-14-110*Math.cos(a*R)],S=[0,H[1]-66],side=k=>{const h=[13*k,H[1]],f=(x,y)=>{const v=Fr([0,0],a)(x,y);return[h[0]+k*v[0],h[1]+v[1]]},z=f(0,108);return{s:[[f(0,54),z,14,SKN],[z,f(9,116),12,OUT],[h,f(0,54),19,SKN],[h,f(0,26),23,PNT]],l:ribbon([3*k,H[1]-3],f(-7,42),14,14,(1-t)*6*k,LC[2]),arm:[[[17*k,S[1]+2],[(44+6*t)*k,S[1]+20-34*t],11,SKN],[[(44+6*t)*k,S[1]+20-34*t],[(48+22*t)*k,S[1]+50-92*t],10,SKN]]}},L=side(-1),Q=side(1),y=S[1]-38;
+ return`<path d="M-116 2H116" stroke="#d9a566" stroke-width="7" stroke-linecap="round"/>`+fig(...L.arm,...Q.arm)+fig(...L.s,...Q.s)+fig([[0,H[1]-4],[0,S[1]+6],38,TOP],[[-10,H[1]],[10,H[1]],24,PNT])+head(0,y,`<circle cx="-7" cy="${y+3}" r="2.2" fill="${OUT}"/><circle cx="7" cy="${y+3}" r="2.2" fill="${OUT}"/>`+(t>.75?`<ellipse cx="0" cy="${y+12}" rx="4" ry="4.5" fill="${OUT}"/>`:`<path d="M-6 ${y+10}q6 5 12 0" fill="none" stroke="${OUT}" stroke-width="2" stroke-linecap="round"/>`))+L.l+Q.l+(t>.75?zing(48,H[1]-36,1)+zing(-48,H[1]-36,-1):'')};
+const towel=t=>{const w=76-14*t,N=24,hw=u=>30-t*(12+7*Math.sin(Math.PI*u))+(1-t)*1.5*Math.sin(u*14),X=u=>-w+2*w*u,up=[],dn=[];for(let i=0;i<=N;i++){const u=i/N;up.push([X(u),-hw(u)]);dn.unshift([X(u),hw(u)])}
+ let st='';for(let i=1;i<10;i++){const u=i/10,k=.13*t;const a=cl(u-k),b=cl(u+k);st+=`<path d="M${q([X(a),-hw(a)])}Q${q([X(u),0])} ${q([X(b),hw(b)])}" fill="none" stroke="${i%2?LC[0]:LC[1]}" stroke-width="5"/>`}
+ const fist=(x,d)=>G(x,0,d*34*t,`<rect x="-15" y="-25" width="30" height="50" rx="13" fill="${SKN}" stroke="${OUT}" stroke-width="2"/><path d="M-13 -11H13M-13 2H13M-13 14H13" stroke="${OUT}" stroke-width="1.6"/>`);
+ const dr=(x,y,k)=>`<path d="M${x} ${y}q-${8*k} ${12*k} 0 ${17*k}q${8*k} -${5*k} 0 -${17*k}Z" fill="#4ba6dd" stroke="#2b7fb3" stroke-width="1.2"/>`;
+ return tx(0,-104,18,'Wring the towel')+tx(0,-82,15,t<.3?'Flexion: loose':t>.7?'Extension: tight':'Twisting')+`<path d="M${[...up,...dn].map(q).join('L')}Z" fill="#fdf6e6" stroke="${OUT}" stroke-width="2" stroke-linejoin="round"/>`+st+fist(-w-4,1)+fist(w+4,-1)+(t>.35?`<g opacity="${cl((t-.35)*4)}">${dr(-22,24+34*t,1)+dr(6,18+66*t,1.2)+dr(28,22+22*t,.9)}</g>`:'')+`<ellipse cx="4" cy="140" rx="${14+46*t}" ry="${3+6*t}" fill="#4ba6dd" opacity=".75"/>`};
+return{card,kicker,strider,splits,towel}})();
 const tight=(t,x,y)=>t<.3?tx(x,y,19,'Loose'):t>.75?tx(x,y,19,'Tight')+tx(x,y+20,15,'stops here'):'';
 const nums=(f,on)=>[['1',f.e,24],['2',f.i,100],['3',f.m,112],['4',f.r,105],['5',f.l,81]].map(([n,F,y])=>{const c=F(0,y),o=on.includes(n);return`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="10.5" fill="${o?'#1f5fa8':'#fff'}" stroke="${o?'#fff':'#98a2ab'}" stroke-width="1.5"/><text x="${c[0].toFixed(1)}" y="${(c[1]+5).toFixed(1)}" font-size="14" font-weight="700" text-anchor="middle" fill="${o?'#fff':'#66707a'}">${n}</text>`}).join('');
 const thumb=f=>skin(f.c(0,0),f.d(0,0),34)+skin(f.d(0,0),f.d(0,42),26)+skin(f.e(0,0),f.e(0,28),23)+bone(f.c(0,4),f.c(0,57),9)+bone(f.d(0,5),f.d(0,37),8)+bone(f.e(0,5),f.e(0,24),7);
 const sheet=a=>G(306,214,a,sh('M-6 6V-92H104V6Z','#fff')+[-74,-56,-38,-20].map(y=>`<path d="M8 ${y}H92" stroke="#9db7cf" stroke-width="2"/>`).join(''));
-const TR={back:['t 0 0','s 44 -40','n 0 -100'],arm:['k 0 42'],trunk:['n 0 112'],wrist:['c 0 24'],turn:['r 0 236'],dev:['m 0 192'],hand:['e 0 34','l 0 78','i 0 96'],kick:['k 0 138'],hip:['k 0 138','p -92 0'],ligf:['h 56 250'],ligs:['h 0 215'],coil:[],leg:['u 0 24','v 0 16','o -30 -40','h 0 40'],heel:['o 0 62']};
+// cruciate ligaments, brought over from the cruciate-ligaments page: same slide with the foot free and the foot planted
+const cruciate=(()=>{
+const SC={aclFree:{lig:'acl',mover:'tibia'},aclPlant:{lig:'acl',mover:'femur'},pclFree:{lig:'pcl',mover:'tibia'},pclPlant:{lig:'pcl',mover:'femur'}};
+const DF='<defs><path id="femurShape" d="M -27 -460 L -28 -130 C -32 -86 -64 -56 -64 0 A 64 64 0 0 0 45.25 45.25 C 60 30 70 0 68 -35 C 66 -70 52 -100 50 -135 L 50 -460 Z"/><path id="tibiaShape" d="M 58 62 C 64 66 64 76 60 86 C 56 100 60 115 64 130 C 66 145 54 160 48 190 L 40 460 L -32 460 L -36 200 C -40 150 -60 120 -72 100 C -80 90 -80 76 -74 72 Z"/><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#5f6672" stroke-width="2"/></pattern></defs>';
+const DEG=Math.PI/180;
+// Attachments. Femur frame: origin at the flexion axis (centre of the posterior condyle), +x anterior, +y distal.
+// Tibia frame: same origin at 0° flexion; the tibia stays upright on screen and the femur rotates by −θ.
+const LIG={
+  acl:{f:[-6,-2], t:[22,65], rest:71.5, w:10, bow:-1},
+  pcl:{f:[18,10], t:[-62,80], rest:120, w:13, bow:1}
+};
+const MM=0.34; // mm per drawing unit (posterior condyle radius ≈ 22 mm)
+const rot=(p,a)=>[p[0]*Math.cos(a)-p[1]*Math.sin(a), p[0]*Math.sin(a)+p[1]*Math.cos(a)];
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+// screen position of a femur point / tibia point
+const femP=(p,st)=>add(rot(p,-st.th*DEG),[st.fx,0]);
+const tibP=(p,st)=>[p[0]+st.tx,p[1]];
+const ligLen=(k,th,rel)=>{const a=femP(LIG[k].f,{th,fx:0}),b=tibP(LIG[k].t,{tx:rel});return Math.hypot(b[0]-a[0],b[1]-a[1]);};
+// how far the tibia shifts relative to the femur before the ligament takes up its slack + ~1 mm of stretch
+function stopShift(k,th,dir){
+  let lo=0,hi=40;
+  for(let i=0;i<40;i++){const m=(lo+hi)/2; (ligLen(k,th,dir*m)-LIG[k].rest<3)?lo=m:hi=m;}
+  return lo;
+}
+
+let ropeMode=true;
+const f1=v=>v.toFixed(1), pt=p=>f1(p[0])+' '+f1(p[1]);
+function ropePath(a,b,k){
+  const L=Math.hypot(b[0]-a[0],b[1]-a[1]), r=LIG[k].rest;
+  if(L>=r) return `M${pt(a)}L${pt(b)}`;
+  const h=Math.sqrt(3*L*(r-L)/8)*1.15;
+  let n=[-(b[1]-a[1])/L,(b[0]-a[0])/L]; if(n[1]<0||(Math.abs(n[1])<.2&&n[0]<0)) n=[-n[0],-n[1]]; // droop downward
+  const c=[(a[0]+b[0])/2+n[0]*2*h,(a[1]+b[1])/2+n[1]*2*h];
+  return `M${pt(a)}Q${pt(c)} ${pt(b)}`;
+}
+// one ligament, drawn as a rope (pegs at both attachments) or as an anatomical band
+function ligSVG(a,b,k,o){
+  const col=k==='acl'?'#1874a8':'#c23b45', w=LIG[k].w, id=x=>o.ids?` id="${k}${x}"`:'';
+  const L=Math.hypot(b[0]-a[0],b[1]-a[1]), u=[(b[0]-a[0])/L,(b[1]-a[1])/L];
+  const strand=(d,x)=>`<path${x||''} d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`+(ropeMode
+    ?`<path d="${d}" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="${w}" stroke-dasharray="${f1(w*.35)} ${f1(w*.45)}"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.4" transform="translate(${f1(-u[1]*w*.22)} ${f1(u[0]*w*.22)})"/>`
+    :`<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="7 5"/>`);
+  let h='';
+  if(o.cut){
+    if(ropeMode){ // two loose ends hanging from their pegs, frayed
+      const e1=[a[0]+u[0]*10,a[1]+u[1]*10+20], e2=[b[0]-u[0]*10,b[1]-u[1]*10+20];
+      h+=strand(`M${pt(a)}Q${pt([a[0]+u[0]*12,a[1]+u[1]*12])} ${pt(e1)}`,id('Stub1'))+strand(`M${pt(b)}Q${pt([b[0]-u[0]*12,b[1]-u[1]*12])} ${pt(e2)}`,id('Stub2'));
+      for(const e of [e1,e2]) for(const dx of [-4,0,4]) h+=`<line x1="${f1(e[0])}" y1="${f1(e[1])}" x2="${f1(e[0]+dx*1.4)}" y2="${f1(e[1]+8)}" stroke="${col}" stroke-width="2" stroke-linecap="round"/>`;
+    } else {
+      h+=strand(`M${pt(a)}l${f1(u[0]*16)} ${f1(u[1]*16)}`,id('Stub1'))+strand(`M${pt(b)}l${f1(-u[0]*16)} ${f1(-u[1]*16)}`,id('Stub2'));
+    }
+  } else h+=strand(ropeMode?ropePath(a,b,k):ligPath(a,b,k,L),id('Band'));
+  if(ropeMode) for(const q of [a,b]) h+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(w*.55)}" fill="var(--ink)" stroke="#fff" stroke-width="1.5"/>`;
+  return h;
+}
+
+const P=(x,y)=>[x,y], V=(a,b)=>[b[0]-a[0],b[1]-a[1]], U=v=>{const l=Math.hypot(v[0],v[1]);return [v[0]/l,v[1]/l];};
+const mv=(p,v,k)=>[p[0]+v[0]*k,p[1]+v[1]*k];
+const FLOOR='<line x1="0" y1="200" x2="220" y2="200" stroke="#5f6672" stroke-width="2"/>';
+const TABLE='<rect x="10" y="118" width="104" height="8" rx="2" fill="#dde0e6" stroke="#5f6672"/><line x1="20" y1="126" x2="20" y2="200" stroke="#5f6672" stroke-width="3"/><line x1="104" y1="126" x2="104" y2="200" stroke="#5f6672" stroke-width="3"/>';
+function sitting(th){
+  const hip=P(64,112), knee=P(112,112), d=[Math.cos(th*DEG),Math.sin(th*DEG)];
+  return {hip,knee,ankle:mv(knee,d,46),shoulder:P(57,55),head:P(55,40),elbow:P(44,84),hand:P(36,112),props:FLOOR+TABLE};
+}
+const POSE={
+  aclFree:()=>Object.assign(sitting(15),{other:sitting(90)}),
+  pclFree:()=>sitting(90),
+  aclPlant:()=>({hip:P(124,103),knee:P(128,151),ankle:P(120,196),shoulder:P(128,46),head:P(131,31),elbow:P(122,76),hand:P(132,100),
+    other:{hip:P(124,103),knee:P(118,150),ankle:P(110,196)},props:FLOOR}),
+  pclPlant:()=>({hip:P(91,84),knee:P(133,108),ankle:P(110,148),shoulder:P(104,30),head:P(109,16),elbow:P(120,54),hand:P(132,74),
+    other:{hip:P(91,84),knee:P(116,126),ankle:P(150,154)},
+    props:'<path d="M0 150 H150 V180 H220" fill="none" stroke="#5f6672" stroke-width="2"/><path d="M0 150 H150 V180 H220 V210 H0Z" fill="#dde0e6" opacity=".6"/>'})
+};
+function limb(a,b,col,w){return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;}
+function arrowSvg(from,to){return `<line x1="${from[0]}" y1="${from[1]}" x2="${to[0]}" y2="${to[1]}" stroke="var(--ink)" stroke-width="3" marker-end="url(#pah)"/>`;}
+function patientMarkup(k,r0,masked){
+  const s=SC[k], J=POSE[k]();
+  const d=U(V(J.knee,J.ankle)), n=[d[1],-d[0]]; // n = toward the front of the shin
+  const r=s.lig?r0:0, amt=Math.max(-12,Math.min(12,r*1.5)); // exaggerate the drawer
+  const planted=s.lig&&s.mover==='femur';
+  const up=planted?[-n[0]*amt,-n[1]*amt]:[0,0], lo=planted?[0,0]:[n[0]*amt,n[1]*amt];
+  const t=p=>[p[0]+up[0],p[1]+up[1]], b=p=>[p[0]+lo[0],p[1]+lo[1]];
+  const kneeU=t(J.knee), kneeL=b(J.knee), ank=b(J.ankle), toe=mv(ank,n,15);
+  const colU=s.lig&&planted?'#d98a00':'#a3a9b4', colL=s.lig&&!planted?'#d98a00':(s.lig?'#a3a9b4':'#d98a00');
+  let h='<defs><marker id="pah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>'+J.props;
+  if(J.other){const o=J.other, oh=o.hip?t(o.hip):t(J.hip), ok=o.hip?t(o.knee):t(o.knee), oa=o.hip?o.ankle:o.ankle;
+    const od=U(V(ok,oa)); h+=`<g opacity=".35">${limb(oh,ok,'#a3a9b4',11)}${limb(ok,oa,'#a3a9b4',9)}${limb(oa,mv(oa,[od[1],-od[0]],14),'#a3a9b4',6)}</g>`;}
+  // upper body
+  h+=limb(t(J.hip),t(J.shoulder),'#a3a9b4',15)+limb(t(J.shoulder),t(J.elbow),'#a3a9b4',7)+limb(t(J.elbow),t(J.hand),'#a3a9b4',6);
+  h+=`<circle cx="${t(J.head)[0]}" cy="${t(J.head)[1]}" r="11" fill="#a3a9b4"/>`;
+  h+=limb(t(J.hip),kneeU,colU,12);            // thigh (femur)
+  h+=limb(kneeL,ank,colL,10)+limb(ank,toe,colL,6); // shank (tibia) + foot
+  const ring=s.lig==='pcl'?'#c23b45':'#1874a8';
+  h+=`<circle cx="${(kneeU[0]+kneeL[0])/2}" cy="${(kneeU[1]+kneeL[1])/2}" r="8" fill="#fff" stroke="${s.lig&&!masked?ring:'var(--ink)'}" stroke-width="3"/>`;
+  // arrow from the moving bone, pointing the way it moves
+  if(s.lig&&Math.abs(r)>.3){
+    const sg=Math.sign(r)*(planted?-1:1), dir=[n[0]*sg,n[1]*sg];
+    const mid=planted?mv(t(J.hip),V(t(J.hip),kneeU),.55):mv(kneeL,V(kneeL,ank),.5);
+    h+=`<g opacity="${Math.min(1,Math.abs(r)/3)}">${arrowSvg(mv(mid,dir,9),mv(mid,dir,32))}</g>`;
+  }
+  return h;
+}
+// ---- side-by-side knee (markup) ----
+function kneeSVG(th,fx,tx,o){
+  const st={th,fx,tx}; let h='',late='';
+  const ghost='fill="none" stroke="#8a8f99" stroke-width="1.6" stroke-dasharray="5 4"';
+  if(o.mover==='tibia'&&Math.abs(tx)>.5) h+=`<use href="#tibiaShape" ${ghost}/>`;
+  if(o.mover==='femur'&&Math.abs(fx)>.5) h+=`<g transform="rotate(${-th})"><use href="#femurShape" ${ghost}/></g>`;
+  const hatch=(x,y)=>`<rect x="${x}" y="${y}" width="16" height="30" fill="url(#hatch)" stroke="#5f6672"/>`;
+  h+=`<g transform="translate(${f1(tx)} 0)"><use href="#tibiaShape" fill="#f0e4c8" stroke="#6e604a" stroke-width="2"/><path d="M -74 72 L 58 62" stroke="#b9d3e6" stroke-width="4" stroke-linecap="round"/><path d="M -76 72.5 L -36 69.5 Q -54 63 -70 51 Z" fill="#c9d6c0" stroke="#6e604a"/><path d="M 60 62 L 27 64.5 Q 43 58 56 48 Z" fill="#c9d6c0" stroke="#6e604a"/>${o.mover==='femur'?hatch(-62,108)+hatch(50,108):''}</g>`;
+  h+=`<g transform="translate(${f1(fx)} 0) rotate(${-th})"><use href="#femurShape" fill="#f0e4c8" stroke="#6e604a" stroke-width="2"/><path d="M -64 0 A 64 64 0 0 0 45.25 45.25" fill="none" stroke="#b9d3e6" stroke-width="4"/>${o.mover==='tibia'?hatch(-44,-138)+hatch(48,-138):''}</g>`;
+  // patella and tendons
+  const f=Math.min(1,Math.max(0,th/90)), phi=(-44+99*f)*DEG, rr=104-22*f;
+  const pc=[rr*Math.cos(phi),rr*Math.sin(phi)], pAng=phi/DEG+90, pcS=femP(pc,st);
+  const sup=femP(add(pc,rot([0,-26],pAng*DEG)),st), inf=femP(add(pc,rot([0,26],pAng*DEG)),st);
+  h+=`<path d="M${pt(femP([45,-260],st))}Q${pt(femP([54,-120],st))} ${pt(sup)}" fill="none" stroke="#d9c7a3" stroke-width="9" stroke-linecap="round"/>`;
+  h+=`<path d="M${pt(inf)}L${pt(tibP([63,128],st))}" fill="none" stroke="#d9c7a3" stroke-width="9" stroke-linecap="round"/>`;
+  h+=`<g transform="translate(${pt(pcS)}) rotate(${f1(pAng-th)})"><rect x="-13" y="-30" width="26" height="60" rx="13" fill="#f0e4c8" stroke="#6e604a" stroke-width="2"/></g>`;
+  // ligaments: the other one faded underneath, the focus one on top
+  for(const k of o.lig==='acl'?['pcl','acl']:['acl','pcl']){
+    const a=femP(LIG[k].f,st), b=tibP(LIG[k].t,st), isCut=o.cut&&k===o.lig;
+    const ten=isCut?0:Math.max(0,Math.min(1,(Math.hypot(b[0]-a[0],b[1]-a[1])-LIG[k].rest)/3));
+    const glow=ten>.05?`filter:drop-shadow(0 0 ${f1(2+6*ten)}px ${k==='acl'?'#1874a8':'#c23b45'})`:'';
+    h+=`<g opacity="${k===o.lig?1:.35}" style="${glow}">${ligSVG(a,b,k,{cut:isCut})}</g>`;
+    if(k===o.lig)late=`<text x="${k==='acl'?146:-148}" y="${k==='acl'?-128:-88}" font-size="15" font-weight="800" text-anchor="${k==='acl'?'end':'start'}" fill="${k==='acl'?'#1874a8':'#c23b45'}" stroke="#fff" stroke-width="4" paint-order="stroke">${k==='acl'?'Anterior':'Posterior'} cruciate${isCut?' (torn)':''}</text>`;
+  }
+  const mvAmt=o.mover==='tibia'?tx:fx;
+  if(Math.abs(mvAmt)>.3){
+    const dx=Math.sign(mvAmt); let p0;
+    if(o.mover==='tibia') p0=[dx>0?66+tx:-52+tx,128];
+    else if(th<45){const e=femP([dx>0?54:-32,-112],st); p0=e;}
+    else p0=[-120+fx,-80];
+    h+=`<line x1="${f1(p0[0])}" y1="${f1(p0[1])}" x2="${f1(p0[0]+dx*46)}" y2="${f1(p0[1])}" stroke="var(--ink)" stroke-width="5" marker-end="url(#ah)" opacity="${f1(Math.min(1,Math.abs(mvAmt)/3))}"/>`;
+  }
+  return h+late;
+}
+
+const dash=r=>`<g transform="translate(${f1(123+Math.max(-12,r*1.5))} 0)"><path d="M0 122Q0 112 12 110L70 96V172H16Q0 170 0 158Z" fill="#3b4250" stroke="#241d31" stroke-width="2"/><path d="M14 92L34 58" stroke="#241d31" stroke-width="6" stroke-linecap="round"/><text x="36" y="146" font-size="17" font-weight="800" text-anchor="middle" fill="#fff">DASH</text></g>`;
+const pop=(x,y)=>`<g transform="translate(${x} ${y}) rotate(-8)"><path d="${'M'+[...Array(20).keys()].map(i=>{const v=i*Math.PI/10,z=i%2?1:.68;return f1(46*z*Math.cos(v))+' '+f1(32*z*Math.sin(v))}).join('L')+'Z'}" fill="#ffd23f" stroke="#241d31" stroke-width="2" stroke-linejoin="round"/><text y="6" font-size="18" font-weight="800" text-anchor="middle" fill="#241d31">POP!</text></g>`;
+return(lig,cut,t)=>{const th=lig=='acl'?15:90,dir=lig=='acl'?1:-1,r=dir*t*(cut?30:stopShift(lig,th,dir)),mm=Math.abs(r*MM).toFixed(1),go=Math.abs(r)>.3;
+ const col=(x,h1,h2,pat,note,o)=>`<rect x="${x}" y="6" width="312" height="508" rx="14" fill="#fff" stroke="#cfc6dc" stroke-width="1.5"/><text x="${x+156}" y="32" font-size="19" font-weight="800" text-anchor="middle" fill="#241d31">${h1}</text><text x="${x+156}" y="52" font-size="14" font-weight="600" text-anchor="middle" fill="#5f6672">${h2}</text><svg x="${x+6}" y="60" width="300" height="290" viewBox="-150 -145 300 290">${kneeSVG(th,o=='femur'?-r:0,o=='tibia'?r:0,{mover:o,lig,cut})}</svg><svg x="${x+76}" y="352" width="160" height="134" viewBox="0 0 220 210">${patientMarkup(lig+pat,r,false)}${cut&&lig=='pcl'&&pat=='Free'?dash(r):''}</svg>${cut&&t>.45?pop(x+(lig=='acl'?58:236),lig=='acl'?300:300):''}<text x="${x+156}" y="504" font-size="14.5" font-weight="700" text-anchor="middle" fill="#241d31">${go?note:'At rest'}</text>`;
+ return DF+col(4,'Foot free','Femur held, tibia moves','Free',`Tibia moves ${mm} mm ${r>0?'forward':'back'}`,'tibia')+col(324,'Foot planted','Tibia held, femur moves','Plant',`Femur moves ${mm} mm ${r>0?'back':'forward'}`,'femur')}
+})();
+const TR={back:['t 0 0','s 44 -40','n 0 -100'],arm:['k 0 42'],trunk:['n 0 112'],wrist:['c 0 24'],turn:['r 0 236'],dev:['m 0 192'],hand:['e 0 34','l 0 78','i 0 96'],kick:['k 0 138'],hip:['k 0 138','p -92 0'],ligf:['h 56 250'],ligs:['h 0 215'],coil:[],cru:[],leg:['u 0 24','v 0 16','o -30 -40','h 0 40'],heel:['o 0 62']};
 function trailOf(it){const N=16,F=[...Array(N+1).keys()].map(i=>V[it[1]](it[7](i/N)).fr);let best=[],bl=24;
  for(const c of TR[it[1]]){const P=F.map(f=>pt(f,c));let l=0;for(let i=1;i<=N;i++)l+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);if(l>bl*1.15){bl=l;best=P}}
  return best.length?`<path d="M${best.map(q).join('L')}" fill="none" stroke="var(--pur)" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#ar)"/>`:''}
@@ -653,14 +832,14 @@ function render(it,t,refs,trail){
   for(const d of[A,te.length?te[te.length-1]:B])dots+=`<circle cx="${d[0].toFixed(1)}" cy="${d[1].toFixed(1)}" r="3.2" fill="var(--ink)" stroke="var(--panel)" stroke-width="1.2"/>`});
  const flip=(p.front&&it[1]!='hand')||(it[1]=='hand'&&!p.front);
  const pk=PK.find(k=>it[0].startsWith(k)),[u,v]=pk?P[pk](t,fr,p,flip):['',''];
- return{h:`<g${flip?' transform="translate(520 0) scale(-1 1)"':''}>${paint(u+g+v)}${trail||''}${m}${dots}</g>`,lens,mid:mid.map(a=>flip?[520-a[0],a[1]]:a),vb:p.vb||(it[1]=='back'?(x=>p.front?`${520-x} -26 ${x-76} 580`:`78 -26 ${x-78} 580`)(backR(it)):{arm:'60 -32 500 520',trunk:'70 -115 400 560',kick:'0 0 520 450',hip:'0 0 520 460',ligf:'70 6 440 430',ligs:'70 -14 400 440',coil:'120 40 360 400',dev:p.front?'0 30 484 370':'36 30 484 370',hand:'70 66 380 374',wrist:'0 60 480 330',turn:'80 0 360 510',heel:'0 0 440 440'}[it[1]])}}
+ return{h:`<g${flip?' transform="translate(520 0) scale(-1 1)"':''}>${paint(u+g+v)}${trail||''}${m}${dots}</g>`,lens,mid:mid.map(a=>flip?[520-a[0],a[1]]:a),vb:p.vb||(it[1]=='back'?(x=>p.front?`${520-x} -26 ${x-76} 580`:`78 -26 ${x-78} 580`)(backR(it)):{arm:'60 -32 500 520',trunk:'70 -115 400 560',kick:'0 0 520 450',hip:'0 0 520 460',ligf:'92 6 646 430',ligs:'92 -14 600 440',coil:'170 30 540 410',cru:'0 0 640 520',dev:p.front?'0 30 484 370':'36 30 484 370',hand:'70 66 380 374',wrist:'0 60 480 330',turn:'80 0 360 510',heel:'0 0 440 440'}[it[1]])}}
 const backR=it=>it.xr=it.xr||({Rho:690,Inf:680}[it[0].slice(0,3)]||Math.max(440,...[0,.25,.5,.75,1].map(t=>V.back(it[7](t)).fr.t(0,0)[0]+62)))
 const item=()=>cur.D[grp][ix];
 let trail='',LB=[];
 const wrap2=n=>{const o=[''];for(const w of n.split(' '))(o[o.length-1]+w).length>19&&o[o.length-1]?o.push(w+' '):o[o.length-1]+=w+' ';return o.map(x=>x.trim())};
 const small=()=>innerWidth<=560;
 function layout(){const it=item(),r=render(it,.5,ref),vb=(r.vb||'0 0 520 440').split(' ').map(Number),K=vb[3]/440,top=it[1]=='wrist'||it[1]=='dev'&&!!it[7](0).front,lh=17*K;
- if(small()){LB={vb,K,rows:[]};return}
+ if(small()||it[1]=='cru'){LB={vb,K,rows:[]};return}
  if(!top){vb[0]-=135*K;vb[2]+=135*K}
  const rows=it[8].map((x,c)=>({c,y:r.mid[c][1],ls:wrap2(x[0])})).sort((a,b)=>a.y-b.y);let y=vb[1]+26*K;
  if(top){let x=vb[0]+18*K;for(const w of rows){w.x=x;w.y=y;x+=172*K}}
@@ -690,8 +869,8 @@ const GREY={
 const greyOf=n=>GREY[Object.keys(GREY).find(k=>n.startsWith(k))]||{};
 const cell=(n,row,txt)=>{const g=greyOf(n)[row];if(!g)return txt;const part=g[1]||txt;return txt.replace(part,`<span class="grey">${part}</span>`)+`<small class="gnote">${g[0]}</small>`};
 const greyTag=n=>{const g=greyOf(n),o=['Action','Nerve'].filter(r=>g[r]).map(r=>g[r][2]||(r=='Action'?'function':'nerve'));return o.length?`<small class="grey tag">Greyed out: ${o.join(', ')}</small>`:''};
-const VN={ligf:'Front view of the left hip',ligs:'Side view of the right hip, facing right',coil:'Model of the hip: two plates joined by ligament cords',dev:'Palm side of the right hand, with the thumb on top',arm:'Side view',trunk:'Side view',wrist:'Side view, palm facing down',turn:'Front view of the right forearm',kick:'Side view',leg:'Side view',heel:'Back view of the right leg'};
-const SHORT=[['Iliofemoral','Iliofemoral'],['Ischiofemoral','Ischiofemoral'],['Pubofemoral','Pubofemoral'],['Hip ligaments','Why extension locks'],['Froment','Froment\'s sign'],['Extensor digitorum and','Finger extensors'],['Extensor digitorum brevis','Short toe extensors'],['Rhomboid','Rhomboids'],['Biceps brachii: the','Biceps: screwdriver'],['Biceps brachii','Biceps: soup'],['Pronator','Pronators'],['Flexor carpi','Wrist flexors'],['Extensor carpi','Wrist extensors'],['Extensor pollicis','Thumb extensors'],['Abductor pollicis','Thumb abductors'],['Hamstrings','Hamstrings'],['Vastus','Vastus muscles'],['Gluteus medius','Gluteus medius and minimus'],['Deep','Deep rotators'],['Adductor longus','Adductors'],['Fibularis','Fibularis longus and brevis']];
+const VN={cru:'Two side views of the knee, facing right',ligf:'Front view of the left hip',ligs:'Side view of the right hip, facing right',coil:'Model of the hip: two plates joined by ligament cords',dev:'Palm side of the right hand, with the thumb on top',arm:'Side view',trunk:'Side view',wrist:'Side view, palm facing down',turn:'Front view of the right forearm',kick:'Side view',leg:'Side view',heel:'Back view of the right leg'};
+const SHORT=[['Anterior cruciate','Anterior cruciate'],['Posterior cruciate','Posterior cruciate'],['Torn anterior','Anterior, torn'],['Torn posterior','Posterior, torn'],['Iliofemoral','Iliofemoral'],['Ischiofemoral','Ischiofemoral'],['Pubofemoral','Pubofemoral'],['Hip ligaments','Why extension locks'],['Froment','Froment\'s sign'],['Extensor digitorum and','Finger extensors'],['Extensor digitorum brevis','Short toe extensors'],['Rhomboid','Rhomboids'],['Biceps brachii: the','Biceps: screwdriver'],['Biceps brachii','Biceps: soup'],['Pronator','Pronators'],['Flexor carpi','Wrist flexors'],['Extensor carpi','Wrist extensors'],['Extensor pollicis','Thumb extensors'],['Abductor pollicis','Thumb abductors'],['Hamstrings','Hamstrings'],['Vastus','Vastus muscles'],['Gluteus medius','Gluteus medius and minimus'],['Deep','Deep rotators'],['Adductor longus','Adductors'],['Fibularis','Fibularis longus and brevis']];
 const short=n=>(SHORT.find(x=>n.startsWith(x[0]))||[0,n])[1];
 const btn=(txt,on,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.setAttribute('aria-pressed',on);b.onclick=fn;return b};
 function pick(i){ix=i;const it=item(),f=it[7](0),s=it.sec,foc=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#list,#secs');ph=0;T=0;ref=render(it,.5).lens;trail=trailOf(it);layout();
@@ -703,7 +882,7 @@ function pick(i){ix=i;const it=item(),f=it[7](0),s=it.sec,foc=document.activeEle
  {const a=ACT[Object.keys(ACT).filter(k=>it[0].startsWith(k)).sort((x,y)=>y.length-x.length)[0]];$('why').textContent=a[0];$('how').textContent=a[1]}
  $('key').innerHTML=it[8].map((x,c)=>`<li style="color:${colOf(it,c)}"><i><b style="background:${colOf(it,c)}"></b></i>${x[0]}</li>`).join('');
  $('facts').innerHTML=[['Action',it[3]],['Nerve',it[5]],['Attachments',it[4]],['Clinical',byName(CLIN,it[0])],['Remember',it[6]]].filter(x=>x[1]).map(x=>`<tr><th scope="row">${x[0]}</th><td>${cell(it[0],x[0],x[1])}</td></tr>`).join('');
- if(mode=='action'){$('case').hidden=false;$('case').innerHTML=`<h3>${['Shoulder','Thumb','Hip','Knee'].includes(grp)&&!s[0].startsWith('Ligament')?grp+' '+s[0].toLowerCase():s[0]}</h3><p>${s[1]}</p><table class="pt"><tbody>${cur.D[grp].filter(x=>x.sec==s).map(x=>`<tr><th scope="row">${short(x[0]).replace(/^(Biceps.*): .*/,'$1')}</th><td>${/^Carpi \w+:/.test(x[0])?'Flexor: anterior forearm. Extensor: posterior forearm':x.home[0]}<br><span>${x[5]}</span>${greyTag(x[0])}</td></tr>`).join('')}</tbody></table>`;$('alt').hidden=!it.alt;$('alt').textContent='This muscle does more than one job. The animation shows a different one.'}
+ if(mode=='action'){$('case').hidden=false;$('case').innerHTML=`<h3>${['Shoulder','Thumb','Hip','Knee'].includes(grp)&&!/igament/.test(s[0])?grp+' '+s[0].toLowerCase():s[0]}</h3><p>${s[1]}</p><table class="pt"><tbody>${cur.D[grp].filter(x=>x.sec==s).map(x=>`<tr><th scope="row">${short(x[0]).replace(/^(Biceps.*): .*/,'$1')}</th><td>${/^Carpi \w+:/.test(x[0])?'Flexor: anterior forearm. Extensor: posterior forearm':x.home[0]}<br><span>${x[5]}</span>${greyTag(x[0])}</td></tr>`).join('')}</tbody></table>`;$('alt').hidden=!it.alt;$('alt').textContent='This muscle does more than one job. The animation shows a different one.'}
  else{$('alt').hidden=true;$('case').hidden=!s[1];$('case').innerHTML=s[1]?`<h3>${s[0]} group nerve: ${s[1]}</h3>${s[2]?`<p>${s[2]}</p>`:''}`:''}
  draw()}
 function group(k,i=0){grp=k;[...$('groups').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==k));pick(i)}
